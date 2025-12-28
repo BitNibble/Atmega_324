@@ -7,16 +7,12 @@ Date:     30062025
 #include <stdarg.h>
 #include "atmega324_analog.h"
 
-#define MAX_CHANNEL 8
-#define GLOBAL_INTERRUPT_ENABLE 7
-#define MUX_MASK 31
-#define ANALOG_INTERRUPT ADC_vect
-
 static ANALOG adc_setup;
+
 static uint16_t ADC_VALUE[MAX_CHANNEL] = {0};
 static uint8_t ADC_CHANNEL[MAX_CHANNEL] = {0};
 uint8_t ADC_N_CHANNEL;
-uint8_t ADC_SELECTOR;
+uint8_t adc_selector;
 uint8_t adc_n_sample;
 uint16_t adc_tmp;
 uint16_t adc_sample;
@@ -34,7 +30,7 @@ void adc_enable( uint8_t Vreff, uint8_t Divfactor, int n_channel, ... )
 	cpu_reg()->sreg->var &= ~(1<<GLOBAL_INTERRUPT_ENABLE);
 	
 	ADC_N_CHANNEL = n_channel;
-	ADC_SELECTOR = 0;
+	adc_selector = 0;
 	adc_n_sample = 0;
 	// V-table
 	adc_setup.read = ANALOG_read;
@@ -91,7 +87,7 @@ void adc_enable( uint8_t Vreff, uint8_t Divfactor, int n_channel, ... )
 	}
 	va_end(list);
 	adc_reg()->admux->var &= ~MUX_MASK;
-	adc_reg()->admux->var |= (MUX_MASK & ADC_CHANNEL[ADC_SELECTOR]);
+	adc_reg()->admux->var |= (MUX_MASK & ADC_CHANNEL[adc_selector]);
 	/******/
 	adc_reg()->adcsra->var |= (1 << ADEN);
 	adc_reg()->adcsra->var |= (1 << ADSC);
@@ -125,15 +121,15 @@ ISR(ANALOG_INTERRUPT)
 		adc_n_sample++;
 		adc_sample += adc_tmp;
 	}else{
-		ADC_VALUE[ADC_SELECTOR] = adc_sample >> ADC_NUMBER_SAMPLE;
+		ADC_VALUE[adc_selector] = adc_sample >> ADC_NUMBER_SAMPLE;
 		adc_n_sample = adc_sample = 0;
 		
-		if(ADC_SELECTOR < ADC_N_CHANNEL)
-			ADC_SELECTOR++;
+		if(adc_selector < ADC_N_CHANNEL)
+			adc_selector++;
 		else
-			ADC_SELECTOR = 0;
+			adc_selector = 0;
 		adc_reg()->admux->var &= ~MUX_MASK;
-		adc_reg()->admux->var |= (ADC_CHANNEL[ADC_SELECTOR] & MUX_MASK);
+		adc_reg()->admux->var |= (ADC_CHANNEL[adc_selector] & MUX_MASK);
 	}
 }
 

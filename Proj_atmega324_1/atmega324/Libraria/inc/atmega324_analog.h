@@ -15,10 +15,25 @@ Date:     30062025
 /*** Library ***/
 #include "atmega324.h"
 
+/*** Constant & Macro ***/
+#ifndef GLOBAL_INTERRUPT_ENABLE
+	#define GLOBAL_INTERRUPT_ENABLE 7
+#endif
+#define MAX_CHANNEL 8
 #define ADC_NUMBER_SAMPLE 4 // 0 to 4.
+#define MUX_MASK 31
+#define ANALOG_INTERRUPT ADC_vect
+
+/*** Parameter ***/
+typedef struct {
+	uint8_t VREFF;
+	uint8_t DIVISION_FACTOR;
+}analog_parameter;
 
 /*** Handler ***/
 struct ANALOG{
+	analog_parameter par;
+	
 	// V-table
 	int (*read)(int selection);
 };
