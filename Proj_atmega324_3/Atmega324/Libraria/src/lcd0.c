@@ -190,12 +190,7 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x01) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
 	lcd0_en_clear();
 	
-	// Return data bus to input
-	lcd0_data_ddr_clear();
-	lcd0_data_set();
-	
-    // Command execution time (normal instructions: ~37 µs)
-    _delay_us(40);
+	_delay_us(50);
 }
 char LCD0_read(unsigned short D_I)
 {
