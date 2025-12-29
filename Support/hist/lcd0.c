@@ -192,7 +192,7 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x01) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
 	lcd0_en_clear();
 	
-	_delay_us(40);
+	_delay_us(40); // or LCD0_BF();
 }
 char LCD0_read(unsigned short D_I)
 {
@@ -224,7 +224,7 @@ char LCD0_read(unsigned short D_I)
 	
 	lcd0_en_set();
 	// --- Low nibble ---
-	_delay_us(1);
+	_delay_us(1); // let data settle
 	data = *lcd0_PIN;
 	lcd0_en_clear();
 	 
