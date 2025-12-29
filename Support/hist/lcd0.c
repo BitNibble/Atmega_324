@@ -60,11 +60,9 @@ static inline void lcd0_en_clear(void)
 }
 static inline void lcd0_en_pulse(void)
 {
-	//_delay_us(1); // data setup
 	lcd0_en_set();
-	//_delay_us(2); // EN high width ? 450 ns
+	_delay_us(2); // EN high width ? 450 ns
 	lcd0_en_clear();
-	//_delay_us(1); // data hold
 }
 static inline void lcd0_rw_set(void)
 {
@@ -166,13 +164,15 @@ void LCD0_inic(void)
 }
 void LCD0_write(char c, unsigned short D_I)
 {
+	// Select instruction/data
+	if(D_I) lcd0_rs_set();
+	else    lcd0_rs_clear();
+	
 	// Always write: RW=0
 	lcd0_rw_clear();
 	lcd0_data_ddr_set();
 	
-	// Select instruction/data
-	if(D_I) lcd0_rs_set();  
-	else    lcd0_rs_clear();
+	_delay_us(1);
 	
 	lcd0_en_set();
 	// --- High nibble ---
@@ -182,6 +182,8 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x10) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
 	lcd0_en_clear();
 	
+	_delay_us(1);
+	
 	lcd0_en_set();
 	// --- Low nibble ---
 	if(c & 0x08) *lcd0_PORT |= 1 << DB7; else *lcd0_PORT &= ~(1 << DB7);
@@ -190,16 +192,15 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x01) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
 	lcd0_en_clear();
 	
-	// Return data bus to input
-	lcd0_data_ddr_clear();
-	lcd0_data_set();
-	
-    // Command execution time (normal instructions: ~37 µs)
-    _delay_us(40);
+	_delay_us(40);
 }
 char LCD0_read(unsigned short D_I)
 {
 	char data = 0x00; char c = 0x00;
+	
+	// RS = data/instruction
+	if(D_I) lcd0_rs_set();
+	else    lcd0_rs_clear();
 	
 	// Configure bus for input
 	lcd0_data_ddr_clear();
@@ -208,13 +209,11 @@ char LCD0_read(unsigned short D_I)
 	// RW=1 (read)
 	lcd0_rw_set();
 	
-	// RS = data/instruction
-	if(D_I) lcd0_rs_set();  
-	else    lcd0_rs_clear();
+	_delay_us(1);
 	
 	lcd0_en_set();
 	// --- High nibble ---
-	//_delay_us(1);   // let data settle
+	_delay_us(1);   // let data settle
 	data = *lcd0_PIN;
 	lcd0_en_clear();
 	
@@ -225,7 +224,7 @@ char LCD0_read(unsigned short D_I)
 	
 	lcd0_en_set();
 	// --- Low nibble ---
-	//_delay_us(1);
+	_delay_us(1);
 	data = *lcd0_PIN;
 	lcd0_en_clear();
 	 
@@ -242,7 +241,7 @@ uint8_t LCD0_BF(void)
 	char inst = 0x80;
 	for(i=0; 0x80 & inst; i++){
 		inst = LCD0_read(INST);
-		if(i > 50)
+		if(i > 10)
 			break;
 	}
 	return (inst & 0x7F);
