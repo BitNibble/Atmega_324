@@ -32,7 +32,7 @@ Libraria\src\hx711.c
 
 Libraria\src\keypad.c
 
-Libraria\src\lcd.c
+Libraria\src\lcd0.c
 
 Libraria\src\lcd2p.c
 

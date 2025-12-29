@@ -3,10 +3,10 @@
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: all
-Date:     12072025
+Date:     12122025
 ************************************************************************/
-#ifndef _LCD_H_
-	#define _LCD_H_
+#ifndef _LCD0_H_
+	#define _LCD0_H_
 
 /*** Working Frequency ***/
 #ifndef F_CPU
@@ -56,12 +56,10 @@ typedef struct{
 	void (*gotoxy)(unsigned int y, unsigned int x);
 	void (*reboot)(void);
 	int (*printf)(const char *fmt, ...);
-}LCD0_Handler, LCD1_Handler;
+}LCD0_Handler;
 
 void lcd0_enable(volatile uint8_t *ddr, volatile uint8_t *pin, volatile uint8_t *port);
 LCD0_Handler* lcd0(void);
-void lcd1_enable(volatile uint8_t *ddr, volatile uint8_t *pin, volatile uint8_t *port);
-LCD1_Handler* lcd1(void);
 
 #endif
 /*** EOF ***/

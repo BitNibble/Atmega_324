@@ -211,7 +211,7 @@
     <Compile Include="Libraria\inc\keypad.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\lcd.h">
+    <Compile Include="Libraria\inc\lcd0.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\lcd2p.h">
@@ -280,7 +280,7 @@
     <Compile Include="Libraria\src\keypad.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\lcd.c">
+    <Compile Include="Libraria\src\lcd0.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lcd2p.c">

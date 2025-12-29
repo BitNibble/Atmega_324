@@ -19,7 +19,7 @@ Hardware: Atmega324A
 #include "atmega324_usart0.h"
 #include "atmega324_usart1.h"
 #include "keypad.h"
-#include "lcd.h"
+#include "lcd0.h"
 #include "function.h"
 #include "watch.h"
 #include "clock.h"
