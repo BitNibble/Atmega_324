@@ -40,7 +40,7 @@ int main(void)
 tc1_enable(4,3);// 4->CTC ; 3->TIMER1_COMPA_vect
 lcd0_enable(&DDRC,&PINC,&PORTC);
 func_enable();
-adc_enable( 1, 128, 1, 0 );
+adc_enable( 1, 128, 3, 0, 1, 2 );
 usart0_enable(38400,8,1,NONE);
 hc595 = hc595_enable(&dev()->gpiob->ddr->var,&dev()->gpiob->port->var,3,1,0);
 /******/

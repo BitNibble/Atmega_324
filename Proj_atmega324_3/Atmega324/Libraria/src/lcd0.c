@@ -224,7 +224,7 @@ char LCD0_read(unsigned short D_I)
 	
 	lcd0_en_set();
 	// --- Low nibble ---
-	_delay_us(1);
+	_delay_us(1); // let data settle
 	data = *lcd0_PIN;
 	lcd0_en_clear();
 	 
