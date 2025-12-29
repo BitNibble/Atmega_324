@@ -190,7 +190,7 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x01) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
 	lcd0_en_clear();
 	
-	_delay_us(50);
+	LCD0_BF();
 }
 char LCD0_read(unsigned short D_I)
 {
@@ -237,7 +237,7 @@ uint8_t LCD0_BF(void)
 	char inst = 0x80;
 	for(i=0; 0x80 & inst; i++){
 		inst = LCD0_read(INST);
-		if(i > 50)
+		if(i > 10)
 			break;
 	}
 	return (inst & 0x7F);
