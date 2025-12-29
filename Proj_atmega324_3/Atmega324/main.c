@@ -23,10 +23,12 @@ Hardware: Atmega324A
 #include "function.h"
 #include "watch.h"
 #include "clock.h"
+#include "74hc595.h"
 
 /*** Variable ***/
 volatile uint16_t counter = 0;
 char* uartreceive = NULL; // capture
+HC595 hc595;
 
 /*** Procedure and Function declaration ***/
 void PORTINIT(void);
@@ -34,14 +36,13 @@ void PORTINIT(void);
 /*** HANDLER ***/
 int main(void)
 {
-/*** Inic ***/
-PORTINIT();
 /*** Handlers ***/
 tc1_enable(4,3);// 4->CTC ; 3->TIMER1_COMPA_vect
 lcd0_enable(&DDRC,&PINC,&PORTC);
 func_enable();
 adc_enable( 1, 128, 1, 0 );
 usart0_enable(38400,8,1,NONE);
+hc595 = hc595_enable(&dev()->gpiob->ddr->var,&dev()->gpiob->port->var,3,1,0);
 /******/
 char uartmsg[UART0_RX_BUFFER_SIZE] = {0}; // One shot
 char uartmsgprint[UART0_RX_BUFFER_SIZE] = {0}; // triggered
@@ -68,14 +69,10 @@ while (1)
 }}
 
 /*** Procedure and Function definition ***/
-void PORTINIT(void){
-	dev()->gpiob->ddr->var = 1;
-	dev()->gpiob->port->var = 1;
-};
 /*** Interrupt ***/
 ISR(TIMER1_COMPA_vect)
 {
-	dev()->gpiob->port->par.bit0 ^= 1;
+	hc595.byte(&hc595.par,counter++);
 	WATCH_increment();
 }
 
