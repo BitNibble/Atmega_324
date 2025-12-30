@@ -175,7 +175,10 @@
     <Compile Include="Libraria\inc\atmega324_analog.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_registers.h">
+    <Compile Include="Libraria\inc\atmega324_instance.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\atmega324_register.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\atmega324_timer.h">

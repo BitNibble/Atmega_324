@@ -17,8 +17,7 @@ static USART1 usart1_setup;
 static BUFF rx1buff;
 static UARTvar UART1_Rx;
 
-static UARTvar UART1_RxBuf[UART1_RX_BUFFER_SIZE] = {0};
-static const uint16_t uart1_rx_buffer_size = (UART1_RX_BUFFER_SIZE - 1);
+static UARTvar UART1_RxBuf[UART1_RX_BUFFER_SIZE + 1] = {0};
 static uint8_t UART1_LastRxError;
 static uint8_t uart1flag;
 
@@ -46,7 +45,7 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 {
 	uart1flag = 1;
 	uint16_t ubrr = 0;
-	rx1buff = buff_enable( uart1_rx_buffer_size, UART1_RxBuf );
+	rx1buff = buff_enable( UART1_RX_BUFFER_SIZE, UART1_RxBuf );
 	ubrr = BAUDRATEnormal(baud);
 	// V-table
 	usart1_setup.read = uart1_read;
