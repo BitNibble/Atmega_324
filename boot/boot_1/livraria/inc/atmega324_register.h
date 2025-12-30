@@ -1,12 +1,12 @@
 /************************************************************************
-	ATMEGA 324 REGISTERS
+	ATMEGA 324 REGISTER
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega324 by ETT ET-BASE
 Date:     04/07/2025
 ************************************************************************/
-#ifndef _ATMEGA324_REGISTERS_H_
-	#define _ATMEGA324_REGISTERS_H_
+#ifndef ATMEGA324_REGISTER_H
+	#define ATMEGA324_REGISTER_H
 	
 /*** Compiler ***/
 #if (__GNUC__ * 100 + __GNUC_MINOR__) < 304

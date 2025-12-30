@@ -72,7 +72,8 @@ while (1)
 /*** Interrupt ***/
 ISR(TIMER1_COMPA_vect)
 {
-	hc595.byte(&hc595.par,counter++);
+	//hc595.byte(&hc595.par,counter++);
+	dev()->gpiob->port.par.bit0 ^=1;
 	WATCH_increment();
 }
 

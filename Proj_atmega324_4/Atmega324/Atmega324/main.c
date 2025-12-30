@@ -1,7 +1,7 @@
 /*
  * Atmega324.c
  *
- * Created: 30/12/2025 13:09:33
+ * Created: 30/12/2025
  * Author : sergio.salazar.santos@gmail.com
  */ 
 
