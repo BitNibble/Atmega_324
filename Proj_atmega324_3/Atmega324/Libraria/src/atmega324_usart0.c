@@ -61,69 +61,69 @@ void usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
    		USART0DoubleTransmissionSpeed(); // Enable 2x speed 
    		ubrr = BAUDRATEdouble(baud);
    	}
-	usart0_reg()->ubrr0->var = ubrr;
+	dev()->usart0->ubrr0.var = ubrr;
 	// Enable USART receiver and transmitter and receive complete interrupt
-	usart0_reg()->ucsr0b->var = (1 << RXCIE0) | (1 << RXEN0) | (1 << TXEN0);
+	dev()->usart0->ucsr0b.var = (1 << RXCIE0) | (1 << RXEN0) | (1 << TXEN0);
 	
 	#ifdef URSEL0 // Set frame format: asynchronous, 8 data, no parity, 1 stop bit
-		usart0_reg()->ucsr0c->var = (1 << UMSEL0) | (3 << UCSZ00);
+		dev()->usart0->ucsr0c.var = (1 << UMSEL0) | (3 << UCSZ00);
 	#else
 		switch(FDbits){
 			case 9:
-				usart0_reg()->ucsr0b->var |= (1 << UCSZ02);
-				usart0_reg()->ucsr0c->var |= (3 << UCSZ00);
+				dev()->usart0->ucsr0b.var |= (1 << UCSZ02);
+				dev()->usart0->ucsr0c.var |= (3 << UCSZ00);
 			break;
 			case 8:
-				usart0_reg()->ucsr0b->var &= ~(1 << UCSZ02);
-				usart0_reg()->ucsr0c->var |= (3 << UCSZ00);
+				dev()->usart0->ucsr0b.var &= ~(1 << UCSZ02);
+				dev()->usart0->ucsr0c.var |= (3 << UCSZ00);
 			break;
 			case 7:
-				usart0_reg()->ucsr0b->var &= ~(1 << UCSZ02);
-				usart0_reg()->ucsr0c->var |= (1 << UCSZ01);
-				usart0_reg()->ucsr0c->var &= ~(1 << UCSZ00);
+				dev()->usart0->ucsr0b.var &= ~(1 << UCSZ02);
+				dev()->usart0->ucsr0c.var |= (1 << UCSZ01);
+				dev()->usart0->ucsr0c.var &= ~(1 << UCSZ00);
 			break;
 			case 6:
-				usart0_reg()->ucsr0b->var &= ~(1 << UCSZ02);
-				usart0_reg()->ucsr0c->var &= ~(1 << UCSZ01);
-				usart0_reg()->ucsr0c->var |= (1 << UCSZ00);
+				dev()->usart0->ucsr0b.var &= ~(1 << UCSZ02);
+				dev()->usart0->ucsr0c.var &= ~(1 << UCSZ01);
+				dev()->usart0->ucsr0c.var |= (1 << UCSZ00);
 			break;
 			case 5:
-				usart0_reg()->ucsr0b->var &= ~(1 << UCSZ02);
-				usart0_reg()->ucsr0c->var &= ~(3 << UCSZ00);
+				dev()->usart0->ucsr0b.var &= ~(1 << UCSZ02);
+				dev()->usart0->ucsr0c.var &= ~(3 << UCSZ00);
 			break;
 			default:
-				usart0_reg()->ucsr0b->var &= ~(1 << UCSZ02);
-				usart0_reg()->ucsr0c->var |= (3 << UCSZ00);
+				dev()->usart0->ucsr0b.var &= ~(1 << UCSZ02);
+				dev()->usart0->ucsr0c.var |= (3 << UCSZ00);
 			break;
 		}
 		switch(Stopbits){
 			case 1:
-				usart0_reg()->ucsr0c->var &= ~(1 << USBS0);
+				dev()->usart0->ucsr0c.var &= ~(1 << USBS0);
 			break;
 			case 2:
-				usart0_reg()->ucsr0c->var |= (1 << USBS0);
+				dev()->usart0->ucsr0c.var |= (1 << USBS0);
 			break;	
 			default:
-				usart0_reg()->ucsr0c->var &= ~(1 << USBS0);
+				dev()->usart0->ucsr0c.var &= ~(1 << USBS0);
 			break;
 		}
 		switch(Parity){
 			case 0: // NONE
-				usart0_reg()->ucsr0c->var &= ~(3 << UPM00);
+				dev()->usart0->ucsr0c.var &= ~(3 << UPM00);
 			break;
 			case 2: // EVEN
-				usart0_reg()->ucsr0c->var |= (1 << UPM01);
-				usart0_reg()->ucsr0c->var &= ~(1 << UPM00);
+				dev()->usart0->ucsr0c.var |= (1 << UPM01);
+				dev()->usart0->ucsr0c.var &= ~(1 << UPM00);
 			break;
 			case 3: // ODD
-				usart0_reg()->ucsr0c->var |= (3 << UPM00);
+				dev()->usart0->ucsr0c.var |= (3 << UPM00);
 			break;	
 			default:
-				usart0_reg()->ucsr0c->var &= ~(3 << UPM00);
+				dev()->usart0->ucsr0c.var &= ~(3 << UPM00);
 			break;
 		}
 	#endif
-	cpu_reg()->sreg->par.i = 1;
+	dev()->cpu->sreg.par.i = 1;
 }
 
 USART0* usart0(void){ return &usart0_setup; }
@@ -152,8 +152,8 @@ void uart0_rxflush(void)
 void uart0_write(UARTvar data)
 {
 	uint16_t timeout;
-	usart0_reg()->ucsr0b->var |= 1 << UDRIE0;
-	usart0_reg()->udr0->var = data;
+	dev()->usart0->ucsr0b.var |= 1 << UDRIE0;
+	dev()->usart0->udr0.var = data;
 	for( timeout = 600; !USART0DataRegisterEmpty() && timeout; timeout-- ); // minimum -> +/- 450
 	//for( ; !USART0DataRegisterEmpty(); ); // without timeout
 }
@@ -177,18 +177,18 @@ ISR(USART0_RX_vect)
 	unsigned char usr;
 	
 	usr  = USART0ReadErrors();
-	bit9 = usart0_reg()->ucsr0b->var;
+	bit9 = dev()->usart0->ucsr0b.var;
 	bit9 = 0x01 & (bit9 >> 1);
 	
 	if(usr){ UART0_LastRxError = usr; }
 	
-	UART0_Rx = usart0_reg()->udr0->var;
+	UART0_Rx = dev()->usart0->udr0.var;
 	rx0buff.push(&rx0buff.par, UART0_Rx);
 }
 
 ISR(USART0_UDRE_vect)
 {
-	usart0_reg()->ucsr0b->var &= ~(1 << UDRIE0);
+	dev()->usart0->ucsr0b.var &= ~(1 << UDRIE0);
 }
 
 /*** Complimentary function ***/

@@ -176,10 +176,11 @@ typedef volatile struct {
 	TIFR1_TypeDef tifr1; // 0x0036
 	uint8_t Reserved1[56]; // (0x006F - 0x0036) - 1
 	TIMSK1_TypeDef timsk1; // 0x006F
+	uint8_t Reserved2[16]; // (0x0080 - 0x006F) - 1
 	TCCR1A_TypeDef tccr1a; // 0x0080
 	TCCR1B_TypeDef tccr1b; // 0x0081
 	TCCR1C_TypeDef tccr1c; // 0x0082
-	uint8_t Reserved2; // (0x0084 - 0x0082) - 1
+	uint8_t Reserved3; // (0x0084 - 0x0082) - 1
 	U_word tcnt1; // 0x0084 0x0085
 	U_word icr1; // 0x0086 0x0087
 	U_word ocr1a; // 0x0088 0x0089
