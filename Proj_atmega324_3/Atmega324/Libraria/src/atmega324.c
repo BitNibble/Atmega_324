@@ -7,6 +7,16 @@ Date:     04/07/2025
 ************************************************************************/
 #include "atmega324.h"
 
+/*** Local ***/
+uint8_t _get_pos(uint8_t size_block, uint8_t block_n);
+uint8_t _var_mask(uint8_t var, uint8_t Msk);
+uint8_t _var_imask(uint8_t var, uint8_t Msk);
+uint8_t _size_to_block(uint8_t size_block);
+uint8_t _block_to_size(uint8_t block);
+uint8_t _get_mask(uint8_t size_block, uint8_t Pos);
+uint8_t _mask_pos(uint8_t Msk);
+uint8_t _mask_data(uint8_t Msk, uint8_t data);
+
 /*******************************************************************/
 /********************** MAIN HARDWARE LAYER ************************/
 /*******************************************************************/

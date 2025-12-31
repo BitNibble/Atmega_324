@@ -31,7 +31,6 @@ Date:     04/07/2025
 #include <util/delay.h>
 
 #include "atmega324_instance.h"
-#include <avr/sfr_defs.h>
 
 /*** Constant & Macro ***/
 #define ZERO 0
