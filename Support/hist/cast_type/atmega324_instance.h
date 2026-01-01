@@ -9,6 +9,7 @@ Date:     30/12/2025
 	#define ATMEGA324_INSTANCE_H
 
 #include "atmega324_register.h"
+#include <avr/sfr_defs.h>
 
 /*****************************/
 /**** MAIN HARDWARE LAYER ****/
