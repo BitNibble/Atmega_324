@@ -191,6 +191,9 @@
     <Compile Include="Livraria\inc\keypad.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\inc\l293d.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\inc\lcd0.h">
       <SubType>compile</SubType>
     </Compile>
@@ -258,6 +261,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\keypad.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\l293d.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\lcd0.c">
