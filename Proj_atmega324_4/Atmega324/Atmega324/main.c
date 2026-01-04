@@ -47,10 +47,16 @@ int main(void)
 	
     while (1) 
     {
+		lcd0()->gotoxy(1,0);
+		lcd0()->printf("Forward");
 		l293d.pwm_forward(&l293d.par);
 		_delay_ms(10000);
+		lcd0()->gotoxy(1,0);
+		lcd0()->printf("Reverse");
 		l293d.pwm_reverse(&l293d.par);
 		_delay_ms(10000);
+		lcd0()->gotoxy(1,0);
+		lcd0()->printf("Stop   ");
 		l293d.pwm_stop(&l293d.par);
 		_delay_ms(5000);
 		
