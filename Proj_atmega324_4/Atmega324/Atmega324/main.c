@@ -39,10 +39,10 @@ int main(void)
 	l293d.pwm_forward = pwm_forward;
 	l293d.pwm_reverse = pwm_reverse;
 	l293d.pwm_stop = pwm_stop;
-	tc1 = tc1_enable(15,0);
-	tc1->compareA(0x0FFF);
-	tc1->compareB(2400);
-	tc1->start(1);
+	tc1 = tc1_enable(15,0); // mode
+	tc1->compareA(0x0FFF); // frequency
+	tc1->compareB(2400); // duty cycle
+	tc1->start(1); // pre-scaler
 	
 	
     while (1) 
