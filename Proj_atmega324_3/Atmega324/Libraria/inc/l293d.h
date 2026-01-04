@@ -34,8 +34,9 @@ typedef struct {
 	void (*forward)(L293D_Parameter *par);
 	void (*reverse)(L293D_Parameter *par);
 	void (*stop)(L293D_Parameter *par);
-	void (*pwm_forward)(void); // setup timer output mode and dir
-	void (*pwm_reverse)(void); // setup timer output mode and dir
+	void (*pwm_forward)(L293D_Parameter *par); // setup timer output mode and dir
+	void (*pwm_reverse)(L293D_Parameter *par); // setup timer output mode and dir
+	void (*pwm_stop)(L293D_Parameter *par); // disable timer output mode and ground outputs
 } L293D_Handler;
 
 L293D_Handler l293d_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t pin1, uint8_t pin2, uint8_t en_pin);

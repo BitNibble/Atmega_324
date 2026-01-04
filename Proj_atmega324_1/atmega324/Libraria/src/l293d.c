@@ -31,14 +31,15 @@ L293D_Handler l293d_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t 
 		.reverse = l293d_reverse,
 		.stop = l293d_stop,
 		.pwm_forward = NULL,
-		.pwm_reverse = NULL
+		.pwm_reverse = NULL,
+		.pwm_stop = NULL
     };
 
     #if defined (STM32F4)
         *ddr &= ~((3 << (pin1 * 2)) | (3 << (pin2 * 2)) | (3 << (en_pin * 2)));
         *ddr |=  ((1 << (pin1 * 2)) | (1 << (pin2 * 2)) | (1 << (en_pin * 2)));
     #else
-        *ddr |= (1 << pin1) | (1 << pin2) | (1 << en_pin);
+        *ddr |= ((1 << pin1) | (1 << pin2) | (1 << en_pin));
     #endif
 
     *port &= ~((1 << pin1) | (1 << pin2) | (1 << en_pin));

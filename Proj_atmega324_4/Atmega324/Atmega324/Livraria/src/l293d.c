@@ -31,7 +31,8 @@ L293D_Handler l293d_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t 
 		.reverse = l293d_reverse,
 		.stop = l293d_stop,
 		.pwm_forward = NULL,
-		.pwm_reverse = NULL
+		.pwm_reverse = NULL,
+		.pwm_stop = NULL
     };
 
     #if defined (STM32F4)

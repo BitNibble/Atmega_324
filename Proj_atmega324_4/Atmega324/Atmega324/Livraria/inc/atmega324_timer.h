@@ -61,14 +61,10 @@ typedef struct {
 	void (*stop)(void);
 } TIMER_COUNTER2;
 
-void tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER0* tc0(void);
-void tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER1* tc1(void);
-void tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER2* tc2(void);
-void tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER3* tc3(void);
+TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
+TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
+TIMER_COUNTER2* tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
+TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
 
 #endif
 /*** EOF ***/

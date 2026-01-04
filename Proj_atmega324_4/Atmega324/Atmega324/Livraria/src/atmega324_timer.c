@@ -84,7 +84,7 @@ static TIMER_COUNTER3 timer3_setup = {
 static uint8_t timer3_state;
 
 /**** Handler ****/
-void tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
+TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer0_state=0;
 	
@@ -150,9 +150,8 @@ void tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
+	return &timer0_setup;
 }
-
-TIMER_COUNTER0* tc0(void){ return &timer0_setup; }
 
 /**** Procedure and Function definition ****/
 void TIMER_COUNTER0_start(uint16_t prescaler)
@@ -299,7 +298,7 @@ void TIMER_COUNTER0_stop(void)
 }
 
 /***** Handler *****/
-void tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
+TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer1_state=0;
 	
@@ -417,9 +416,8 @@ void tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
+	return &timer1_setup;
 }
-
-TIMER_COUNTER1* tc1(void){ return &timer1_setup; }
 
 /**** Procedure and Function definition ****/
 void TIMER_COUNTER1_start(uint16_t prescaler)
@@ -571,7 +569,7 @@ void TIMER_COUNTER1_stop(void)
 }
 
 /**** Handler *****/
-void tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
+TIMER_COUNTER2* tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 {
 	timer2_state=0;
 	
@@ -642,9 +640,8 @@ void tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 		default:
 			break;
 	}
+	return &timer2_setup;
 }
-
-TIMER_COUNTER2* tc2(void){ return &timer2_setup; }
 
 /**** Procedure and Function definition ****/
 void TIMER_COUNTER2_start(uint16_t prescaler)
@@ -791,7 +788,7 @@ void TIMER_COUNTER2_stop(void)
 }
 
 /***** Handler *****/
-void tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
+TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer3_state=0;
 	
@@ -909,9 +906,8 @@ void tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 		break;
 	}
+	return &timer3_setup;
 }
-
-TIMER_COUNTER3* tc3(void){ return &timer3_setup; }
 
 /**** Procedure and Function definition ****/
 void TIMER_COUNTER3_start(uint16_t prescaler)
