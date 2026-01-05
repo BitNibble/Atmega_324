@@ -36,7 +36,7 @@ int main(void)
 {
 	uint16_t duty_cycle = 3000;
 	lcd0_enable(&dev()->gpioc->ddr.var,&dev()->gpioc->pin.var,&dev()->gpioc->port.var);
-	lcd0()->printf("Hello, world!");
+	lcd0()->printf("DC Motor");
 	l293d = l293d_enable(&dev()->gpiod->ddr.var,&dev()->gpiod->port.var,5,4,3);
 	l293d.pwm_forward = pwm_forward;
 	l293d.pwm_reverse = pwm_reverse;
@@ -58,16 +58,16 @@ int main(void)
 		if(gpio.par.LL & (1 << 6)){ if( duty_cycle < 0x0FFF ){ lcd0()->gotoxy(2,0); lcd0()->printf("UP  "); duty_cycle++; tc1->compareB(duty_cycle); }}
 		if(gpio.par.LL & (1 << 7)){ if( duty_cycle > 0x0000 ){ lcd0()->gotoxy(2,0); lcd0()->printf("DOWN"); duty_cycle--; tc1->compareB(duty_cycle); }}
 		
-		if(gpio.par.HL & (1 << 5)){
+		if(gpio.par.HL & (1 << 4)){
 			lcd0()->gotoxy(1,0);
 			lcd0()->printf("Forward");
 			l293d.pwm_forward(&l293d.par);
 		}
 		
-		if(gpio.par.HL & (1 << 4)){
+		if(gpio.par.HL & (1 << 5)){
 			lcd0()->gotoxy(1,0);
-			lcd0()->printf("Reverse");
-			l293d.pwm_reverse(&l293d.par);
+			lcd0()->printf("Stop   ");
+			l293d.pwm_stop(&l293d.par);
 		}
 		
 		lcd0()->gotoxy(3,0);
