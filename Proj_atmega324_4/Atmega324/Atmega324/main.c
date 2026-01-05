@@ -12,6 +12,8 @@ Created: 30/12/2025
 #include "l293d.h"
 #include "explode.h"
 
+#define INC_SPEED 90
+
 TIMER_COUNTER1* tc1;
 L293D_Handler l293d;
 
@@ -34,6 +36,8 @@ void pwm_stop(L293D_Parameter *par){
 
 int main(void)
 {
+	uint16_t inc = INC_SPEED;
+	uint16_t inc_speed = INC_SPEED;
 	uint16_t duty_cycle = 3000; // Inicial value
 	lcd0_enable(&dev()->gpioc->ddr.var,&dev()->gpioc->pin.var,&dev()->gpioc->port.var);
 	lcd0()->printf("DC Motor");
@@ -55,10 +59,31 @@ int main(void)
     {
 		gpio.update(&gpio.par, dev()->gpioa->pin.var);
 		
-		if(gpio.par.LL & (1 << 6)){ if( duty_cycle < 0x0FFF ){ lcd0()->gotoxy(2,0); lcd0()->printf("UP  "); duty_cycle++; tc1->compareB(duty_cycle); }}
-		if(gpio.par.LL & (1 << 7)){ if( duty_cycle > 0x0000 ){ lcd0()->gotoxy(2,0); lcd0()->printf("DOWN"); duty_cycle--; tc1->compareB(duty_cycle); }}
+		if(gpio.par.LL & (1 << 6)){ 
+			if( duty_cycle < 0x0FFF ){ 
+				if(inc){
+					inc--;
+				}else{
+					lcd0()->gotoxy(2,0); lcd0()->printf("UP  "); duty_cycle++; tc1->compareB(duty_cycle); 
+					if(inc_speed) inc = inc_speed--;
+				}
+			}
+		}
+		if(gpio.par.LL & (1 << 7)){ 
+			if( duty_cycle > 0x0000 ){ 
+				if(inc){
+					inc--;
+				}else{
+					lcd0()->gotoxy(2,0); lcd0()->printf("DOWN"); duty_cycle--; tc1->compareB(duty_cycle); 
+					if(inc_speed) inc = inc_speed--;
+				}
+			}
+		}
 			
-		if((gpio.par.LH & (1 << 6)) || (gpio.par.LH & (1 << 7))){ lcd0()->gotoxy(2,0); lcd0()->printf("    "); }
+		if((gpio.par.LH & (1 << 6)) || (gpio.par.LH & (1 << 7))){ 
+			lcd0()->gotoxy(2,0); lcd0()->printf("    "); 
+			inc = INC_SPEED; inc_speed = INC_SPEED;
+		}
 		
 		if(gpio.par.HL & (1 << 4)){
 			lcd0()->gotoxy(1,0);
