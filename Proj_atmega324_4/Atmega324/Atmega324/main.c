@@ -13,7 +13,7 @@ Created: 30/12/2025
 #include "explode.h"
 #include "function.h"
 
-#define INC_SPEED 90
+#define INC_SPEED 50
 
 TIMER_COUNTER1* tc1;
 L293D_Handler l293d;
@@ -92,14 +92,16 @@ int main(void)
 			l293d.pwm_forward(&l293d.par);
 		}
 		
-		if(gpio.par.HL & (1 << 5)){
+		if(gpio.par.LL & (1 << 5)){
 			lcd0()->gotoxy(1,0);
 			lcd0()->printf("Stop   ");
 			l293d.pwm_stop(&l293d.par);
 		}
 		
 		lcd0()->gotoxy(3,0);
-		lcd0()->printf("Duty Cycle: %s %%", func()->ftoa(duty_cycle/40.95, 2));
+		lcd0()->string("Duty Cycle: "); 
+		lcd0()->string(func()->ftoa(duty_cycle/40.95, 1));
+		lcd0()->string(" % "); 
     }
 }
 
