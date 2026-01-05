@@ -10,6 +10,7 @@ Created: 30/12/2025
 #include "atmega324_timer.h"
 #include "lcd0.h"
 #include "l293d.h"
+#include "explode.h"
 
 TIMER_COUNTER1* tc1;
 L293D_Handler l293d;
@@ -33,6 +34,7 @@ void pwm_stop(L293D_Parameter *par){
 
 int main(void)
 {
+	uint16_t duty_cycle = 3000;
 	lcd0_enable(&dev()->gpioc->ddr.var,&dev()->gpioc->pin.var,&dev()->gpioc->port.var);
 	lcd0()->printf("Hello, world!");
 	l293d = l293d_enable(&dev()->gpiod->ddr.var,&dev()->gpiod->port.var,5,4,3);
@@ -41,25 +43,35 @@ int main(void)
 	l293d.pwm_stop = pwm_stop;
 	tc1 = tc1_enable(15,0); // mode
 	tc1->compareA(0x0FFF); // frequency
-	tc1->compareB(2400); // duty cycle
+	tc1->compareB(duty_cycle); // duty cycle
 	tc1->start(1); // pre-scaler
+	dev()->gpioa->ddr.var = 0x00;
+	dev()->gpioa->port.var = 0xF0;
+	EXPLODE gpio = explode_enable();
 	
+	l293d.pwm_stop(&l293d.par);
 	
     while (1) 
     {
-		lcd0()->gotoxy(1,0);
-		lcd0()->printf("Forward");
-		l293d.pwm_forward(&l293d.par);
-		_delay_ms(10000);
-		lcd0()->gotoxy(1,0);
-		lcd0()->printf("Reverse");
-		l293d.pwm_reverse(&l293d.par);
-		_delay_ms(10000);
-		lcd0()->gotoxy(1,0);
-		lcd0()->printf("Stop   ");
-		l293d.pwm_stop(&l293d.par);
-		_delay_ms(5000);
+		gpio.update(&gpio.par, dev()->gpioa->pin.var);
 		
+		if(gpio.par.LL & (1 << 6)){ if( duty_cycle < 0x0FFF ){ lcd0()->gotoxy(2,0); lcd0()->printf("UP  "); duty_cycle++; tc1->compareB(duty_cycle); }}
+		if(gpio.par.LL & (1 << 7)){ if( duty_cycle > 0x0000 ){ lcd0()->gotoxy(2,0); lcd0()->printf("DOWN"); duty_cycle--; tc1->compareB(duty_cycle); }}
+		
+		if(gpio.par.HL & (1 << 5)){
+			lcd0()->gotoxy(1,0);
+			lcd0()->printf("Forward");
+			l293d.pwm_forward(&l293d.par);
+		}
+		
+		if(gpio.par.HL & (1 << 4)){
+			lcd0()->gotoxy(1,0);
+			lcd0()->printf("Reverse");
+			l293d.pwm_reverse(&l293d.par);
+		}
+		
+		lcd0()->gotoxy(3,0);
+		lcd0()->printf("Duty Cycle: %d   ", duty_cycle);
     }
 }
 
