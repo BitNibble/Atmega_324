@@ -99,7 +99,7 @@ int main(void)
 		}
 		
 		lcd0()->gotoxy(3,0);
-		lcd0()->printf("Duty Cycle: %s %% ", func()->ftoa(duty_cycle/40.95, 2));
+		lcd0()->printf("Duty Cycle: %s %%", func()->ftoa(duty_cycle/40.95, 2));
     }
 }
 
