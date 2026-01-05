@@ -34,7 +34,7 @@ void pwm_stop(L293D_Parameter *par){
 
 int main(void)
 {
-	uint16_t duty_cycle = 3000;
+	uint16_t duty_cycle = 3000; // Inicial value
 	lcd0_enable(&dev()->gpioc->ddr.var,&dev()->gpioc->pin.var,&dev()->gpioc->port.var);
 	lcd0()->printf("DC Motor");
 	l293d = l293d_enable(&dev()->gpiod->ddr.var,&dev()->gpiod->port.var,5,4,3);
@@ -57,6 +57,8 @@ int main(void)
 		
 		if(gpio.par.LL & (1 << 6)){ if( duty_cycle < 0x0FFF ){ lcd0()->gotoxy(2,0); lcd0()->printf("UP  "); duty_cycle++; tc1->compareB(duty_cycle); }}
 		if(gpio.par.LL & (1 << 7)){ if( duty_cycle > 0x0000 ){ lcd0()->gotoxy(2,0); lcd0()->printf("DOWN"); duty_cycle--; tc1->compareB(duty_cycle); }}
+			
+		if((gpio.par.LH & (1 << 6)) || (gpio.par.LH & (1 << 7))){ lcd0()->gotoxy(2,0); lcd0()->printf("    "); }
 		
 		if(gpio.par.HL & (1 << 4)){
 			lcd0()->gotoxy(1,0);
