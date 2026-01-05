@@ -11,6 +11,7 @@ Created: 30/12/2025
 #include "lcd0.h"
 #include "l293d.h"
 #include "explode.h"
+#include "function.h"
 
 #define INC_SPEED 90
 
@@ -98,7 +99,7 @@ int main(void)
 		}
 		
 		lcd0()->gotoxy(3,0);
-		lcd0()->printf("Duty Cycle: %d   ", duty_cycle);
+		lcd0()->printf("Duty Cycle: %s %% ", func()->ftoa(duty_cycle/40.95, 2));
     }
 }
 

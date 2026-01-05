@@ -1,10 +1,10 @@
-/************************************************************************
+/**********************************************************************
 	FUNCTION
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: all
-Date:     31122023
-************************************************************************/
+Date:     07012024
+**********************************************************************/
 #ifndef _FUNCTION_H_
 	#define _FUNCTION_H_
 
@@ -19,7 +19,7 @@ Date:     31122023
 #include <inttypes.h>
 
 /*** Constant & Macro ***/
-#define FUNC_STR_SIZE 32
+#define FUNC_STR_SIZE 31
 
 /*** Handler ***/
 typedef struct
@@ -56,6 +56,8 @@ typedef struct
 	uint16_t (*SwapByte)(uint16_t num);
 	char* (*print)( const char *format, ... );
 	void (*strtovec)(char* pos, const char* str);
+	int (*strtotok)(char* line, char* token[], const char* parser);
+	void (*rmcrnl)(char* str);
 	/**********************pc use**********************
 	char* (*fltos)(FILE* stream);
 	char* (*ftos)(FILE* stream);
@@ -65,10 +67,9 @@ typedef struct
 	unsigned int (*getnumv2)(char* x);
 	int (*readint)(int nmin, int nmax);
 	**************************************************/
-}FUNC;
+}FUNC_Handler;
 
-void func_enable(void);
-FUNC* func(void);
+FUNC_Handler* func(void);
 
 #endif
 /*** EOF ***/
