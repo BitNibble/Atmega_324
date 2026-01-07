@@ -1,0 +1,306 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="14.0">
+  <PropertyGroup>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>7.0</ProjectVersion>
+    <ToolchainName>com.Atmel.AVRGCC8.C</ToolchainName>
+    <ProjectGuid>dce6c7e3-ee26-4d79-826b-08594b9ad897</ProjectGuid>
+    <avrdevice>ATmega324A</avrdevice>
+    <avrdeviceseries>none</avrdeviceseries>
+    <OutputType>Executable</OutputType>
+    <Language>C</Language>
+    <OutputFileName>$(MSBuildProjectName)</OutputFileName>
+    <OutputFileExtension>.elf</OutputFileExtension>
+    <OutputDirectory>$(MSBuildProjectDirectory)\$(Configuration)</OutputDirectory>
+    <AssemblyName>Atmega324</AssemblyName>
+    <Name>Atmega324</Name>
+    <RootNamespace>Atmega324</RootNamespace>
+    <ToolchainFlavour>Native</ToolchainFlavour>
+    <KeepTimersRunning>true</KeepTimersRunning>
+    <OverrideVtor>false</OverrideVtor>
+    <CacheFlash>true</CacheFlash>
+    <ProgFlashFromRam>true</ProgFlashFromRam>
+    <RamSnippetAddress>0x20000000</RamSnippetAddress>
+    <UncachedRange />
+    <preserveEEPROM>true</preserveEEPROM>
+    <OverrideVtorValue>exception_table</OverrideVtorValue>
+    <BootSegment>2</BootSegment>
+    <ResetRule>0</ResetRule>
+    <eraseonlaunchrule>0</eraseonlaunchrule>
+    <EraseKey />
+    <AsfFrameworkConfig>
+      <framework-data xmlns="">
+        <options />
+        <configurations />
+        <files />
+        <documentation help="" />
+        <offline-documentation help="" />
+        <dependencies>
+          <content-extension eid="atmel.asf" uuidref="Atmel.ASF" version="3.52.0" />
+        </dependencies>
+      </framework-data>
+    </AsfFrameworkConfig>
+    <avrtool>com.atmel.avrdbg.tool.stk500</avrtool>
+    <avrtoolserialnumber />
+    <avrdeviceexpectedsignature>0x1E9515</avrdeviceexpectedsignature>
+    <com_atmel_avrdbg_tool_stk500>
+      <ToolOptions>
+        <InterfaceProperties>
+          <IspClock>125000</IspClock>
+        </InterfaceProperties>
+        <InterfaceName>ISP</InterfaceName>
+      </ToolOptions>
+      <ToolType>com.atmel.avrdbg.tool.stk500</ToolType>
+      <ToolNumber>
+      </ToolNumber>
+      <ToolName>STK500</ToolName>
+    </com_atmel_avrdbg_tool_stk500>
+    <avrtoolinterface>ISP</avrtoolinterface>
+    <avrtoolinterfaceclock>125000</avrtoolinterfaceclock>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <ToolchainSettings>
+      <AvrGcc>
+        <avrgcc.common.Device>-mmcu=atmega324a -B "%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a"</avrgcc.common.Device>
+        <avrgcc.common.outputfiles.hex>True</avrgcc.common.outputfiles.hex>
+        <avrgcc.common.outputfiles.lss>True</avrgcc.common.outputfiles.lss>
+        <avrgcc.common.outputfiles.eep>True</avrgcc.common.outputfiles.eep>
+        <avrgcc.common.outputfiles.srec>True</avrgcc.common.outputfiles.srec>
+        <avrgcc.common.outputfiles.usersignatures>False</avrgcc.common.outputfiles.usersignatures>
+        <avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>True</avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>
+        <avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>True</avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>
+        <avrgcc.compiler.symbols.DefSymbols>
+          <ListValues>
+            <Value>NDEBUG</Value>
+          </ListValues>
+        </avrgcc.compiler.symbols.DefSymbols>
+        <avrgcc.compiler.directories.IncludePaths>
+          <ListValues>
+            <Value>%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\include\</Value>
+          </ListValues>
+        </avrgcc.compiler.directories.IncludePaths>
+        <avrgcc.compiler.optimization.level>Optimize for size (-Os)</avrgcc.compiler.optimization.level>
+        <avrgcc.compiler.optimization.PackStructureMembers>True</avrgcc.compiler.optimization.PackStructureMembers>
+        <avrgcc.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcc.compiler.optimization.AllocateBytesNeededForEnum>
+        <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
+        <avrgcc.linker.libraries.Libraries>
+          <ListValues>
+            <Value>libm</Value>
+          </ListValues>
+        </avrgcc.linker.libraries.Libraries>
+        <avrgcc.assembler.general.IncludePaths>
+          <ListValues>
+            <Value>%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\include\</Value>
+          </ListValues>
+        </avrgcc.assembler.general.IncludePaths>
+      </AvrGcc>
+    </ToolchainSettings>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <ToolchainSettings>
+      <AvrGcc>
+  <avrgcc.common.Device>-mmcu=atmega324a -B "%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a"</avrgcc.common.Device>
+  <avrgcc.common.outputfiles.hex>True</avrgcc.common.outputfiles.hex>
+  <avrgcc.common.outputfiles.lss>True</avrgcc.common.outputfiles.lss>
+  <avrgcc.common.outputfiles.eep>True</avrgcc.common.outputfiles.eep>
+  <avrgcc.common.outputfiles.srec>True</avrgcc.common.outputfiles.srec>
+  <avrgcc.common.outputfiles.usersignatures>False</avrgcc.common.outputfiles.usersignatures>
+  <avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>True</avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>
+  <avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>True</avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>
+  <avrgcc.compiler.symbols.DefSymbols>
+    <ListValues>
+      <Value>DEBUG</Value>
+    </ListValues>
+  </avrgcc.compiler.symbols.DefSymbols>
+  <avrgcc.compiler.directories.IncludePaths>
+    <ListValues>
+      <Value>%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\include\</Value>
+      <Value>../Livraria/inc</Value>
+      <Value>../Livraria/src</Value>
+    </ListValues>
+  </avrgcc.compiler.directories.IncludePaths>
+  <avrgcc.compiler.optimization.level>Optimize debugging experience (-Og)</avrgcc.compiler.optimization.level>
+  <avrgcc.compiler.optimization.PackStructureMembers>True</avrgcc.compiler.optimization.PackStructureMembers>
+  <avrgcc.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcc.compiler.optimization.AllocateBytesNeededForEnum>
+  <avrgcc.compiler.optimization.DebugLevel>Default (-g2)</avrgcc.compiler.optimization.DebugLevel>
+  <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
+  <avrgcc.compiler.warnings.ExtraWarnings>True</avrgcc.compiler.warnings.ExtraWarnings>
+  <avrgcc.linker.libraries.Libraries>
+    <ListValues>
+      <Value>libm</Value>
+    </ListValues>
+  </avrgcc.linker.libraries.Libraries>
+  <avrgcc.assembler.general.IncludePaths>
+    <ListValues>
+      <Value>%24(PackRepoDir)\Atmel\ATmega_DFP\2.2.509\include\</Value>
+    </ListValues>
+  </avrgcc.assembler.general.IncludePaths>
+  <avrgcc.assembler.debugging.DebugLevel>Default (-Wa,-g)</avrgcc.assembler.debugging.DebugLevel>
+</AvrGcc>
+    </ToolchainSettings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Livraria\inc\74hc595.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atcommands.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_analog.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_instance.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_register.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_registers.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_timer.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_twi.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_usart0.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega324_usart1.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\atmega_eeprom.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\buffer.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\clock.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\explode.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\function.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\hx711.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\keypad.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\l293d.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\lcd0.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\lcd2p.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\lfsm.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\mm74c923.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\pcf8563rtc.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\rotenc.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\watch.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\znpid.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\74hc595.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atcommands.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324_timer.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324_twi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324_usart0.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega324_usart1.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\atmega_eeprom.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\buffer.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\clock.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\explode.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\function.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\hx711.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\keypad.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\l293d.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\lcd0.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\lcd2p.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\lfsm.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\mm74c923.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\pcf8563rtc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\rotenc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\watch.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\znpid.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="main.c">
+      <SubType>compile</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Livraria" />
+    <Folder Include="Livraria\inc" />
+    <Folder Include="Livraria\src" />
+  </ItemGroup>
+  <Import Project="$(AVRSTUDIO_EXE_PATH)\\Vs\\Compiler.targets" />
+</Project>

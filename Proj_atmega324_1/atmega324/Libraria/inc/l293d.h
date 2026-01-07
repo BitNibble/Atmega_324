@@ -43,4 +43,23 @@ L293D_Handler l293d_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t 
 
 #endif
 
+/*** Plug In Callback Examples ***
+void pwm_forward(L293D_Parameter *par){
+	*par->PORT |= (1 << par->pin1);
+	tc1->compoutmodeB(3);
+}
+
+void pwm_reverse(L293D_Parameter *par){
+	*par->PORT &= ~(1 << par->pin1);
+	tc1->compoutmodeB(2);
+}
+
+void pwm_stop(L293D_Parameter *par){
+	tc1->compoutmodeA(0);
+	tc1->compoutmodeB(0);
+	*par->PORT &= ~(1 << par->pin1);
+	*par->PORT &= ~(1 << par->pin2);
+}
+*********************************/
+
 /*** EOF ***/

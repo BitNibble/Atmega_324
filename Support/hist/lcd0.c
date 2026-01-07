@@ -64,6 +64,12 @@ static inline void lcd0_en_pulse(void)
 	_delay_us(2); // EN high width ? 450 ns
 	lcd0_en_clear();
 }
+static inline void lcd0_en_ipulse(void)
+{
+	lcd0_en_clear();
+	_delay_us(2); // EN low width ? 450 ns
+	lcd0_en_set();
+}
 static inline void lcd0_rw_set(void)
 {
 	lcd_set_reg(lcd0_PORT, (1 << RW));
@@ -180,11 +186,7 @@ void LCD0_write(char c, unsigned short D_I)
 	if(c & 0x40) *lcd0_PORT |= 1 << DB6; else *lcd0_PORT &= ~(1 << DB6);
 	if(c & 0x20) *lcd0_PORT |= 1 << DB5; else *lcd0_PORT &= ~(1 << DB5);
 	if(c & 0x10) *lcd0_PORT |= 1 << DB4; else *lcd0_PORT &= ~(1 << DB4);
-	lcd0_en_clear();
-	
-	_delay_us(1);
-	
-	lcd0_en_set();
+	lcd0_en_ipulse();
 	// --- Low nibble ---
 	if(c & 0x08) *lcd0_PORT |= 1 << DB7; else *lcd0_PORT &= ~(1 << DB7);
 	if(c & 0x04) *lcd0_PORT |= 1 << DB6; else *lcd0_PORT &= ~(1 << DB6);
