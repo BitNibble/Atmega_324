@@ -56,7 +56,6 @@ char* value;
 tc1_enable(4,3);//4,0
 keypad_enable(&DDRB,&PINB,&PORTB);
 lcd0_enable(&DDRC,&PINC,&PORTC);
-func_enable();
 eeprom_enable();
 adc_enable( 1, 16, 1, 0 );
 usart0_enable(38400,8,1,NONE);

@@ -155,9 +155,6 @@
     <Compile Include="Livraria\inc\atmega324_instance.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\inc\atmega324_registers.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Livraria\inc\atmega324_timer.h">
       <SubType>compile</SubType>
     </Compile>

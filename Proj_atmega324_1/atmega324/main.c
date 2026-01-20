@@ -45,7 +45,6 @@ int main(void)
 	lcd0_enable(&DDRC,&PINC,&PORTC);
 	eeprom_enable();
 	LFSM lfsm = lfsm_enable(eeprom(),146);
-	func_enable();
 	/**************************************/
 	lfsm.setoutput(&lfsm,255);
 	/* Replace with your application code */
