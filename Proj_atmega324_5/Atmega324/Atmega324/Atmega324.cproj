@@ -212,6 +212,9 @@
     <Compile Include="Livraria\inc\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\inc\st7789.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\inc\watch.h">
       <SubType>compile</SubType>
     </Compile>
@@ -282,6 +285,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\rotenc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\st7789.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\watch.c">

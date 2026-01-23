@@ -46,6 +46,8 @@ Livraria\src\pcf8563rtc.c
 
 Livraria\src\rotenc.c
 
+Livraria\src\st7789.c
+
 Livraria\src\watch.c
 
 Livraria\src\znpid.c
