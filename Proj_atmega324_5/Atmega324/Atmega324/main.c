@@ -1,18 +1,8 @@
-/*
- * Atmega324.c
- *
- * Created: 05/01/2026 20:37:34
- * Author : sergi
- */ 
+#include "atmega324.h"
+#include "st7789.h"
 
-#include <atmega324.h>
+int main(void) {
+	st7789_enable(dev(),dev()->spi,NULL);
 
-
-int main(void)
-{
-    /* Replace with your application code */
-    while (1) 
-    {
-    }
+	while(1);
 }
-

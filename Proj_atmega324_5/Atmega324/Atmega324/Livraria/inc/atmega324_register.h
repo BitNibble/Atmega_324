@@ -28,7 +28,7 @@ typedef union {
 
 typedef union {
 	struct{
-		U_byte l, h;
+		uint8_t l, h;
 	} par;
 	uint16_t var;
 } U_word;
