@@ -26,7 +26,9 @@ int main(void) {
 	lcd.drawstring12x16(&lcd.par, "Hello World!!", 10, 40, ST77XX_WHITE, ST77XX_RED);
 	
 	
-	lcd.draw_line(&lcd.par,0,0,240,240,ST77XX_BLACK);
+	lcd.draw_line(&lcd.par,120,120,220,220,ST77XX_BLACK);
+	lcd.draw_line(&lcd.par,120,120,20,220,ST77XX_BLACK);
+	lcd.draw_line(&lcd.par,20,220,220,220,ST77XX_BLACK);
 	
 	lcd.stop(&lcd.par);
 

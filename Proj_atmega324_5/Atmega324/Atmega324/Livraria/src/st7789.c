@@ -245,9 +245,7 @@ void st7789_drawstring8x12(ST7789_par* par, const char* str, uint16_t x, uint16_
 
 /**********/
 
-void st7789_drawfont16x16(ST7789_par* par, char c,
-uint16_t x, uint16_t y,
-uint16_t fg, uint16_t bg)
+void st7789_drawfont16x16(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
 {
 	const uint8_t first  = 32;
 	const uint8_t glyph_width  = 16;
@@ -277,9 +275,7 @@ uint16_t fg, uint16_t bg)
 
 }
 
-void st7789_drawstring12x16(ST7789_par* par, const char* str,
-uint16_t x, uint16_t y,
-uint16_t fg, uint16_t bg)
+void st7789_drawstring12x16(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
 {
 	uint16_t cursorX = x;
 	while(*str) {
@@ -375,12 +371,9 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 	//spi->spcr0.par.spr = 3;
 	//spi->spsr0.par.spi2x = 0;
 	// Hardware reset
-	
 	st7789_reset(&st.par);
-
 	// Initialization sequence
 	st7789_init_seq(&st.par);
-	//st7789_displayInit(&st.par, generic_st7789);
 	
 	U_word color = { .var = 0 };
 	
