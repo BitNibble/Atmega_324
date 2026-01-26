@@ -63,7 +63,6 @@ Date:     23/01/2026
 
 #define ST7789_RGB565(r,g,b) (((r & 0xF8) << 8) | ((g & 0xFC) << 3) | ((b & 0xF8) >> 3))
 
-
 typedef struct
 {
 	dev_atmega324* dev;
@@ -84,13 +83,18 @@ typedef struct
 	ST7789_par par;
 	// V-table
 	void (*reset)(ST7789_par* par);
-	void (*start_tx)(ST7789_par* par);
-	void (*end_tx)(ST7789_par* par);
+	void (*start)(ST7789_par* par);
+	void (*stop)(ST7789_par* par);
 	void (*spi_tx)(ST7789_par* par, uint8_t d);
 	void (*cmd)(ST7789_par* par, uint8_t c);
 	void (*data)(ST7789_par* par, uint8_t d);
 	void (*draw_pixel)(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color);
 	void (*fill_screen)(ST7789_par* par, uint16_t color);
+	void (*drawfont8x12)( ST7789_par *par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
+	void (*drawstring8x12)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
+	void (*drawfont16x16)(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
+	void (*drawstring12x16)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
+	void (*draw_line)(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t color);
 	void (*test_pin)(ST7789_par* par, uint8_t pin);
 }ST7789;
 
@@ -102,7 +106,6 @@ void st7789_pixel_once(ST7789_par *par);
 void st7789_init_minimal_no_cs(ST7789_par *par);
 void st7789_draw_middle_pixel_no_cs(ST7789_par *par);
 void st7789_draw_one_pixel_raw(ST7789_par *par);
-
 
 #endif
 

@@ -5,21 +5,30 @@ int main(void) {
 	ST7789 lcd = st7789_enable(dev(),dev()->spi,NULL);
 	
 	// TESTING AREA
-	lcd.draw_pixel(&lcd.par, 80, 120, 0); // red
+	lcd.start(&lcd.par);
+	
+	lcd.draw_pixel(&lcd.par, 80, 120, 0xFFFF); // red
 	_delay_ms(500);
-	lcd.draw_pixel(&lcd.par, 90, 120, 0); // green
+	lcd.draw_pixel(&lcd.par, 90, 120, 0xFFFF); // green
 	_delay_ms(500);
-	lcd.draw_pixel(&lcd.par, 100, 120, 0); // blue
+	lcd.draw_pixel(&lcd.par, 100, 120, 0xFFFF); // blue
 	_delay_ms(500);
-	lcd.draw_pixel(&lcd.par, 120, 120, 0); // white
+	lcd.draw_pixel(&lcd.par, 120, 120, 0xFFFF); // white
 	_delay_ms(500);
 	lcd.fill_screen(&lcd.par, ST77XX_RED);
 	_delay_ms(500);
-	lcd.fill_screen(&lcd.par, ST77XX_GREEN);
+	//lcd.fill_screen(&lcd.par, ST77XX_GREEN);
+	//_delay_ms(500);
+	//lcd.fill_screen(&lcd.par, ST77XX_BLUE);
+	//_delay_ms(500);
+	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, ST77XX_BLACK);
 	_delay_ms(500);
-	lcd.fill_screen(&lcd.par, ST77XX_BLUE);
-	_delay_ms(500);
+	lcd.drawstring12x16(&lcd.par, "Hello World!!", 10, 40, ST77XX_WHITE, ST77XX_RED);
 	
+	
+	lcd.draw_line(&lcd.par,0,0,240,240,ST77XX_BLACK);
+	
+	lcd.stop(&lcd.par);
 
 	while(1);
 }
