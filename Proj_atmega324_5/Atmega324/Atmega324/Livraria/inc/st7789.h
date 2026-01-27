@@ -100,13 +100,6 @@ typedef struct
 
 ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb);
 
-void st7789_draw_one_pixel_middle(ST7789_par *par);
-void st7789_draw_middle_pixel_atomic(ST7789_par* par);
-void st7789_pixel_once(ST7789_par *par);
-void st7789_init_minimal_no_cs(ST7789_par *par);
-void st7789_draw_middle_pixel_no_cs(ST7789_par *par);
-void st7789_draw_one_pixel_raw(ST7789_par *par);
-
 #endif
 
 /*** EOF ***/

@@ -23,14 +23,16 @@ int main(void) {
 	//_delay_ms(500);
 	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, ST77XX_BLACK);
 	_delay_ms(500);
-	lcd.drawstring12x16(&lcd.par, "Hello World!!", 10, 40, ST77XX_WHITE, ST77XX_RED);
-	
 	
 	lcd.draw_line(&lcd.par,120,120,220,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,120,120,20,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,20,220,220,220,ST77XX_BLACK);
-	
-	lcd.stop(&lcd.par);
 
-	while(1);
+	while(1){
+		
+		lcd.drawstring12x16(&lcd.par, "Hello World!!  ", 10, 40, ST77XX_WHITE, ST77XX_RED);
+		_delay_ms(3000);
+		lcd.drawstring12x16(&lcd.par, "Goodbye World!!", 10, 40, ST77XX_GREEN, ST77XX_RED);
+		_delay_ms(3000);
+	}
 }

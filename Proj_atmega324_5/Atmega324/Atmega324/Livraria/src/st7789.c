@@ -215,7 +215,6 @@ void st7789_drawfont8x12(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16
 			st7789_data(par, color & 0xFF);
 		}
 	}
-
 }
 
 void st7789_drawstring8x12(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
