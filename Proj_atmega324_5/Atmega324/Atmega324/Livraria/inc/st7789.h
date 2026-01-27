@@ -4,6 +4,8 @@ Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: ST7789
 Date:     23/01/2026
+Comment:
+	Using Adafruit defines
 ************************************************************************/
 #ifndef ST7789_H
 	#define ST7789_H
@@ -65,8 +67,8 @@ Date:     23/01/2026
 
 typedef struct
 {
-	dev_atmega324* dev;
-	Atmega324SerialPeripherialInterface_TypeDef* spi;
+	dev_atmega324* const dev;
+	Atmega324SerialPeripherialInterface_TypeDef* const spi;
 	const uint8_t cs_pin;
 	const uint8_t dc_pin;
 	const uint8_t rst_pin;
@@ -101,6 +103,5 @@ typedef struct
 ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb);
 
 #endif
-
 /*** EOF ***/
 

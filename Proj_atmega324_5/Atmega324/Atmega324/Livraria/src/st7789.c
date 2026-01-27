@@ -4,7 +4,7 @@ Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License     
 Hardware: ST7789
 Date:     23/01/2026
-************************************************************************/
+*************************************************************************/
 
 /*** Library ***/
 #include "st7789.h"
@@ -69,19 +69,19 @@ void st7789_init_seq(ST7789_par* par) {
 	st7789_start(par);
 	/***/
 	//st7789_start(par);
-	st7789_cmd(par, 0x01); // SWRESET
+	st7789_cmd(par, ST77XX_SWRESET); // SWRESET
 	st7789_stop(par);
 	
 	_delay_ms(150);
 	
 	st7789_start(par);
-	st7789_cmd(par, 0x11); // SLPOUT
+	st7789_cmd(par, ST77XX_SLPOUT); // SLPOUT
 	st7789_stop(par);
 	
 	_delay_ms(120);
 	
 	st7789_start(par);
-	st7789_cmd(par, 0x3A); // COLMOD
+	st7789_cmd(par, ST77XX_COLMOD); // COLMOD
 	st7789_data(par, 0x55); // 0x55, 0x05
 	//st7789_stop(par);
 
@@ -92,7 +92,7 @@ void st7789_init_seq(ST7789_par* par) {
 
 	// CASET
 	//st7789_start(par);
-	st7789_cmd(par, 0x2A);
+	st7789_cmd(par, ST77XX_CASET);
 	st7789_data(par, 0x00);
 	st7789_data(par, 0x00);
 	st7789_data(par, 0x00); // 240
@@ -101,7 +101,7 @@ void st7789_init_seq(ST7789_par* par) {
 	
 	// RASET
 	//st7789_start(par);
-	st7789_cmd(par, 0x2B);
+	st7789_cmd(par, ST77XX_RASET);
 	st7789_data(par, 0x00);
 	st7789_data(par, 0x00);
 	st7789_data(par, 0x00); // 0x01 0x3F V 0x01 0x40 - 320, 0x00 0xEF - 239
@@ -109,20 +109,20 @@ void st7789_init_seq(ST7789_par* par) {
 	//st7789_stop(par);
 	
 	//st7789_start(par);
-	st7789_cmd(par, 0x21); // INVON
+	st7789_cmd(par, ST77XX_INVON); // INVON
 	//st7789_stop(par);
 
 	_delay_ms(10);
 
 	//st7789_start(par);
-	st7789_cmd(par, 0x13); // NORON
+	st7789_cmd(par, ST77XX_NORON); // NORON
 	//st7789_stop(par);
 	
 	_delay_ms(10);
 	
 	/***/
 	//st7789_start(par);
-	st7789_cmd(par, 0x29); // DISPON
+	st7789_cmd(par, ST77XX_DISPON); // DISPON
 	//st7789_stop(par);
 	/***/
 	
@@ -293,6 +293,47 @@ void st7789_test_pin(ST7789_par* par, uint8_t pin) {
 	}
 }
 
+/*** Setup ***/
+void setup_gpio(ST7789_par* par){
+	// Configure GPIOs as output
+	par->dev->gpiob->ddr.var |= ((1 << par->cs_pin) |
+	(1 << par->dc_pin) |
+	(1 << par->rst_pin) |
+	(1 << par->sda_pin) |
+	(1 << par->scl_pin));
+
+	// Initial states
+	par->dev->gpiob->port.var |= ((1 << par->cs_pin) | (1 << par->rst_pin));
+	par->dev->gpiob->port.var &= ~(1 << par->dc_pin);
+}
+
+void setup_spi(ST7789_par* par){
+	// SPI: Master, MODE0
+	par->spi->spcr0.var = ((1 << SPE) | (1 << MSTR));
+	// SPI: Master, MODE3
+	//par->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
+	// SPI: fclk/2
+	par->spi->spcr0.par.spr = 0;
+	par->spi->spsr0.par.spi2x = 1;
+	// fclk / 16
+	//par->spi->spcr0.par.spr = 1;
+	//par->spi->spsr0.par.spi2x = 0;
+	// fclk / 128
+	//par->spi->spcr0.par.spr = 3;
+	//par->spi->spsr0.par.spi2x = 0;
+}
+
+void boot_screen(ST7789_par* par){
+	U_word color = { .var = 0x0340 };
+	st7789_start(par);
+	st7789_set_window(par, 0, 0, 239, 239);
+	for (uint32_t i = 0; i < 240UL * 240; i++) {
+		st7789_data(par, color.par.h);
+		st7789_data(par, color.par.l);
+	}
+	st7789_stop(par);
+}
+
 /*** Enable ST7789 handler ***/
 ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb) {
 	ST7789 st = {
@@ -324,46 +365,23 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.test_pin = st7789_test_pin
 	};
 
-	// Configure GPIOs as output
-	dev->gpiob->ddr.var |= ((1 << st.par.cs_pin) |
-							(1 << st.par.dc_pin) |
-	                        (1 << st.par.rst_pin) |
-	                        (1 << st.par.sda_pin) |
-	                        (1 << st.par.scl_pin));
+	// Configure GPIOs
+	setup_gpio(&st.par);
 
-	// Initial states
-	dev->gpiob->port.var |= ((1 << st.par.cs_pin) | (1 << st.par.rst_pin));
-	dev->gpiob->port.var &= ~(1 << st.par.dc_pin);
-
-	// Enable SPI as Master
-	// SPI: Master, MODE0
-	spi->spcr0.var = ((1 << SPE) | (1 << MSTR));
-	// SPI: Master, MODE3
-	//spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
-	// SPI: fclk/2
-	spi->spcr0.par.spr = 0;
-	spi->spsr0.par.spi2x = 1;
-	// fclk / 16
-	//spi->spcr0.par.spr = 1;
-	//spi->spsr0.par.spi2x = 0;
-	// fclk / 128
-	//spi->spcr0.par.spr = 3;
-	//spi->spsr0.par.spi2x = 0;
+	// Enable SPI
+	setup_spi(&st.par);
+	
 	// Hardware reset
 	st7789_reset(&st.par);
+	
 	// Initialization sequence
 	st7789_init_seq(&st.par);
 	
-	U_word color = { .var = 0x0340 };
-	
-	st7789_start(&st.par);
-	st7789_set_window(&st.par, 0, 0, 239, 239);
-	for (uint32_t i = 0; i < 240UL * 240; i++) {
-		st7789_data(&st.par, color.par.h);
-		st7789_data(&st.par, color.par.l);
-	}
-	st7789_stop(&st.par);
+	// Initial screen
+	boot_screen(&st.par);
 
 	return st;
 }
+
+/*** EOF ***/
 

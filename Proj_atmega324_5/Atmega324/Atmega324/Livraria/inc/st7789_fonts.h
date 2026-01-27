@@ -5,6 +5,9 @@ License:  GNU General Public License
 Hardware: ST7789
 Date:     23/01/2026
 ************************************************************************/
+#ifndef ST7789_FONTS_H
+	#define ST7789_FONTS_H
+
 /*** Library ***/
 #include <stdint.h>
 #include <inttypes.h>
@@ -13,3 +16,7 @@ Date:     23/01/2026
 
 extern const uint8_t PROGMEM font8x12[];
 extern const uint16_t PROGMEM font16x16[];
+
+#endif
+/*** EOF ***/
+

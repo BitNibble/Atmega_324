@@ -96,7 +96,7 @@ typedef struct {
 	// Watchdog Timer (WDT)
 	Atmega324WatchdogTimer_TypeDef* const wdt;
 	// SREG
-	SREG_TypeDef* status;
+	SREG_TypeDef* const status;
 } dev_atmega324;
 
 dev_atmega324* dev(void);
