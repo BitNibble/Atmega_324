@@ -41,7 +41,8 @@ static const dev_atmega324 atmega324_setup = {
 	.twi = (Atmega324TwoWireSerialInterface_TypeDef*) 0x00B8,
 	.usart0 = (Atmega324Usart0_TypeDef*) 0x00C0,
 	.usart1 = (Atmega324Usart1_TypeDef*) 0x00C8,
-	.wdt = (Atmega324WatchdogTimer_TypeDef*) 0x0060
+	.wdt = (Atmega324WatchdogTimer_TypeDef*) 0x0060,
+	.status = (SREG_TypeDef*) 0x5F
 };
 // Singleton accessor
 dev_atmega324* dev(void){ return (dev_atmega324*) &atmega324_setup; }

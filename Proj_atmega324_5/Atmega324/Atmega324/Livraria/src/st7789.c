@@ -131,34 +131,29 @@ void st7789_init_seq(ST7789_par* par) {
 	st7789_stop(par);
 }
 
+void st7789_set_window(ST7789_par* par, uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
+{
+	U_word w;
+
+	st7789_cmd(par, ST77XX_CASET);
+	w = writeHLbyte(x0 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+	w = writeHLbyte(x1 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+
+	st7789_cmd(par, ST77XX_RASET);
+	w = writeHLbyte(y0 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+	w = writeHLbyte(y1 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+
+	st7789_cmd(par, ST77XX_RAMWR);
+}
+
 /*** Draw a single pixel ***/
 void st7789_draw_pixel(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color) {
 	U_word data = writeHLbyte(color);
 	
 	if(x >= par->width || y >= par->height) return;
 
-	// Column address (x)
-	U_word xs = writeHLbyte(x + ST7789_X_OFFSET);
-	U_word xe = writeHLbyte(x + ST7789_X_OFFSET);
-
-	st7789_cmd(par, 0x2A);
-	st7789_data(par, xs.par.h);
-	st7789_data(par, xs.par.l);
-	st7789_data(par, xe.par.h);
-	st7789_data(par, xe.par.l);
-
-	// Row address (y)
-	U_word ys = writeHLbyte(y + ST7789_Y_OFFSET);
-	U_word ye = writeHLbyte(y + ST7789_Y_OFFSET);
-
-	st7789_cmd(par, 0x2B);
-	st7789_data(par, ys.par.h);
-	st7789_data(par, ys.par.l);
-	st7789_data(par, ye.par.h);
-	st7789_data(par, ye.par.l);
-
-	// RAM write
-	st7789_cmd(par, 0x2C); // RAMWR
+	st7789_set_window(par, x, y, x, y);
+	
 	// Send pixel data MSB first
 	st7789_data(par, data.par.h);
 	st7789_data(par, data.par.l);
@@ -170,21 +165,6 @@ void st7789_fill_screen(ST7789_par* par, uint16_t color) {
 			st7789_draw_pixel(par, x, y, color);
 		}
 	}
-}
-
-void st7789_set_window(ST7789_par* par, uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
-{
-	U_word w;
-
-	st7789_cmd(par, ST77XX_CASET);
-	w = writeHLbyte(x0); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-	w = writeHLbyte(x1); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-
-	st7789_cmd(par, ST77XX_RASET);
-	w = writeHLbyte(y0); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-	w = writeHLbyte(y1); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-
-	st7789_cmd(par, ST77XX_RAMWR);
 }
 
 void st7789_drawfont8x12(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
@@ -374,16 +354,14 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 	// Initialization sequence
 	st7789_init_seq(&st.par);
 	
-	U_word color = { .var = 0 };
+	U_word color = { .var = 0x0340 };
 	
 	st7789_start(&st.par);
-	
 	st7789_set_window(&st.par, 0, 0, 239, 239);
 	for (uint32_t i = 0; i < 240UL * 240; i++) {
 		st7789_data(&st.par, color.par.h);
 		st7789_data(&st.par, color.par.l);
 	}
-	
 	st7789_stop(&st.par);
 
 	return st;

@@ -7,9 +7,6 @@ Date:     23/01/2026
 ************************************************************************/
 #include "st7789_fonts.h"
 
-/**/
-
-// Generated PROGMEM 8x12 font
 const uint8_t PROGMEM font8x12[] = {
 	// ' ' (32)
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -204,8 +201,6 @@ const uint8_t PROGMEM font8x12[] = {
 };
 
 /********************************************************************/
-
-#include <avr/pgmspace.h>
 
 const uint16_t PROGMEM font16x16[] = {
 
