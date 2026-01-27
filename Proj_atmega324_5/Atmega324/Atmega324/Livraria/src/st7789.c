@@ -8,7 +8,6 @@ Date:     23/01/2026
 
 /*** Library ***/
 #include "st7789.h"
-#include "st7789_fonts.h"
 #include <stdlib.h>
 
 /*** Optional X/Y offsets for 240x240 modules ***/
@@ -282,6 +281,40 @@ void st7789_draw_line(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t 
 	}
 }
 
+void st7789_dump_buffer( ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent ){
+	if(!buf) return;
+
+	for(uint16_t y = 0; y < bh; y++){
+		uint16_t sy = y0 + y;
+		if(sy >= par->height) continue;
+
+		for(uint16_t x = 0; x < bw; x++){
+			uint16_t sx = x0 + x;
+			if(sx >= par->width) continue;
+
+			uint16_t color = buf[y * bw + x];
+
+			if(color == transparent) continue;
+
+			st7789_draw_pixel(par, sx, sy, color);
+		}
+	}
+}
+
+void st7789_dump_image( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_t *img, uint16_t w, uint16_t h, uint16_t transparent ){
+	for (uint16_t y = 0; y < h; y++) {
+		for (uint16_t x = 0; x < w; x++) {
+
+			uint16_t color = pgm_read_word(img + (y * w + x));
+
+			if (color == transparent)
+			continue;   // ?? leave background untouched
+
+			st7789_draw_pixel(par, x0 + x, y0 + y, color);
+		}
+	}
+}
+
 /*** Test pin blink for debugging ***/
 void st7789_test_pin(ST7789_par* par, uint8_t pin) {
 	if(pin >= 8) return;
@@ -362,6 +395,8 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.drawfont16x16 = st7789_drawfont16x16,
 		.drawstring12x16 = st7789_drawstring12x16,
 		.draw_line = st7789_draw_line,
+		.dump_buffer = st7789_dump_buffer,
+		.dump_image = st7789_dump_image,
 		.test_pin = st7789_test_pin
 	};
 

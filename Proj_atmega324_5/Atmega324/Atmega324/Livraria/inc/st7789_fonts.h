@@ -16,6 +16,7 @@ Date:     23/01/2026
 
 extern const uint8_t PROGMEM font8x12[];
 extern const uint16_t PROGMEM font16x16[];
+extern const uint16_t PROGMEM star36x36[36][36];
 
 #endif
 /*** EOF ***/

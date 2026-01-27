@@ -1,3 +1,10 @@
+/************************************************************************
+	MAIN
+Author:   <sergio.salazar.santos@gmail.com>
+License:  GNU General Public License
+Hardware: Atmega 324
+Date:     23/01/2026
+************************************************************************/
 #include "atmega324.h"
 #include "st7789.h"
 
@@ -27,6 +34,10 @@ int main(void) {
 	lcd.draw_line(&lcd.par,120,120,220,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,120,120,20,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,20,220,220,220,ST77XX_BLACK);
+	_delay_ms(500);
+	
+	lcd.dump_image(&lcd.par, 102, 70, &star36x36[0][0], 36, 36, 0x0001);
+	lcd.dump_image(&lcd.par, 102, 160, &star36x36[0][0], 36, 36, 0x0001);
 
 	while(1){
 		
