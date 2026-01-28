@@ -63,6 +63,24 @@ static inline void st7789_data(ST7789_par* par, uint8_t d) {
 	st7789_spi_tx(par, d);
 }
 
+void st7789_set_caset(ST7789_par* par, uint16_t x0, uint16_t x1)
+{
+	U_word w;
+	
+	st7789_cmd(par, ST77XX_CASET);
+	w = writeHLbyte(x0 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+	w = writeHLbyte(x1 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+}
+
+void st7789_set_raset(ST7789_par* par, uint16_t y0, uint16_t y1)
+{
+	U_word w;
+
+	st7789_cmd(par, ST77XX_RASET);
+	w = writeHLbyte(y0 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+	w = writeHLbyte(y1 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+}
+
 /*** Initialization sequence ***/
 void st7789_init_seq(ST7789_par* par) {
 	st7789_start(par);
@@ -91,20 +109,12 @@ void st7789_init_seq(ST7789_par* par) {
 
 	// CASET
 	//st7789_start(par);
-	st7789_cmd(par, ST77XX_CASET);
-	st7789_data(par, 0x00);
-	st7789_data(par, 0x00);
-	st7789_data(par, 0x00); // 240
-	st7789_data(par, 0xEF); 
+	st7789_set_caset(par, 0x0000, 0x00EF);
 	//st7789_stop(par);
 	
 	// RASET
 	//st7789_start(par);
-	st7789_cmd(par, ST77XX_RASET);
-	st7789_data(par, 0x00);
-	st7789_data(par, 0x00);
-	st7789_data(par, 0x00); // 0x01 0x3F V 0x01 0x40 - 320, 0x00 0xEF - 239
-	st7789_data(par, 0xEF); 
+	st7789_set_raset(par, 0x0000, 0x00EF); 
 	//st7789_stop(par);
 	
 	//st7789_start(par);
@@ -132,30 +142,29 @@ void st7789_init_seq(ST7789_par* par) {
 
 void st7789_set_window(ST7789_par* par, uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
 {
-	U_word w;
+	st7789_set_caset(par, x0, x1);
 
-	st7789_cmd(par, ST77XX_CASET);
-	w = writeHLbyte(x0 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-	w = writeHLbyte(x1 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-
-	st7789_cmd(par, ST77XX_RASET);
-	w = writeHLbyte(y0 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
-	w = writeHLbyte(y1 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
+	st7789_set_raset(par, y0, y1);
 
 	st7789_cmd(par, ST77XX_RAMWR);
 }
 
-/*** Draw a single pixel ***/
-void st7789_draw_pixel(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color) {
-	U_word data = writeHLbyte(color);
-	
-	if(x >= par->width || y >= par->height) return;
-
-	st7789_set_window(par, x, y, x, y);
+void st7789_shift_pixel(ST7789_par* par, uint16_t color) {
+	U_word data = { .var = color };
 	
 	// Send pixel data MSB first
 	st7789_data(par, data.par.h);
 	st7789_data(par, data.par.l);
+}
+
+/*** Draw a single pixel ***/
+void st7789_draw_pixel(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color) {
+	
+	if(x >= par->width || y >= par->height) return;
+
+	st7789_set_window(par, x, y, x, y);
+	// Send pixel data MSB first
+	st7789_shift_pixel(par, color);
 }
 
 void st7789_fill_screen(ST7789_par* par, uint16_t color) {
@@ -164,6 +173,20 @@ void st7789_fill_screen(ST7789_par* par, uint16_t color) {
 			st7789_draw_pixel(par, x, y, color);
 		}
 	}
+}
+
+void st7789_draw_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_t bg){
+	U_word FG = { .var = fg };
+	U_word BG = { .var = bg };
+	U_byte BYTE = { .var = byte };
+	if(BYTE.par.bit7){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit6){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit5){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit4){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit3){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit2){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit1){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
+	if(BYTE.par.bit0){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
 }
 
 void st7789_drawfont8x12(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
@@ -187,12 +210,7 @@ void st7789_drawfont8x12(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16
 	for(uint8_t row = 0; row < h; row++)
 	{
 		uint8_t bits = pgm_read_byte(&font8x12[base + row]); // <-- must use &font8x12[index]!
-		for(uint8_t col = 0; col < w; col++)
-		{
-			uint16_t color = (bits & (0x80 >> col)) ? fg : bg;
-			st7789_data(par, color >> 8);
-			st7789_data(par, color & 0xFF);
-		}
+		st7789_draw_bits(par, bits, fg, bg);
 	}
 }
 
@@ -242,15 +260,10 @@ void st7789_drawfont16x16(ST7789_par* par, char c, uint16_t x, uint16_t y, uint1
 	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
 
 	for(uint8_t row = 0; row < glyph_height; row++) {
-		uint16_t bits = pgm_read_word(&font16x16[base + row]);
-		for(uint8_t col = 0; col < glyph_width; col++) 
-		{
-			uint16_t color = (bits & (0x8000 >> col)) ? fg : bg;
-			st7789_data(par, color >> 8);
-			st7789_data(par, color & 0xFF);
-		}
+		U_word bits = { .var = pgm_read_word(&font16x16[base + row]) };
+		st7789_draw_bits(par, bits.par.h, fg, bg);
+		st7789_draw_bits(par, bits.par.l, fg, bg);
 	}
-
 }
 
 void st7789_drawstring12x16(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
