@@ -151,7 +151,6 @@ void st7789_set_window(ST7789_par* par, uint16_t x0, uint16_t y0, uint16_t x1, u
 
 void st7789_shift_pixel(ST7789_par* par, uint16_t color) {
 	U_word data = { .var = color };
-	
 	// Send pixel data MSB first
 	st7789_data(par, data.par.h);
 	st7789_data(par, data.par.l);
@@ -333,6 +332,141 @@ void st7789_draw_line(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t 
 	}
 }
 
+#include <stdint.h>
+#include <math.h>
+
+/*** Draw line using y = m*x + b ***/
+void st7789_draw_line_eq(ST7789_par* par, float m, float b, int x_start, int x_end, uint16_t color){
+	if(x_end < x_start) {
+		// swap to ensure x_start <= x_end
+		int tmp = x_start; x_start = x_end; x_end = tmp;
+	}
+
+	for(int x = x_start; x <= x_end; x++) {
+		float y_f = m * x + b;
+		int y = (int)(y_f + 0.5f); // round to nearest integer
+
+		if(x < 0 || x >= (int)par->width) continue;
+		if(y < 0 || y >= (int)par->height) continue;
+
+		st7789_draw_pixel(par, x, y, color);
+	}
+}
+
+void st7789_draw_circle( ST7789_par* par, int x0, int y0, int r, uint16_t color ){
+	if(r <= 0) return;
+
+	int x = r;
+	int y = 0;
+	int err = 1 - x;
+
+	while(x >= y) {
+		st7789_draw_pixel(par, x0 + x, y0 + y, color);
+		st7789_draw_pixel(par, x0 + y, y0 + x, color);
+		st7789_draw_pixel(par, x0 - y, y0 + x, color);
+		st7789_draw_pixel(par, x0 - x, y0 + y, color);
+		st7789_draw_pixel(par, x0 - x, y0 - y, color);
+		st7789_draw_pixel(par, x0 - y, y0 - x, color);
+		st7789_draw_pixel(par, x0 + y, y0 - x, color);
+		st7789_draw_pixel(par, x0 + x, y0 - y, color);
+
+		y++;
+
+		if(err < 0) {
+			err += 2*y + 1;
+			} else {
+			x--;
+			err += 2*(y - x) + 1;
+		}
+	}
+}
+
+/*** Draw circle in real time using equation y = sqrt(r^2 - x^2) ***/
+void st7789_draw_circle_eq(ST7789_par* par, int cx, int cy, int r, uint16_t color){
+	for (int x = 0; x <= r; x++) {
+		int y = (int)(sqrt(r*r - x*x) + 0.5f); // round to nearest integer
+
+		// plot all 8 symmetric points
+		st7789_draw_pixel(par, cx + x, cy + y, color);
+		st7789_draw_pixel(par, cx - x, cy + y, color);
+		st7789_draw_pixel(par, cx + x, cy - y, color);
+		st7789_draw_pixel(par, cx - x, cy - y, color);
+
+		st7789_draw_pixel(par, cx + y, cy + x, color);
+		st7789_draw_pixel(par, cx - y, cy + x, color);
+		st7789_draw_pixel(par, cx + y, cy - x, color);
+		st7789_draw_pixel(par, cx - y, cy - x, color);
+	}
+}
+
+void st7789_fill_circle_v1( ST7789_par* par, int x0, int y0, int r, uint16_t color ){
+	if(r <= 0) return;
+
+	int x = r;
+	int y = 0;
+	int err = 1 - x;
+
+	while(x >= y) {
+		st7789_draw_line(par, x0 - x, y0 + y, x0 + x, y0 + y, color);
+		st7789_draw_line(par, x0 - y, y0 + x, x0 + y, y0 + x, color);
+		st7789_draw_line(par, x0 - x, y0 - y, x0 + x, y0 - y, color);
+		st7789_draw_line(par, x0 - y, y0 - x, x0 + y, y0 - x, color);
+
+		y++;
+
+		if(err < 0) {
+			err += 2*y + 1;
+			} else {
+			x--;
+			err += 2*(y - x) + 1;
+		}
+	}
+}
+
+void st7789_fill_circle_v2( ST7789_par* par, int x0, int y0, int r, uint16_t color ){
+	int x = r;
+	int y = 0;
+	int err = 1 - x;
+
+	while(x >= y) {
+		st7789_draw_line(par, x0 + x, y0 - y, x0 + x, y0 + y, color);
+		st7789_draw_line(par, x0 - x, y0 - y, x0 - x, y0 + y, color);
+		st7789_draw_line(par, x0 + y, y0 - x, x0 + y, y0 + x, color);
+		st7789_draw_line(par, x0 - y, y0 - x, x0 - y, y0 + x, color);
+
+		y++;
+
+		if(err < 0) {
+			err += 2*y + 1;
+			} else {
+			x--;
+			err += 2*(y - x) + 1;
+		}
+	}
+}
+
+void st7789_draw_star5( ST7789_par* par, int cx, int cy, int r_outer, int r_inner, uint16_t color ){
+	int x[10];
+	int y[10];
+
+	// Start pointing up
+	float angle = -M_PI / 2.0f;
+	float step  = M_PI / 5.0f; // 36°
+
+	for(int i = 0; i < 10; i++) {
+		int r = (i & 1) ? r_inner : r_outer;
+		x[i] = cx + (int)(r * cosf(angle));
+		y[i] = cy + (int)(r * sinf(angle));
+		angle += step;
+	}
+
+	// Connect points
+	for(int i = 0; i < 10; i++) {
+		int j = (i + 1) % 10;
+		st7789_draw_line(par, x[i], y[i], x[j], y[j], color);
+	}
+}
+
 void st7789_dump_buffer( ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent ){
 	if(!buf) return;
 
@@ -449,6 +583,12 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.drawfont24x24 = st7789_drawfont24x24,
 		.drawstring16x24 = st7789_drawstring16x24,
 		.draw_line = st7789_draw_line,
+		.draw_line_eq = st7789_draw_line_eq,
+		.draw_circle = st7789_draw_circle,
+		.draw_circle_eq = st7789_draw_circle_eq,
+		.fill_circle_v1 = st7789_fill_circle_v1,
+		.fill_circle_v2 = st7789_fill_circle_v2,
+		.draw_star5 = st7789_draw_star5,
 		.dump_buffer = st7789_dump_buffer,
 		.dump_image = st7789_dump_image,
 		.test_pin = st7789_test_pin

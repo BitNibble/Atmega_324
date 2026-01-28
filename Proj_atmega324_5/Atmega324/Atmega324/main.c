@@ -41,6 +41,13 @@ int main(void) {
 	_delay_ms(500);
 	
 	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, ST77XX_RED);
+	_delay_ms(500);
+	lcd.fill_circle_v2(&lcd.par, 180, 130, 30, ST77XX_MAGENTA);
+	_delay_ms(500);
+	lcd.draw_star5(&lcd.par, 200, 200, 30, 15, ST77XX_CYAN);
+	_delay_ms(500);
+	lcd.draw_circle_eq(&lcd.par, 30, 165, 25, ST77XX_ORANGE);
+	_delay_ms(500);
 
 	while(1){
 		
