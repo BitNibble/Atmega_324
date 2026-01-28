@@ -7,6 +7,7 @@ Date:     23/01/2026
 ************************************************************************/
 #include "atmega324.h"
 #include "st7789.h"
+#include <stdlib.h>
 
 int main(void) {
 	ST7789 lcd = st7789_enable(dev(),dev()->spi,NULL);
@@ -48,6 +49,10 @@ int main(void) {
 	_delay_ms(500);
 	lcd.draw_circle_eq(&lcd.par, 30, 165, 25, ST77XX_ORANGE);
 	_delay_ms(500);
+	lcd.draw_line_eq(&lcd.par, 1, 0, 130, 185, ST77XX_WHITE);
+	_delay_ms(500);
+	
+	lcd.draw_random_circles(&lcd, 50);
 
 	while(1){
 		

@@ -343,7 +343,8 @@ void st7789_draw_line_eq(ST7789_par* par, float m, float b, int x_start, int x_e
 	}
 
 	for(int x = x_start; x <= x_end; x++) {
-		float y_f = m * x + b;
+		float y_f = (par->height - 1) - m * x + b;
+		
 		int y = (int)(y_f + 0.5f); // round to nearest integer
 
 		if(x < 0 || x >= (int)par->width) continue;
@@ -442,6 +443,27 @@ void st7789_fill_circle_v2( ST7789_par* par, int x0, int y0, int r, uint16_t col
 			x--;
 			err += 2*(y - x) + 1;
 		}
+	}
+}
+
+void draw_random_circles(ST7789* lcd, uint8_t num){
+	for(int i = 0; i < num; i++) {
+		// Random position
+		int x = rand() % lcd->par.width;
+		int y = rand() % lcd->par.height;
+
+		// Random size 1, 2, or 3 pixels
+		int size = 1 + (rand() % 8);
+
+		// Random color based on size
+		uint16_t color;
+		if(size < 3) color = ST77XX_WHITE;
+		else if(size < 6) color = ST77XX_YELLOW;
+		else color = ST77XX_ORANGE;
+
+		// Draw the star (use your circle function for size >1, pixel for size==1)
+		if(size == 1) lcd->draw_pixel(&lcd->par, x, y, color);
+		else lcd->fill_circle_v1(&lcd->par, x, y, size, color);
 	}
 }
 
@@ -588,6 +610,7 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.draw_circle_eq = st7789_draw_circle_eq,
 		.fill_circle_v1 = st7789_fill_circle_v1,
 		.fill_circle_v2 = st7789_fill_circle_v2,
+		.draw_random_circles = draw_random_circles,
 		.draw_star5 = st7789_draw_star5,
 		.dump_buffer = st7789_dump_buffer,
 		.dump_image = st7789_dump_image,

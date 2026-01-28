@@ -82,7 +82,7 @@ typedef struct
 }ST7789_par;
 
 /*** Handler ***/
-typedef struct
+typedef struct ST7789
 {
 	ST7789_par par;
 	// V-table
@@ -106,6 +106,7 @@ typedef struct
 	void (*draw_circle_eq)(ST7789_par* par, int cx, int cy, int r, uint16_t color);
 	void (*fill_circle_v1)( ST7789_par* par, int x0, int y0, int r, uint16_t color );
 	void (*fill_circle_v2)( ST7789_par* par, int x0, int y0, int r, uint16_t color );
+	void (*draw_random_circles)(struct ST7789* st7789, uint8_t num);
 	void (*draw_star5)( ST7789_par* par, int cx, int cy, int r_outer, int r_inner, uint16_t color );
 	void (*dump_buffer)(ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent);
 	void (*dump_image)( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_t *img, uint16_t w, uint16_t h, uint16_t transparent );
