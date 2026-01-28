@@ -64,6 +64,7 @@ Comment:
 #define ST77XX_MAGENTA 0xF81F
 #define ST77XX_YELLOW 0xFFE0
 #define ST77XX_ORANGE 0xFC00
+#define ST77XX_GOLD 0xFFD0
 
 #define ST7789_RGB565(r,g,b) (((r & 0xF8) << 8) | ((g & 0xFC) << 3) | ((b & 0xF8) >> 3))
 
@@ -108,6 +109,7 @@ typedef struct ST7789
 	void (*fill_circle_v2)( ST7789_par* par, int x0, int y0, int r, uint16_t color );
 	void (*draw_random_circles)(struct ST7789* st7789, uint8_t num);
 	void (*draw_star5)( ST7789_par* par, int cx, int cy, int r_outer, int r_inner, uint16_t color );
+	void (*draw_bitmap_fg)(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h,uint16_t fg_color);
 	void (*dump_buffer)(ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent);
 	void (*dump_image)( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_t *img, uint16_t w, uint16_t h, uint16_t transparent );
 	void (*test_pin)(ST7789_par* par, uint8_t pin);

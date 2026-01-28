@@ -36,9 +36,8 @@ int main(void) {
 	lcd.draw_line(&lcd.par,120,120,20,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,20,220,220,220,ST77XX_BLACK);
 	_delay_ms(500);
-	lcd.dump_image(&lcd.par, 102, 70, &star36x36[0][0], 36, 36, 0x0001);
-	_delay_ms(500);
-	lcd.dump_image(&lcd.par, 102, 160, &star36x36[0][0], 36, 36, 0x0001);
+	
+	lcd.draw_bitmap_fg(&lcd.par, &star42x42_filled[0], 98, 70, 42, 42, ST77XX_GOLD);
 	_delay_ms(500);
 	
 	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, ST77XX_RED);
@@ -53,6 +52,10 @@ int main(void) {
 	_delay_ms(500);
 	
 	lcd.draw_random_circles(&lcd, 50);
+	
+	_delay_ms(500);
+	
+	lcd.draw_bitmap_fg(&lcd.par, &star42x42_filled[0], 50, 190, 42, 42, ST77XX_GOLD);
 
 	while(1){
 		

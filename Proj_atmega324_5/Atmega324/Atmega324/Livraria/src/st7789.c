@@ -14,6 +14,11 @@ Date:     23/01/2026
 #define ST7789_X_OFFSET 0
 #define ST7789_Y_OFFSET 0
 
+// Returns the next multiple of 8 >= width
+static inline uint16_t _pad_width8(uint16_t width){
+	return (width + 7) & ~7;
+}
+
 /*** Internal inline helpers ***/
 static inline void st7789_cs(ST7789_par* par, uint8_t val) {
 	if(val) par->dev->gpiob->port.var |=  (1 << par->cs_pin);
@@ -332,9 +337,6 @@ void st7789_draw_line(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t 
 	}
 }
 
-#include <stdint.h>
-#include <math.h>
-
 /*** Draw line using y = m*x + b ***/
 void st7789_draw_line_eq(ST7789_par* par, float m, float b, int x_start, int x_end, uint16_t color){
 	if(x_end < x_start) {
@@ -489,6 +491,53 @@ void st7789_draw_star5( ST7789_par* par, int cx, int cy, int r_outer, int r_inne
 	}
 }
 
+uint8_t step_bits(uint16_t pixel_pos){
+	uint8_t val = 0;
+	switch(pixel_pos & 7){
+		case 7: val = 0; break;
+		case 6: val = 1; break;
+		case 5: val = 2; break;
+		case 4: val = 3; break;
+		case 3: val = 4; break;
+		case 2: val = 5; break;
+		case 1: val = 6; break;
+		case 0: val = 7; break;
+	}; return val;
+}
+
+void st7789_draw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color) {
+	uint16_t width = _pad_width8(w);
+	uint16_t total_pixel = width * h;
+
+	uint16_t current_byte_index = 0xFFFF; // invalid initially
+	uint8_t byte = 0;
+
+	for (uint16_t pixel = 0; pixel < total_pixel; pixel++) {
+		uint16_t x = pixel % width;
+		uint16_t y = pixel / width;
+
+		uint16_t byte_index = pixel >> 3;
+
+		// Only read progmem when entering a new byte
+		if (byte_index != current_byte_index) {
+			current_byte_index = byte_index;
+			byte = pgm_read_byte(bitmap + byte_index);
+		}
+
+		uint8_t bit = 7 - (pixel & 7);
+
+		if (byte & (1 << bit)) {
+			int16_t sx = x0 + x;
+			int16_t sy = y0 + y;
+
+			// ignore out-of-bound
+			if ((uint16_t)sx >= par->width || (uint16_t)sy >= par->height) continue;
+
+			st7789_draw_pixel(par, sx, sy, fg_color);
+		}
+	}
+}
+
 void st7789_dump_buffer( ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent ){
 	if(!buf) return;
 
@@ -612,6 +661,7 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.fill_circle_v2 = st7789_fill_circle_v2,
 		.draw_random_circles = draw_random_circles,
 		.draw_star5 = st7789_draw_star5,
+		.draw_bitmap_fg = st7789_draw_bitmap_fg,
 		.dump_buffer = st7789_dump_buffer,
 		.dump_image = st7789_dump_image,
 		.test_pin = st7789_test_pin
