@@ -97,6 +97,8 @@ typedef struct
 	void (*drawstring8x12)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
 	void (*drawfont16x16)(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
 	void (*drawstring12x16)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
+	void (*drawfont24x24)( ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
+	void (*drawstring16x24)( ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
 	void (*draw_line)(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t color);
 	void (*dump_buffer)(ST7789_par* par, const uint16_t* buf, uint16_t bw, uint16_t bh, uint16_t x0, uint16_t y0, uint16_t transparent);
 	void (*dump_image)( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_t *img, uint16_t w, uint16_t h, uint16_t transparent );

@@ -277,6 +277,45 @@ void st7789_drawstring12x16(ST7789_par* par, const char* str, uint16_t x, uint16
 	}
 }
 
+void st7789_drawfont24x24( ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg ){
+	const uint8_t first = 32;
+	const uint8_t glyph_w = 24;
+	const uint8_t glyph_h = 24;
+
+	if(c < first || c > 126) return;
+
+	uint16_t base = (c - first) * glyph_h * 3;
+
+	uint16_t w = glyph_w;
+	uint16_t h = glyph_h;
+	if(x + w > par->width)  w = par->width - x;
+	if(y + h > par->height) h = par->height - y;
+
+	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
+
+	for(uint8_t row = 0; row < h; row++) {
+		uint8_t b2 = pgm_read_byte(&font24x24[base + row*3 + 0]);
+		uint8_t b1 = pgm_read_byte(&font24x24[base + row*3 + 1]);
+		uint8_t b0 = pgm_read_byte(&font24x24[base + row*3 + 2]);
+
+		st7789_draw_bits(par, b2, fg, bg);
+		st7789_draw_bits(par, b1, fg, bg);
+		st7789_draw_bits(par, b0, fg, bg);
+	}
+}
+
+void st7789_drawstring16x24( ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg ){
+	uint16_t cursorX = x;
+
+	while(*str){
+		char c = *str++;
+		st7789_drawfont24x24(par, c, cursorX, y, fg, bg);
+		cursorX += 16;
+
+		if(cursorX + 16 > par->width) break;
+	}
+}
+
 void st7789_draw_line(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t color)
 {
 	int dx = abs(x1 - x0);
@@ -407,6 +446,8 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.drawstring8x12 = st7789_drawstring8x12,
 		.drawfont16x16 = st7789_drawfont16x16,
 		.drawstring12x16 = st7789_drawstring12x16,
+		.drawfont24x24 = st7789_drawfont24x24,
+		.drawstring16x24 = st7789_drawstring16x24,
 		.draw_line = st7789_draw_line,
 		.dump_buffer = st7789_dump_buffer,
 		.dump_image = st7789_dump_image,

@@ -38,6 +38,9 @@ int main(void) {
 	
 	lcd.dump_image(&lcd.par, 102, 70, &star36x36[0][0], 36, 36, 0x0001);
 	lcd.dump_image(&lcd.par, 102, 160, &star36x36[0][0], 36, 36, 0x0001);
+	_delay_ms(500);
+	
+	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, ST77XX_RED);
 
 	while(1){
 		
