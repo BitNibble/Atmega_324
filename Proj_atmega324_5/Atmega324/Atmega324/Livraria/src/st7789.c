@@ -54,10 +54,13 @@ Date:     23/01/2026
 #define ST77XX_RDID4 0xDD
 
 /*** Procedure and Function Definition ***/
-// Internal inline helpers
 // Returns the next multiple of 8 >= width
-static inline uint16_t _pad_width8(uint16_t width){
+uint16_t _pad_width8(uint16_t width){
 	return (width + 7) & ~7;
+}
+
+uint16_t _glyph_size_bytes(uint16_t width, uint16_t height){
+	return ((width + 7) / 8) * height;
 }
 
 static inline void st7789_cs(ST7789_par* par, uint8_t val) {
@@ -543,7 +546,39 @@ uint8_t step_bits(uint16_t pixel_pos){
 	}; return val;
 }
 
-void st7789_draw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color) {
+void st7789_draw_raw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color){
+	uint16_t total_pixel = w * h;
+
+	uint16_t current_byte_index = 0xFFFF; // invalid initially
+	uint8_t byte = 0;
+
+	for (uint16_t pixel = 0; pixel < total_pixel; pixel++) {
+		uint16_t x = pixel % w;
+		uint16_t y = pixel / w;
+
+		uint16_t byte_index = pixel >> 3;
+
+		// Only read progmem when entering a new byte
+		if (byte_index != current_byte_index) {
+			current_byte_index = byte_index;
+			byte = pgm_read_byte(bitmap + byte_index);
+		}
+
+		uint8_t bit = 7 - (pixel & 7);
+
+		if (byte & (1 << bit)) {
+			int16_t sx = x0 + x;
+			int16_t sy = y0 + y;
+
+			// ignore out-of-bound
+			if ((uint16_t)sx >= par->width || (uint16_t)sy >= par->height) continue;
+
+			st7789_draw_pixel(par, sx, sy, fg_color);
+		}
+	}
+}
+
+void st7789_draw_adjust_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color){
 	uint16_t width = _pad_width8(w);
 	uint16_t total_pixel = width * h;
 
@@ -668,11 +703,11 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.par = {
 			.dev = dev,
 			.spi = spi,
-			.cs_pin = 4,
-			.dc_pin = 3,
-			.rst_pin = 2,
-			.sda_pin = 5,
-			.scl_pin = 7,
+			.cs_pin = ST7789_0_CS_PIN,
+			.dc_pin = ST7789_0_DC_PIN,
+			.rst_pin = ST7789_0_RST_PIN,
+			.sda_pin = ST7789_0_SDA_PIN,
+			.scl_pin = ST7789_0_SCL_PIN,
 			.width = 240,
 			.height = 240,
 			.fb = fb
@@ -699,7 +734,8 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 		.fill_circle_v2 = st7789_fill_circle_v2,
 		.draw_random_circles = draw_random_circles,
 		.draw_star5 = st7789_draw_star5,
-		.draw_bitmap_fg = st7789_draw_bitmap_fg,
+		.draw_raw_bitmap_fg = st7789_draw_raw_bitmap_fg,
+		.draw_adjust_bitmap_fg = st7789_draw_adjust_bitmap_fg,
 		.dump_buffer = st7789_dump_buffer,
 		.dump_image = st7789_dump_image,
 		.test_pin = st7789_test_pin

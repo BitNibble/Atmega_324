@@ -32,12 +32,15 @@ int main(void) {
 	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, ST77XX_BLACK);
 	_delay_ms(500);
 	
+	//lcd.draw_adjust_bitmap_fg(&lcd.par, &font24x24[('B'- 32) * _glyph_size_bytes(24, 24)], 80, 80, 24, 24, ST77XX_GOLD);
+	//_delay_ms(500);
+	
 	lcd.draw_line(&lcd.par,120,120,220,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,120,120,20,220,ST77XX_BLACK);
 	lcd.draw_line(&lcd.par,20,220,220,220,ST77XX_BLACK);
 	_delay_ms(500);
 	
-	lcd.draw_bitmap_fg(&lcd.par, &star42x42_filled[0], 98, 70, 42, 42, ST77XX_GOLD);
+	lcd.draw_adjust_bitmap_fg(&lcd.par, star42x42_filled, 98, 70, 42, 42, ST77XX_GOLD);
 	_delay_ms(500);
 	
 	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, ST77XX_RED);
@@ -55,7 +58,7 @@ int main(void) {
 	
 	_delay_ms(500);
 	
-	lcd.draw_bitmap_fg(&lcd.par, &star42x42_filled[0], 50, 190, 42, 42, ST77XX_GOLD);
+	lcd.draw_adjust_bitmap_fg(&lcd.par, star42x42_filled, 50, 190, 42, 42, ST77XX_GOLD);
 
 	while(1){
 		
