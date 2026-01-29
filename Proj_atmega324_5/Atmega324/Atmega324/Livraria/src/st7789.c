@@ -10,16 +10,56 @@ Date:     23/01/2026
 #include "st7789.h"
 #include <stdlib.h>
 
-/*** Optional X/Y offsets for 240x240 modules ***/
+/*** Define & Macros ***/
+// Optional X/Y offsets for 240x240 modules
 #define ST7789_X_OFFSET 0
 #define ST7789_Y_OFFSET 0
 
+#define ST_CMD_DELAY 0x80 // special signifier for command lists
+
+#define ST77XX_NOP 0x00
+#define ST77XX_SWRESET 0x01
+#define ST77XX_RDDID 0x04
+#define ST77XX_RDDST 0x09
+
+#define ST77XX_SLPIN 0x10
+#define ST77XX_SLPOUT 0x11
+#define ST77XX_PTLON 0x12
+#define ST77XX_NORON 0x13
+
+#define ST77XX_INVOFF 0x20
+#define ST77XX_INVON 0x21
+#define ST77XX_DISPOFF 0x28
+#define ST77XX_DISPON 0x29
+#define ST77XX_CASET 0x2A
+#define ST77XX_RASET 0x2B
+#define ST77XX_RAMWR 0x2C
+#define ST77XX_RAMRD 0x2E
+
+#define ST77XX_PTLAR 0x30
+#define ST77XX_TEOFF 0x34
+#define ST77XX_TEON 0x35
+#define ST77XX_MADCTL 0x36
+#define ST77XX_COLMOD 0x3A
+
+#define ST77XX_MADCTL_MY 0x80
+#define ST77XX_MADCTL_MX 0x40
+#define ST77XX_MADCTL_MV 0x20
+#define ST77XX_MADCTL_ML 0x10
+#define ST77XX_MADCTL_RGB 0x00
+
+#define ST77XX_RDID1 0xDA
+#define ST77XX_RDID2 0xDB
+#define ST77XX_RDID3 0xDC
+#define ST77XX_RDID4 0xDD
+
+/*** Procedure and Function Definition ***/
+// Internal inline helpers
 // Returns the next multiple of 8 >= width
 static inline uint16_t _pad_width8(uint16_t width){
 	return (width + 7) & ~7;
 }
 
-/*** Internal inline helpers ***/
 static inline void st7789_cs(ST7789_par* par, uint8_t val) {
 	if(val) par->dev->gpiob->port.var |=  (1 << par->cs_pin);
 	else    par->dev->gpiob->port.var &= ~(1 << par->cs_pin);
@@ -35,7 +75,7 @@ static inline void st7789_rst(ST7789_par* par, uint8_t val) {
 	else    par->dev->gpiob->port.var &= ~(1 << par->rst_pin);
 }
 
-/*** Reset the display ***/
+// Reset the display
 static inline void st7789_reset(ST7789_par* par) {
 	st7789_rst(par, 0); _delay_ms(10); st7789_rst(par, 1);
 	_delay_ms(120);
@@ -56,13 +96,13 @@ static inline void st7789_spi_tx(ST7789_par* par, uint8_t d) {
 	(void)par->spi->spdr0.var; // clear SPIF
 }
 
-/*** Send a command byte ***/
+// Send a command byte
 static inline void st7789_cmd(ST7789_par* par, uint8_t c) {
 	st7789_dc(par, 0);
 	st7789_spi_tx(par, c);
 }
 
-/*** Send a data byte ***/
+// Send a data byte
 static inline void st7789_data(ST7789_par* par, uint8_t d) {
 	st7789_dc(par, 1);
 	st7789_spi_tx(par, d);
@@ -86,7 +126,7 @@ void st7789_set_raset(ST7789_par* par, uint16_t y0, uint16_t y1)
 	w = writeHLbyte(y1 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
 }
 
-/*** Initialization sequence ***/
+// Initialization sequence
 void st7789_init_seq(ST7789_par* par) {
 	st7789_start(par);
 	/***/
@@ -161,7 +201,7 @@ void st7789_shift_pixel(ST7789_par* par, uint16_t color) {
 	st7789_data(par, data.par.l);
 }
 
-/*** Draw a single pixel ***/
+// Draw a single pixel
 void st7789_draw_pixel(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color) {
 	
 	if(x >= par->width || y >= par->height) return;
@@ -242,8 +282,6 @@ void st7789_drawstring8x12(ST7789_par* par, const char* str, uint16_t x, uint16_
 		if (cursorY + 12 > par->height) break;
 	}
 }
-
-/**********/
 
 void st7789_drawfont16x16(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
 {
@@ -337,7 +375,7 @@ void st7789_draw_line(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t 
 	}
 }
 
-/*** Draw line using y = m*x + b ***/
+// Draw line using y = m*x + b
 void st7789_draw_line_eq(ST7789_par* par, float m, float b, int x_start, int x_end, uint16_t color){
 	if(x_end < x_start) {
 		// swap to ensure x_start <= x_end
@@ -384,7 +422,7 @@ void st7789_draw_circle( ST7789_par* par, int x0, int y0, int r, uint16_t color 
 	}
 }
 
-/*** Draw circle in real time using equation y = sqrt(r^2 - x^2) ***/
+// Draw circle in real time using equation y = sqrt(r^2 - x^2)
 void st7789_draw_circle_eq(ST7789_par* par, int cx, int cy, int r, uint16_t color){
 	for (int x = 0; x <= r; x++) {
 		int y = (int)(sqrt(r*r - x*x) + 0.5f); // round to nearest integer
@@ -572,7 +610,7 @@ void st7789_dump_image( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_
 	}
 }
 
-/*** Test pin blink for debugging ***/
+// Test pin blink for debugging
 void st7789_test_pin(ST7789_par* par, uint8_t pin) {
 	if(pin >= 8) return;
 	for(uint8_t repeat = 0; repeat < 10; repeat++) {
@@ -624,7 +662,7 @@ void boot_screen(ST7789_par* par){
 	st7789_stop(par);
 }
 
-/*** Enable ST7789 handler ***/
+/***** Enable ST7789 handler *****/
 ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb) {
 	ST7789 st = {
 		.par = {
