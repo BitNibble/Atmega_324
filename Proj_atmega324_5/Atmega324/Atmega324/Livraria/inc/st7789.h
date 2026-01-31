@@ -19,6 +19,7 @@ Date:     23/01/2026
 #define ST7789_0_RST_PIN 2
 // Lookup Data sheet !
 #define ST7789_0_SDA_PIN 5
+#define ST7789_0_MISO_PIN 6
 #define ST7789_0_SCL_PIN 7
 // RGB to RGB656
 #define ST7789_RGB565(r,g,b) (((r & 0xF8) << 8) | ((g & 0xFC) << 3) | ((b & 0xF8) >> 3))

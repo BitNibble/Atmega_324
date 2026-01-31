@@ -666,7 +666,7 @@ void st7789_setup_gpio(ST7789_par* par){
 	(1 << par->scl_pin));
 
 	// Initial states
-	par->dev->gpiob->port.var |= ((1 << par->cs_pin) | (1 << par->rst_pin));
+	par->dev->gpiob->port.var |= ((1 << par->cs_pin) | (1 << par->rst_pin) | (1 << ST7789_0_MISO_PIN));
 	par->dev->gpiob->port.var &= ~(1 << par->dc_pin);
 }
 
