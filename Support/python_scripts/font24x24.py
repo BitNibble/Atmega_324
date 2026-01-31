@@ -24,7 +24,6 @@ def render_char(c):
     return rows
 
 with open("font24x24.txt", "w") as f:
-    f.write("#pragma once\n#include <avr/pgmspace.h>\n\n")
     f.write("const uint8_t font24x24[] PROGMEM = {\n")
 
     for c in range(FIRST, LAST + 1):

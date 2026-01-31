@@ -656,8 +656,8 @@ void st7789_test_pin(ST7789_par* par, uint8_t pin) {
 	}
 }
 
-/*** Setup ***/
-void setup_gpio(ST7789_par* par){
+/*** Default Setup ***/
+void st7789_setup_gpio(ST7789_par* par){
 	// Configure GPIOs as output
 	par->dev->gpiob->ddr.var |= ((1 << par->cs_pin) |
 	(1 << par->dc_pin) |
@@ -670,22 +670,23 @@ void setup_gpio(ST7789_par* par){
 	par->dev->gpiob->port.var &= ~(1 << par->dc_pin);
 }
 
-void setup_spi(ST7789_par* par){
+void st7789_setup_spi(ST7789_par* par){
 	// SPI: Master, MODE0
-	par->spi->spcr0.var = ((1 << SPE) | (1 << MSTR));
+	par->dev->spi->spcr0.var = ((1 << SPE) | (1 << MSTR));
 	// SPI: Master, MODE3
-	//par->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
+	//par->dev->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
 	// SPI: fclk/2
-	par->spi->spcr0.par.spr = 0;
-	par->spi->spsr0.par.spi2x = 1;
+	par->dev->spi->spcr0.par.spr = 0;
+	par->dev->spi->spsr0.par.spi2x = 1;
 	// fclk / 16
-	//par->spi->spcr0.par.spr = 1;
-	//par->spi->spsr0.par.spi2x = 0;
+	//par->dev->spi->spcr0.par.spr = 1;
+	//par->dev->spi->spsr0.par.spi2x = 0;
 	// fclk / 128
-	//par->spi->spcr0.par.spr = 3;
-	//par->spi->spsr0.par.spi2x = 0;
+	//par->dev->spi->spcr0.par.spr = 3;
+	//par->dev->spi->spsr0.par.spi2x = 0;
 }
 
+/*** Initial Screen ***/
 void boot_screen(ST7789_par* par){
 	U_word color = { .var = 0x0340 };
 	st7789_start(par);
@@ -711,6 +712,10 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 			.width = 240,
 			.height = 240,
 			.fb = fb
+		},
+		.setup = {
+			.gpio = st7789_setup_gpio,
+			.spi = st7789_setup_spi
 		},
 		.reset = st7789_reset,
 		.start = st7789_start,
@@ -742,10 +747,10 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 	};
 
 	// Configure GPIOs
-	setup_gpio(&st.par);
+	if(st.setup.gpio){st.setup.gpio(&st.par);}
 
 	// Enable SPI
-	setup_spi(&st.par);
+	if(st.setup.spi){st.setup.spi(&st.par);}
 	
 	// Hardware reset
 	st7789_reset(&st.par);

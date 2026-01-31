@@ -37,10 +37,17 @@ typedef struct
 	uint16_t *fb;
 }ST7789_par;
 
+typedef struct
+{
+	void (*gpio)(ST7789_par* par);
+	void (*spi)(ST7789_par* par);
+}ST7789_setup;
+
 /*** Handler ***/
 typedef struct ST7789
 {
 	ST7789_par par;
+	ST7789_setup setup;
 	// V-table
 	void (*reset)(ST7789_par* par);
 	void (*start)(ST7789_par* par);
@@ -75,6 +82,10 @@ ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_Typ
 
 uint16_t _pad_width8(uint16_t width);
 uint16_t _glyph_size_bytes(uint16_t width, uint16_t height);
+
+/*** Setup ***/
+void st7789_setup_gpio(ST7789_par* par);
+void st7789_setup_spi(ST7789_par* par);
 
 #endif
 /*** EOF ***/
