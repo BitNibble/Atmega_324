@@ -44,7 +44,7 @@ MM74C923 mm74c923_enable(volatile uint8_t *ddr, volatile uint8_t *pin, volatile 
 {
 	// LOCAL VARIABLES
 	// ALLOCACAO MEMORIA Para Estrutura
-	func_enable();
+	//func_enable();
 	vari = explode_enable();
 	MM74C923 mm74c923_setup;
 	// import parameters

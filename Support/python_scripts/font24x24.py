@@ -24,17 +24,17 @@ def render_char(c):
     return rows
 
 with open("font24x24.txt", "w") as f:
-    f.write("const uint8_t font24x24[] PROGMEM = {\n")
+    f.write("const uint8_t font24x24[] PROGMEM = {")
 
     for c in range(FIRST, LAST + 1):
         rows = render_char(chr(c))
-        f.write(f"  // '{chr(c)}' 0x{c:02X}\n")
+        f.write(f"\n// '{chr(c)}' 0x{c:02X}\n")
         for r in rows:
             f.write(
-                f"  0x{(r>>16)&0xFF:02X}, "
+                f"0x{(r>>16)&0xFF:02X}, "
                 f"0x{(r>>8)&0xFF:02X}, "
-                f"0x{r&0xFF:02X},\n"
+                f"0x{r&0xFF:02X}, "
             )
 
-    f.write("};\n")
+    f.write("\n};\n")
 

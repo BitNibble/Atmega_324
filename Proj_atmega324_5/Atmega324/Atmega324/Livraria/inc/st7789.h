@@ -2,7 +2,7 @@
 	ST7789
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
-Hardware: ST7789
+Hardware: ST7789 on Atmega324A
 Date:     23/01/2026
 ************************************************************************/
 #ifndef ST7789_H
@@ -11,7 +11,6 @@ Date:     23/01/2026
 /*** Library ***/
 #include "atmega324.h"
 #include "st7789_fonts.h"
-#include <math.h>
 
 /*** Define & Macro ***/
 #define ST7789_0_CS_PIN 4

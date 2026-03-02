@@ -2,13 +2,14 @@
 	ST7789
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License     
-Hardware: ST7789
+Hardware: ST7789 on Atmega324A
 Date:     23/01/2026
 *************************************************************************/
 
 /*** Library ***/
 #include "st7789.h"
 #include <stdlib.h>
+#include <math.h>
 
 /*** Define & Macros ***/
 // Optional X/Y offsets for 240x240 modules
@@ -592,7 +593,7 @@ void st7789_draw_adjust_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16
 		uint16_t byte_index = pixel >> 3;
 
 		// Only read progmem when entering a new byte
-		if (byte_index != current_byte_index) {
+		if (byte_index != current_byte_index){ // oneshot
 			current_byte_index = byte_index;
 			byte = pgm_read_byte(bitmap + byte_index);
 		}
