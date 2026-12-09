@@ -11,9 +11,11 @@ Update:	  08122026
 /*****************************/
 /****       MACROS        ****/
 /*****************************/
-#define FTDELAY_SIZE 256
+#define FTDELAY_SIZE 32
+#define TOGGLE_SIZE 16
 static unsigned int ft_Delay_Lock[FTDELAY_SIZE] = {0};
-static unsigned int ftCounter[FTDELAY_SIZE] = {0};
+static volatile unsigned int ftCounter[FTDELAY_SIZE] = {0};
+static volatile uint8_t toggle_flag[TOGGLE_SIZE] = {0};
 	
 /*** Local ***/
 uint8_t _get_pos(uint8_t size_block, uint8_t block_n);
@@ -253,25 +255,58 @@ void Atmega324AResetRegBits( uint8_t* reg, uint8_t n_bits, ... )
 int isPtrNull(void* ptr) {
 	return ptr ? 0 : 1; // Returns 1 if NULL, 0 otherwise
 }
+
 int isCharPtrFlush(void* ptr) {
 	if (ptr == NULL) return 1;
 	// Cast the void pointer to a char pointer to dereference it
 	return *((unsigned char*)ptr) ? 0 : 1; // Returns 1 if ' ', 0 otherwise
 }
-/*** Fall Threw Delay ***/
-int ftdelayCycles( uint8_t lock_ID, unsigned int n_cycle ) {
+/*** Miscellaneous***/
+void increment(uint16_t* value, uint16_t min, uint16_t max) {
+	*value += 1;
+	if(*value > max || *value < min){ *value = min; }
+}
+
+uint8_t toggle(uint8_t n) {
+	if (n < TOGGLE_SIZE) {
+		// Safe explicit cast to match volatile uint8_t array operations
+		toggle_flag[n] &= (uint8_t)ONE;
+		toggle_flag[n] ^= (uint8_t)ONE;
+		return toggle_flag[n];
+		} else {
+		return (uint8_t)ZERO;
+	}
+}
+/*** Fall Through Delay ***/
+int ftdelayCycles(uint8_t lock_ID, unsigned int n_cycle, void (*init)(void), void (*term)(void)) {
 	int ret = 0;
-	if( ft_Delay_Lock[lock_ID] != lock_ID) {
-		ft_Delay_Lock[lock_ID] = lock_ID;
-		ftCounter[lock_ID] = n_cycle;
-		}else{
-		if( ftCounter[lock_ID]-- );else{ ft_Delay_Lock[lock_ID] = 0; ret = 1; }
+	if (lock_ID >= FTDELAY_SIZE) return ZERO;
+
+	if (ft_Delay_Lock[lock_ID] != (lock_ID + ONE)) {
+		ft_Delay_Lock[lock_ID] = (lock_ID + ONE);
+		ftCounter[lock_ID] = (n_cycle > 0U) ? (n_cycle - 1U) : 0;
+		if(init){ init(); }
+	} else {
+		if (ftCounter[lock_ID] > 0U) {
+			ftCounter[lock_ID]--;
+		} else {
+			if(term){ term(); }
+			ret = 1; // delay expired
+		}
 	}
 	return ret;
 }
+
 void ftdelayReset(uint8_t ID) {
-	ft_Delay_Lock[ID] = 0;
+	if (ID >= FTDELAY_SIZE) return;
+	ft_Delay_Lock[ID] = 0U;
+}
+
+void ftdelayTerm(uint8_t ID) {
+	if (ID >= FTDELAY_SIZE) return;
+	ft_Delay_Lock[ID] = (ID + ONE);
 	ftCounter[ID] = 0;
 }
 
 /*** EOF ***/
+

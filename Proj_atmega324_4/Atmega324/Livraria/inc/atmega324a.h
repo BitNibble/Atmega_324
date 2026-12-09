@@ -35,18 +35,26 @@ Date:	  08122026
 #define SRAMSTART 0x0100
 #define SRAMEND 0x08FF
 #define ZERO 0
-#define ONE 1
-#define TWO 2
-#define NIBBLE_BITS 4
-#define BYTE_BITS 8
-#define WORD_BITS 16
-#define DWORD_BITS 32
-#define QWORD_BITS 64
+#define ONE 1UL
+#define TWO 2UL
+#define NIBBLE_BITS 4UL
+#define BYTE_BITS 8UL
+#define WORD_BITS 16UL
+#define DWORD_BITS 32UL
+#define QWORD_BITS 64UL
 // Macros for common operations
-#define SET_REG(REG, HBITS)		(REG |= HBITS)
-#define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
-#define READ_BIT(REG, BIT)		((REG >> BIT) & 1)
-#define TOGGLE_REG(REG, HBITS)	(REG ^= HBITS)
+#ifndef SET_REG
+	#define SET_REG(REG, HBITS)		(REG |= HBITS)
+#endif
+#ifndef CLEAR_REG
+	#define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
+#endif
+#ifndef READ_BIT
+	#define READ_BIT(REG, BIT)		((REG >> BIT) & 1)
+#endif
+#ifndef TOGGLE_REG
+	#define TOGGLE_REG(REG, HBITS)	(REG ^= HBITS)
+#endif
 
 /*******************************************************************/
 /********************** MAIN HARDWARE LAYER ************************/
@@ -138,9 +146,14 @@ void reg_set(volatile uint8_t *reg, uint8_t mask, uint8_t data);
 /*** NULL Check ***/
 int isPtrNull(void* ptr);
 int isCharPtrFlush(void* ptr);
+/*** Miscellaneous***/
+void increment(uint16_t* value, uint16_t min, uint16_t max);
+uint8_t toggle(uint8_t n);
 /*** Fall Threw Delay ***/
-int ftdelayCycles(uint8_t lock_ID, unsigned int n_cycle);
+int ftdelayCycles(uint8_t lock_ID, unsigned int n_cycle, void (*init)(void), void (*term)(void));
 void ftdelayReset(uint8_t ID);
+void ftdelayTerm(uint8_t ID);
 
 #endif
 /*** EOF ***/
+

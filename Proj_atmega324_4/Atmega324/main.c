@@ -15,6 +15,7 @@ Created: 30/12/2025
 
 #define INC_SPEED 50
 
+TIMER_COUNTER0* tc0;
 TIMER_COUNTER1* tc1;
 L293D_Handler l293d;
 
@@ -35,6 +36,13 @@ void pwm_stop(L293D_Parameter *par){
 	*par->PORT &= ~(1 << par->pin2);
 }
 
+ISR(TIMER0_COMPA_vect) {
+	if(ftdelayCycles(0, 5, NULL, NULL)){
+		dev()->gpiob->port.par.bit0 ^= 1;
+		ftdelayReset(0);
+	}
+}
+
 int main(void)
 {
 	uint16_t inc = INC_SPEED;
@@ -46,10 +54,14 @@ int main(void)
 	l293d.pwm_forward = pwm_forward;
 	l293d.pwm_reverse = pwm_reverse;
 	l293d.pwm_stop = pwm_stop;
+	tc0 = tc0_enable(2,2); // mode
+	tc0->start(1024); // pre-scaler
 	tc1 = tc1_enable(15,0); // mode
 	tc1->compareA(0x0FFF); // frequency
 	tc1->compareB(duty_cycle); // duty cycle
 	tc1->start(1); // pre-scaler
+	dev()->gpiob->ddr.par.bit0 = 1;
+	dev()->gpiob->port.par.bit0 = 1;
 	dev()->gpioa->ddr.var = 0x00;
 	dev()->gpioa->port.var = 0xF0;
 	EXPLODE gpio = explode_enable();
