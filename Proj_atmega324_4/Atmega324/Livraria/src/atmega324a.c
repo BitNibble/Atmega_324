@@ -18,14 +18,11 @@ static volatile unsigned int ftCounter[FTDELAY_SIZE] = {0};
 static volatile uint8_t toggle_flag[TOGGLE_SIZE] = {0};
 	
 /*** Local ***/
-uint8_t _get_pos(uint8_t size_block, uint8_t block_n);
-uint8_t _var_mask(uint8_t var, uint8_t Msk);
-uint8_t _var_imask(uint8_t var, uint8_t Msk);
-uint8_t _size_to_block(uint8_t size_block);
-uint8_t _block_to_size(uint8_t block);
-uint8_t _get_mask(uint8_t size_block, uint8_t Pos);
-uint8_t _mask_pos(uint8_t Msk);
-uint8_t _mask_data(uint8_t Msk, uint8_t data);
+static uint8_t _size_to_block(uint8_t size_block);
+static uint8_t _block_to_size(uint8_t block);
+static uint8_t _block_mask(uint8_t size_block, uint8_t Pos);
+static uint8_t _mask_pos(uint8_t Msk);
+static uint8_t _mask_data(uint8_t Msk, uint8_t data);
 
 /*******************************************************************/
 /********************** MAIN HARDWARE LAYER ************************/
@@ -105,6 +102,7 @@ uint16_t swapbyte(uint16_t num){uint16_t tp; tp = (num << 8); return (num >> 8) 
 uint16_t BAUDRATEnormal(uint32_t BAUD){uint32_t baudrate = F_CPU/16; baudrate /= BAUD; baudrate -= 1; return (uint16_t) baudrate;}
 uint16_t BAUDRATEdouble(uint32_t BAUD){uint32_t baudrate = F_CPU/8; baudrate /= BAUD; baudrate -= 1; return (uint16_t) baudrate;}
 uint16_t BAUDRATEsynchronous(uint32_t BAUD){uint32_t baudrate = F_CPU/2; baudrate /= BAUD; baudrate -= 1; return (uint16_t) baudrate;}
+
 #if defined(_ATMEGA324A_INSTANCE_H_)
 
 void ClockPrescalerSelect(volatile uint8_t prescaler){
@@ -130,101 +128,77 @@ void MoveInterruptsToBoot(void){
 /*******************************************************************/
 /**************** Procedure and Function definition ****************/
 /*******************************************************************/
-inline uint8_t Msk_Pos(uint8_t Msk){
-	uint8_t Pos = 0;
-	if( Msk ){
-		for( ; !(Msk & 1); Msk >>= 1, Pos++ );
-	}
-	return Pos;
+/*** Helpers ***/
+static inline uint8_t _size_to_block(uint8_t size_block) {
+	// Use 0xFFU to avoid implicit truncation warnings on uint8_t return
+	return (size_block >= BYTE_BITS) ? 0xFFU : (uint8_t)((1U << size_block) - 1U);
 }
-/*** SUB Tools ***/
-inline uint8_t _get_pos(uint8_t size_block, uint8_t block_n){
-	return size_block * block_n;
+static inline uint8_t _block_to_size(uint8_t block) {
+	// Account for the full bit-width of unsigned int when using __builtin_clz
+	const unsigned int uint_bits = sizeof(unsigned int) * BYTE_BITS;
+	return block ? (uint8_t)(uint_bits - (unsigned int)__builtin_clz(block)) : 0U;
 }
-inline uint8_t _var_mask(uint8_t var, uint8_t Msk){
+static inline uint8_t _block_mask(uint8_t size_block, uint8_t Pos){
+	return _size_to_block(size_block) << (Pos & 7U);
+}
+uint8_t _mask(uint8_t var, uint8_t Msk){
 	return (var & Msk);
 }
-inline uint8_t _var_imask(uint8_t var, uint8_t Msk){
-	return (var & ~Msk);
-}
-inline uint8_t _size_to_block(uint8_t size_block){
-	return (size_block >= BYTE_BITS) ? 0xFFU : ((1U << size_block) - 1);
-}
-inline uint8_t _block_to_size(uint8_t block) {
-	return block ? ((unsigned int)BYTE_BITS - __builtin_clz(block)) : 0U;
-}
-inline uint8_t _get_mask(uint8_t size_block, uint8_t Pos){
-	return _size_to_block(size_block) << Pos;
-}
-inline uint8_t _mask_pos(uint8_t Msk){
+static inline uint8_t _mask_pos(uint8_t Msk){
 	return Msk ? (unsigned int)__builtin_ctz(Msk) : 0U;
 }
-inline uint8_t _mask_data(uint8_t Msk, uint8_t data){
-	return _var_mask(data << _mask_pos(Msk), Msk);
-}
-// --- Generic helpers ---
-inline uint8_t reg_get(uint8_t reg, uint8_t Msk){
-	return _var_mask(reg, Msk) >> _mask_pos(Msk);
-}
-
-inline void reg_set(volatile uint8_t *reg, uint8_t Msk, uint8_t data){
-	*reg = _var_imask(*reg, Msk) | _mask_data(Msk, data);
+static inline uint8_t _mask_data(uint8_t Msk, uint8_t data){
+	return _mask(data << _mask_pos(Msk), Msk);
 }
 /*** Tools ***/
-void set_reg(volatile uint8_t* reg, uint8_t hbits){
-	*reg |= hbits;
+uint8_t _block_pos(uint8_t size_block, uint8_t block_n){
+	return size_block * block_n;
 }
-void clear_reg(volatile uint8_t* reg, uint8_t hbits){
-	*reg &= ~hbits;
+uint8_t _set_bit(uint8_t var, uint8_t Msk){
+	return (var | Msk);
 }
-inline uint8_t get_reg_Msk_Pos(uint8_t reg, uint8_t Msk, uint8_t Pos)
+uint8_t _clear_bit(uint8_t var, uint8_t Msk){
+	return (var & ~Msk);
+}
+// field
+uint8_t get_field(uint8_t reg, uint8_t Msk, uint8_t Pos)
 {
-	return _var_mask(reg, Msk) >> Pos;
+	return _mask(Msk, reg) >> Pos;
 }
-inline void write_reg_Msk_Pos(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data)
+void write_field(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data)
 {
-	uint8_t value = _var_imask(*reg, Msk);
-	data = _var_mask((data << Pos), Msk); value |= data; *reg = value;
+	uint8_t tmp = *reg;
+	tmp = _clear_bit(tmp, Msk) | _mask((data << Pos), Msk);
+	*reg = tmp;
 }
-inline void set_reg_Msk_Pos(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data)
+void write_encoded(volatile uint8_t* reg, uint8_t Msk, uint8_t ShiftedData)
 {
-	data = _var_mask((data << Pos), Msk); clear_reg(reg, Msk); set_reg(reg, data);
+	uint8_t tmp = *reg;
+	tmp = _clear_bit(tmp, Msk) | _mask(ShiftedData, Msk);
+	*reg = tmp;
 }
-uint8_t get_reg_Msk(uint8_t reg, uint8_t Msk)
+// block
+uint8_t get_block(uint8_t reg, uint8_t size_block, uint8_t Pos)
 {
-	return get_reg_Msk_Pos(reg, Msk, _mask_pos(Msk));
+	return get_field(reg, _block_mask(size_block, Pos), Pos);
 }
-void write_reg_Msk(volatile uint8_t* reg, uint8_t Msk, uint8_t data)
+void write_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data)
 {
-	write_reg_Msk_Pos(reg, Msk, _mask_pos(Msk), data);
+	write_field(reg, _block_mask(size_block, Pos), Pos, data);
 }
-void set_reg_Msk(volatile uint8_t* reg, uint8_t Msk, uint8_t data)
-{
-	set_reg_Msk_Pos(reg, Msk, _mask_pos(Msk), data);
-}
-uint8_t get_reg_block(uint8_t reg, uint8_t size_block, uint8_t Pos)
-{
-	return get_reg_Msk_Pos(reg, _get_mask(size_block, Pos), Pos);
-}
-void write_reg_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data)
-{
-	write_reg_Msk_Pos(reg, _get_mask(size_block, Pos), Pos, data);
-}
-void set_reg_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data)
-{
-	set_reg_Msk_Pos(reg, _get_mask(size_block, Pos), Pos, data);
-}
+// bit_block
 uint8_t get_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos)
 {
-	uint16_t n = Pos / BYTE_BITS; Pos = Pos % BYTE_BITS;
-	return get_reg_Msk_Pos((uint8_t)*(reg + n), _get_mask(size_block, Pos), Pos);
+	uint8_t n = Pos / BYTE_BITS;
+	Pos = Pos % BYTE_BITS;
+	return get_field(*(reg + n), _block_mask(size_block, Pos), Pos);
 }
-void set_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data)
-{
-	uint16_t n = Pos / BYTE_BITS; Pos = Pos % BYTE_BITS;
-	set_reg_Msk_Pos((reg + n), _get_mask(size_block, Pos), Pos, data);
-}
+void write_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data) {
+	uint8_t n = Pos / BYTE_BITS;
+	Pos = Pos % BYTE_BITS;
 
+	write_field((reg + n), _block_mask(size_block, Pos), Pos, data);
+}
 /****************************************/
 // UNUSED
 void Atmega324ASetRegBits( uint8_t* reg, uint8_t n_bits, ... )

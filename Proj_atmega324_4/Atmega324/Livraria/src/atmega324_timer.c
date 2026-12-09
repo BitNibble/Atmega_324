@@ -108,11 +108,13 @@ TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 			break;
 		case 5: // PWM, Phase Correct
 			// TOP = OCRA
-			dev()->tc0->tccr0a.var|=((1<<WGM02) | (1<<WGM00));
+			dev()->tc0->tccr0b.var|=(1<<WGM02);
+			dev()->tc0->tccr0a.var|=(1<<WGM00);
 			break;			
 		case 7: // Fast PWM
 			// TOP = OCRA
-			dev()->tc0->tccr0a.var|=((1<<WGM02) | (1<<WGM01) | (1<<WGM00));
+			dev()->tc0->tccr0b.var|=(1<<WGM02);
+			dev()->tc0->tccr0a.var|=((1<<WGM01) | (1<<WGM00));
 			break;				
 		default: // Normal
 			// TOP = 0xFF
@@ -430,6 +432,7 @@ void TIMER_COUNTER1_start(uint16_t prescaler)
 		switch(prescaler){
 			case 0: // No clock source (Timer/Counter stopped).
 				timer1_prescaler=0x0000; 
+				break;
 			case 1: // clkI/O/1 (No prescaling)
 				timer1_prescaler=(1<<CS10);
 				break;
@@ -449,7 +452,7 @@ void TIMER_COUNTER1_start(uint16_t prescaler)
 				timer1_prescaler=((1<<CS12) | (1<<CS11));
 				break;
 			case 7: // External clock source on Tn pin. Clock on rising edge
-				timer1_prescaler=((1<<CS12) | (1<<CS11) | (7<<CS10));
+				timer1_prescaler=((1<<CS12) | (1<<CS11) | (1<<CS10));
 				break;
 			default:
 				timer1_prescaler=((1<<CS12) | (1<<CS10));

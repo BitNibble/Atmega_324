@@ -121,28 +121,24 @@ uint16_t swapbyte(uint16_t num);
 uint16_t BAUDRATEnormal(uint32_t BAUD);
 uint16_t BAUDRATEdouble(uint32_t BAUD);
 uint16_t BAUDRATEsynchronous(uint32_t BAUD);
+
 void ClockPrescalerSelect(volatile uint8_t prescaler);
 void MoveInterruptsToBoot(void);
 
 /*******************************************************************/
 /**************** Procedure and Function declaration ***************/
 /*******************************************************************/
-void set_reg(volatile uint8_t* reg, uint8_t hbits);
-void clear_reg(volatile uint8_t* reg, uint8_t hbits);
-uint8_t get_reg_Msk_Pos(uint8_t reg, uint8_t Msk, uint8_t Pos);
-void write_reg_Msk_Pos(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data);
-void set_reg_Msk_Pos(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data);
-uint8_t get_reg_Msk(uint8_t reg, uint8_t Msk);
-void write_reg_Msk(volatile uint8_t* reg, uint8_t Msk, uint8_t data);
-void set_reg_Msk(volatile uint8_t* reg, uint8_t Msk, uint8_t data);
-uint8_t get_reg_block(uint8_t reg, uint8_t size_block, uint8_t Pos);
-void write_reg_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data);
-void set_reg_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data);
+uint8_t _block_pos(uint8_t size_block, uint8_t block_n);
+uint8_t _mask(uint8_t var, uint8_t Msk);
+uint8_t _set_bit(uint8_t var, uint8_t Msk);
+uint8_t _clear_bit(uint8_t var, uint8_t Msk);
+uint8_t get_field(uint8_t reg, uint8_t Msk, uint8_t Pos);
+void write_field(volatile uint8_t* reg, uint8_t Msk, uint8_t Pos, uint8_t data);
+void write_encoded(volatile uint8_t* reg, uint8_t Msk, uint8_t ShiftedData);
+uint8_t get_block(uint8_t reg, uint8_t size_block, uint8_t Pos);
+void write_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data);
 uint8_t get_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos);
-void set_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data);
-// --- Generic helpers ---
-uint8_t reg_get(uint8_t reg, uint8_t mask);
-void reg_set(volatile uint8_t *reg, uint8_t mask, uint8_t data);
+void write_bit_block(volatile uint8_t* reg, uint8_t size_block, uint8_t Pos, uint8_t data);
 /*** NULL Check ***/
 int isPtrNull(void* ptr);
 int isCharPtrFlush(void* ptr);
