@@ -81,17 +81,17 @@ dev_atmega324a* dev(void){ return (dev_atmega324a*) &atmega324a_setup; }
 /*******************************************************************/
 /***************** Procedure and Function definition ***************/
 /*******************************************************************/
-uint16_t readHLbyte(U_word reg){
-	return (reg.par.h.var << 8) | reg.par.l.var;
+uint16_t readHLbyte(U_dbyte reg){
+	return (reg.par.h << 8) | reg.par.l;
 }
-uint16_t readLHbyte(U_word reg){
-	return (reg.par.l.var << 8) | reg.par.h.var;
+uint16_t readLHbyte(U_dbyte reg){
+	return (reg.par.l << 8) | reg.par.h;
 }
-U_word writeHLbyte(uint16_t val){
-	U_word reg; reg.par.h.var = (val >> 8) & 0xFF; reg.par.l.var = val & 0xFF; return reg;
+U_dbyte writeHLbyte(uint16_t val){
+	U_dbyte reg; reg.par.h = (val >> 8) & 0xFF; reg.par.l = val & 0xFF; return reg;
 }
-U_word writeLHbyte(uint16_t val){
-	U_word reg; reg.par.l.var = (val >> 8) & 0xFF; reg.par.h.var = val & 0xFF; return reg;
+U_dbyte writeLHbyte(uint16_t val){
+	U_dbyte reg; reg.par.l = (val >> 8) & 0xFF; reg.par.h = val & 0xFF; return reg;
 }
 uint16_t swapbyte(uint16_t num){uint16_t tp; tp = (num << 8); return (num >> 8) | tp;}
 

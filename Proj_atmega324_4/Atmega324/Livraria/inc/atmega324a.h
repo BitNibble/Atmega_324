@@ -109,10 +109,10 @@ dev_atmega324a* dev(void);
 /*******************************************************************/
 /**************** Procedure and Function declaration ***************/
 /*******************************************************************/
-uint16_t readHLbyte(U_word reg);
-uint16_t readLHbyte(U_word reg);
-U_word writeHLbyte(uint16_t val);
-U_word writeLHbyte(uint16_t val);
+uint16_t readHLbyte(U_dbyte reg);
+uint16_t readLHbyte(U_dbyte reg);
+U_dbyte writeHLbyte(uint16_t val);
+U_dbyte writeLHbyte(uint16_t val);
 uint16_t swapbyte(uint16_t num);
 
 /*******************************************************************/
