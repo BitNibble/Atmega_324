@@ -1,5 +1,5 @@
 /********************************************************************
-	ATMEGA 324A
+	ATMEGA 324A MSIS
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)

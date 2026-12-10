@@ -4,7 +4,7 @@
 
 #define F_CPU 16000000UL
 
-#include "atmega324.h"
+#include "atmega324a.h"
 
 int main(void)
 {

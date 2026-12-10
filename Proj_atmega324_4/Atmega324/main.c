@@ -8,7 +8,7 @@ Created: 30/12/2025
 
 #include "atmega324a.h"
 #include "atmega324_timer.h"
-#include "lcd0.h"
+#include "lcd.h"
 #include "l293d.h"
 #include "explode.h"
 #include "function.h"

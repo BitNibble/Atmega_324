@@ -228,7 +228,7 @@
     <Compile Include="Livraria\inc\l293d.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\inc\lcd0.h">
+    <Compile Include="Livraria\inc\lcd.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\inc\lcd2p.h">
@@ -300,7 +300,7 @@
     <Compile Include="Livraria\src\l293d.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\src\lcd0.c">
+    <Compile Include="Livraria\src\lcd.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\lcd2p.c">

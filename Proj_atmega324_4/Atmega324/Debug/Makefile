@@ -56,7 +56,7 @@ C_SRCS +=  \
 ../Livraria/src/hx711.c \
 ../Livraria/src/keypad.c \
 ../Livraria/src/l293d.c \
-../Livraria/src/lcd0.c \
+../Livraria/src/lcd.c \
 ../Livraria/src/lcd2p.c \
 ../Livraria/src/lfsm.c \
 ../Livraria/src/mm74c923.c \
@@ -90,7 +90,7 @@ Livraria/src/function.o \
 Livraria/src/hx711.o \
 Livraria/src/keypad.o \
 Livraria/src/l293d.o \
-Livraria/src/lcd0.o \
+Livraria/src/lcd.o \
 Livraria/src/lcd2p.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
@@ -117,7 +117,7 @@ Livraria/src/function.o \
 Livraria/src/hx711.o \
 Livraria/src/keypad.o \
 Livraria/src/l293d.o \
-Livraria/src/lcd0.o \
+Livraria/src/lcd.o \
 Livraria/src/lcd2p.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
@@ -144,7 +144,7 @@ Livraria/src/function.d \
 Livraria/src/hx711.d \
 Livraria/src/keypad.d \
 Livraria/src/l293d.d \
-Livraria/src/lcd0.d \
+Livraria/src/lcd.d \
 Livraria/src/lcd2p.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
@@ -171,7 +171,7 @@ Livraria/src/function.d \
 Livraria/src/hx711.d \
 Livraria/src/keypad.d \
 Livraria/src/l293d.d \
-Livraria/src/lcd0.d \
+Livraria/src/lcd.d \
 Livraria/src/lcd2p.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
@@ -307,7 +307,7 @@ Livraria/src/l293d.o: ../Livraria/src/l293d.c
 	@echo Finished building: $<
 	
 
-Livraria/src/lcd0.o: ../Livraria/src/lcd0.c
+Livraria/src/lcd.o: ../Livraria/src/lcd.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria" -I"../Livraria/inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

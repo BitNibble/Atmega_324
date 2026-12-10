@@ -40,7 +40,7 @@ SUBDIRS :=  \
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS +=  \
-../livraria/src/atmega324.c \
+../livraria/src/atmega324a.c \
 ../main.c
 
 
@@ -51,19 +51,19 @@ ASM_SRCS +=
 
 
 OBJS +=  \
-livraria/src/atmega324.o \
+livraria/src/atmega324a.o \
 main.o
 
 OBJS_AS_ARGS +=  \
-livraria/src/atmega324.o \
+livraria/src/atmega324a.o \
 main.o
 
 C_DEPS +=  \
-livraria/src/atmega324.d \
+livraria/src/atmega324a.d \
 main.d
 
 C_DEPS_AS_ARGS +=  \
-livraria/src/atmega324.d \
+livraria/src/atmega324a.d \
 main.d
 
 OUTPUT_FILE_PATH +=boot_1.elf
@@ -80,7 +80,7 @@ LINKER_SCRIPT_DEP+=
 
 
 # AVR32/GNU C Compiler
-livraria/src/atmega324.o: ../livraria/src/atmega324.c
+livraria/src/atmega324a.o: ../livraria/src/atmega324a.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\include" -I"../livraria/inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
