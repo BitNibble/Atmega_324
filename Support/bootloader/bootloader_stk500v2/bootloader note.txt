@@ -1,0 +1,33 @@
+2. One-Time Setup in Microchip Studio / Atmel Studio 7
+
+1. Build the Bootloader:
+	• Set Optimization to -Os.
+	• In Project Properties → Toolchain → AVR/GNU Linker → Miscellaneous, set:text
+-Wl,--section-start=.text=0x1F800 -nostartfiles
+Use code with caution.
+2. Flash Once with Atmel-ICE / Pololu ISP & Set Fuses:
+	• Program bootloader_stk500v2.hex.
+	• Set HFUSE = 0xCC (BOOTRST = 0, BOOTSZ1 = 1, BOOTSZ0 = 0 → 1024 words / 2048 bytes at 0x1F800).
+	• Set LOCKBIT = 0x0F (BLB11 = 0 → locks the bootloader permanently against erasure).
+3. Register the Serial Port in Microchip Studio:
+	• Connect any USB-to-TTL serial adapter (or your Pololu's TTL TX/RX pins) to PE0 (RXD0) and PE1 (TXD0).
+	• In Microchip Studio, go to Tools → Add target... → Select Tool: STK500 → Select Serial Port: COMx.
+4. Program Directly from Microchip Studio:
+	• In your main application project, go to Project Properties → Tool, select STK500 (COMx), hit Reset on your ATmega128, and click Device Programming → Program or Start Without Debugging (Ctrl+Alt+F5)!
+Would you like to:
+• Add EEPROM read/write support (CMD_PROGRAM_EEPROM_ISP / CMD_READ_EEPROM_ISP) to this STK500v2 bootloader in case you ever click the EEPROM tab in Microchip Studio's Device Programming window
+• Adapt this same native STK500v2 bootloader for your ATmega1284 or ATmega328P
+
+1. ATmega324A Hardware & Fuse Settings Summary
+
+Setting	Value for ATmega324A	Notes
+UART Peripheral & Pins	USART0 (PD0 RXD0, PD1 TXD0)	Connect USB-TTL / Pololu TX → PD0, RX → PD1
+Device Signature	0x1E 0x95 0x15	ATmega324A signature bytes
+Flash & Page Size	32 KB Flash (SPM_PAGESIZE = 128 bytes)	Same page size as ATmega32U4
+Boot Start Address (2 KB)	0x7800 (byte) / 0x3C00 (word)	1024 words = 2048 bytes
+Linker Flag	-Wl,--section-start=.text=0x7800 -nostartfiles	Compile with -Os optimization
+High Fuse (HFUSE)	0xDA	BOOTRST = 0, BOOTSZ1 = 0, BOOTSZ0 = 1 (1024 words @ 0x7800), SPIEN = 0, JTAGEN = 0
+Low Fuse (LFUSE)	0xFF	Full-swing / External 16 MHz crystal, CKDIV8 = 1 (unprogrammed, full 16 MHz)
+Extended Fuse (EFUSE)	0xFD (or 0xFF to disable BOD)	Brown-out detection at 2.7 V (0xFD)
+Lock Bit (LOCKBIT)	0x0F (0xCF in some UIs; BLB11 = 0)	Locks Boot Loader section against SPM writes
+

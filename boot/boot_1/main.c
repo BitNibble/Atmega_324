@@ -34,5 +34,5 @@ int main(void)
 	asm("jmp 0");
 }
 
-// LINK: -Wl,-section-start=.text=0x7C00
+// LINK: -Wl,--section-start=.text=0x7C00
 
