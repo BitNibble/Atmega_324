@@ -5,12 +5,16 @@ License:  GNU General Public License
 Hardware: Atmega 324
 Date:     23/01/2026
 ************************************************************************/
-#include "atmega324a.h"
 #include "st7789.h"
+#include "lcd.h"
 #include <stdlib.h>
+
+#define BG_color ST77XX_BLUE
 
 int main(void) {
 	ST7789 lcd = st7789_enable(NULL);
+	lcd0_enable(&dev()->gpioc->ddr.var,&dev()->gpioc->pin.var,&dev()->gpioc->port.var);
+	lcd0()->printf("DC Motor");
 	
 	// TESTING AREA
 	lcd.start(&lcd.par);
@@ -23,13 +27,13 @@ int main(void) {
 	_delay_ms(500);
 	lcd.draw_pixel(&lcd.par, 120, 120, ST77XX_WHITE);
 	_delay_ms(500);
-	lcd.fill_screen(&lcd.par, ST77XX_RED);
+	lcd.fill_screen(&lcd.par, BG_color);
 	_delay_ms(500);
 	lcd.fill_screen(&lcd.par, ST77XX_GREEN);
 	_delay_ms(500);
 	lcd.fill_screen(&lcd.par, ST77XX_BLUE);
 	_delay_ms(500);
-	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, ST77XX_BLACK);
+	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, BG_color);
 	_delay_ms(500);
 	
 	//lcd.draw_adjust_bitmap_fg(&lcd.par, &font24x24[('B'- 32) * _glyph_size_bytes(24, 24)], 80, 80, 24, 24, ST77XX_GOLD);
@@ -43,7 +47,7 @@ int main(void) {
 	lcd.draw_adjust_bitmap_fg(&lcd.par, star42x42_filled, 98, 70, 42, 42, ST77XX_GOLD);
 	_delay_ms(500);
 	
-	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, ST77XX_RED);
+	lcd.drawstring16x24(&lcd.par,"Woque", 10, 110, ST77XX_WHITE, BG_color);
 	_delay_ms(500);
 	lcd.fill_circle_v2(&lcd.par, 180, 130, 30, ST77XX_MAGENTA);
 	_delay_ms(500);
@@ -62,9 +66,9 @@ int main(void) {
 
 	while(1){
 		
-		lcd.drawstring12x16(&lcd.par, "Hello World!!  ", 10, 40, ST77XX_WHITE, ST77XX_RED);
+		lcd.drawstring12x16(&lcd.par, "Hello World!!  ", 10, 40, ST77XX_WHITE, BG_color);
 		_delay_ms(3000);
-		lcd.drawstring12x16(&lcd.par, "Goodbye World!!", 10, 40, ST77XX_GREEN, ST77XX_RED);
+		lcd.drawstring12x16(&lcd.par, "Goodbye World!!", 10, 40, ST77XX_GREEN, BG_color);
 		_delay_ms(3000);
 	}
 }
