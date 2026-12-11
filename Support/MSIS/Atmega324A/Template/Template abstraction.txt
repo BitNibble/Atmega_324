@@ -1,0 +1,46 @@
+In Header file:
+typedef const struct {
+    void (*init)(DEV_PARAMETER *par);
+    DEV_CALLBACK        *callback;
+    DEV_PARAMETER       *par;
+    DEV_RUN		*const run;
+} DEV_SINGLETON;
+
+DEV_SINGLETON* dev();
+
+In Source file:
+static DEV_PARAMETER default_par = { …… };
+
+static DEV_SINGLETON obj = {
+	.init = initialize,
+	.callback = callback,
+	.par = &default_par,
+	.run = &dev_vtable
+} 
+
+In main:
+dev()->par = (DEV_PARAMETER){......}; or use default_par.
+dev()->init(dev()->par)
+
+
+In Header file:
+typedef struct {
+    DEV_PARAMETER	par;
+    DEV_RUN		*const run;
+} DEV_MULTI;
+
+DEV_MULTI init(DEV_PARAMETER* par);
+
+In Source file:
+DEV_MULTI dev_init(const DEV_PARAMETER *par) {
+    DEV_MULTI obj = {
+        .par = *par,
+        .run = &dev_vtable
+    };
+    return obj;
+}
+
+In main:
+DEV_PARAMETER parameter = {.....};
+driver = dev_init(&par)
+
