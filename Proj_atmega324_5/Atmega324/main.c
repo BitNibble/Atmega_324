@@ -10,7 +10,7 @@ Date:     23/01/2026
 #include <stdlib.h>
 
 int main(void) {
-	ST7789 lcd = st7789_enable(dev(),dev()->spi,NULL);
+	ST7789 lcd = st7789_enable(NULL);
 	
 	// TESTING AREA
 	lcd.start(&lcd.par);
@@ -25,10 +25,10 @@ int main(void) {
 	_delay_ms(500);
 	lcd.fill_screen(&lcd.par, ST77XX_RED);
 	_delay_ms(500);
-	//lcd.fill_screen(&lcd.par, ST77XX_GREEN);
-	//_delay_ms(500);
-	//lcd.fill_screen(&lcd.par, ST77XX_BLUE);
-	//_delay_ms(500);
+	lcd.fill_screen(&lcd.par, ST77XX_GREEN);
+	_delay_ms(500);
+	lcd.fill_screen(&lcd.par, ST77XX_BLUE);
+	_delay_ms(500);
 	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, ST77XX_BLACK);
 	_delay_ms(500);
 	

@@ -1,7 +1,7 @@
 /*************************************************************************
-	ST7789
+ST7789
 Author:   <sergio.salazar.santos@gmail.com>
-License:  GNU General Public License     
+License:  GNU General Public License
 Hardware: ST7789 on Atmega324A
 Date:     23/01/2026
 *************************************************************************/
@@ -65,18 +65,18 @@ uint16_t _glyph_size_bytes(uint16_t width, uint16_t height){
 }
 
 static inline void st7789_cs(ST7789_par* par, uint8_t val) {
-	if(val) par->dev->gpiob->port.var |=  (1 << par->cs_pin);
-	else    par->dev->gpiob->port.var &= ~(1 << par->cs_pin);
+	if(val) dev()->gpiob->port.var |=  (1 << par->cs_pin);
+	else    dev()->gpiob->port.var &= ~(1 << par->cs_pin);
 }
 
 static inline void st7789_dc(ST7789_par* par, uint8_t val) {
-	if(val) par->dev->gpiob->port.var |=  (1 << par->dc_pin);
-	else    par->dev->gpiob->port.var &= ~(1 << par->dc_pin);
+	if(val) dev()->gpiob->port.var |=  (1 << par->dc_pin);
+	else    dev()->gpiob->port.var &= ~(1 << par->dc_pin);
 }
 
 static inline void st7789_rst(ST7789_par* par, uint8_t val) {
-	if(val) par->dev->gpiob->port.var |=  (1 << par->rst_pin);
-	else    par->dev->gpiob->port.var &= ~(1 << par->rst_pin);
+	if(val) dev()->gpiob->port.var |=  (1 << par->rst_pin);
+	else    dev()->gpiob->port.var &= ~(1 << par->rst_pin);
 }
 
 // Reset the display
@@ -86,30 +86,30 @@ static inline void st7789_reset(ST7789_par* par) {
 }
 
 static inline void st7789_start(ST7789_par* par) {
-	par->dev->gpiob->port.var &= ~(1 << par->cs_pin);
+	dev()->gpiob->port.var &= ~(1 << par->cs_pin);
 }
 
 static inline void st7789_stop(ST7789_par* par) {
-	par->dev->gpiob->port.var |= (1 << par->cs_pin);
+	dev()->gpiob->port.var |= (1 << par->cs_pin);
 }
 
-static inline void st7789_spi_tx(ST7789_par* par, uint8_t d) {
+static inline void st7789_spi_tx(uint8_t d) {
 	uint16_t timeout;
-	par->spi->spdr.var = d;
-	for(timeout = 650;!par->spi->spsr.par.spif && timeout;timeout--);
-	(void)par->spi->spdr.var; // clear SPIF
+	dev()->spi->spdr.var = d;
+	for(timeout = 650;!dev()->spi->spsr.par.spif && timeout;timeout--);
+	(void)dev()->spi->spdr.var; // clear SPIF
 }
 
 // Send a command byte
 static inline void st7789_cmd(ST7789_par* par, uint8_t c) {
 	st7789_dc(par, 0);
-	st7789_spi_tx(par, c);
+	st7789_spi_tx(c);
 }
 
 // Send a data byte
 static inline void st7789_data(ST7789_par* par, uint8_t d) {
 	st7789_dc(par, 1);
-	st7789_spi_tx(par, d);
+	st7789_spi_tx(d);
 }
 
 void st7789_set_caset(ST7789_par* par, uint16_t x0, uint16_t x1)
@@ -163,7 +163,7 @@ void st7789_init_seq(ST7789_par* par) {
 	
 	// RASET
 	//st7789_start(par);
-	st7789_set_raset(par, 0x0000, 0x00EF); 
+	st7789_set_raset(par, 0x0000, 0x00EF);
 	//st7789_stop(par);
 	
 	//st7789_start(par);
@@ -647,12 +647,12 @@ void st7789_dump_image( ST7789_par* par, uint16_t x0, uint16_t y0, const uint16_
 }
 
 // Test pin blink for debugging
-void st7789_test_pin(ST7789_par* par, uint8_t pin) {
+void st7789_test_pin(uint8_t pin) {
 	if(pin >= 8) return;
 	for(uint8_t repeat = 0; repeat < 10; repeat++) {
-		par->dev->gpiob->port.var |= (1 << pin);
+		dev()->gpiob->port.var |= (1 << pin);
 		_delay_ms(200);
-		par->dev->gpiob->port.var &= ~(1 << pin);
+		dev()->gpiob->port.var &= ~(1 << pin);
 		_delay_ms(200);
 	}
 }
@@ -660,31 +660,31 @@ void st7789_test_pin(ST7789_par* par, uint8_t pin) {
 /*** Default Setup ***/
 void st7789_setup_gpio(ST7789_par* par){
 	// Configure GPIOs as output
-	par->dev->gpiob->ddr.var |= ((1 << par->cs_pin) |
+	dev()->gpiob->ddr.var |= ((1 << par->cs_pin) |
 	(1 << par->dc_pin) |
 	(1 << par->rst_pin) |
 	(1 << par->sda_pin) |
 	(1 << par->scl_pin));
 
 	// Initial states
-	par->dev->gpiob->port.var |= ((1 << par->cs_pin) | (1 << par->rst_pin) | (1 << ST7789_0_MISO_PIN));
-	par->dev->gpiob->port.var &= ~(1 << par->dc_pin);
+	dev()->gpiob->port.var |= ((1 << par->cs_pin) | (1 << par->rst_pin) | (1 << ST7789_0_MISO_PIN));
+	dev()->gpiob->port.var &= ~(1 << par->dc_pin);
 }
 
-void st7789_setup_spi(ST7789_par* par){
+void st7789_setup_spi(void){
 	// SPI: Master, MODE0
-	par->dev->spi->spcr.var = ((1 << SPE) | (1 << MSTR));
+	dev()->spi->spcr.var = ((1 << SPE) | (1 << MSTR));
 	// SPI: Master, MODE3
-	//par->dev->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
+	//dev()->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
 	// SPI: fclk/2
-	par->dev->spi->spcr.par.spr = 0;
-	par->dev->spi->spsr.par.spi2x = 1;
+	dev()->spi->spcr.par.spr = 0;
+	dev()->spi->spsr.par.spi2x = 1;
 	// fclk / 16
-	//par->dev->spi->spcr0.par.spr = 1;
-	//par->dev->spi->spsr0.par.spi2x = 0;
+	//dev()->spi->spcr0.par.spr = 1;
+	//dev()->spi->spsr0.par.spi2x = 0;
 	// fclk / 128
-	//par->dev->spi->spcr0.par.spr = 3;
-	//par->dev->spi->spsr0.par.spi2x = 0;
+	//dev()->spi->spcr0.par.spr = 3;
+	//dev()->spi->spsr0.par.spi2x = 0;
 }
 
 /*** Initial Screen ***/
@@ -700,11 +700,9 @@ void boot_screen(ST7789_par* par){
 }
 
 /***** Enable ST7789 handler *****/
-ST7789 st7789_enable(dev_atmega324a* dev, Atmega324A_SerialPeripheralInterface* spi, uint16_t *fb) {
+ST7789 st7789_enable(uint16_t *fb) {
 	ST7789 st = {
 		.par = {
-			.dev = dev,
-			.spi = spi,
 			.cs_pin = ST7789_0_CS_PIN,
 			.dc_pin = ST7789_0_DC_PIN,
 			.rst_pin = ST7789_0_RST_PIN,
@@ -751,7 +749,7 @@ ST7789 st7789_enable(dev_atmega324a* dev, Atmega324A_SerialPeripheralInterface* 
 	if(st.setup.gpio){st.setup.gpio(&st.par);}
 
 	// Enable SPI
-	if(st.setup.spi){st.setup.spi(&st.par);}
+	if(st.setup.spi){st.setup.spi();}
 	
 	// Hardware reset
 	st7789_reset(&st.par);

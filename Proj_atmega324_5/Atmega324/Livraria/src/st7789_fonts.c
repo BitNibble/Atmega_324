@@ -1,7 +1,7 @@
 /*************************************************************************
-	ST7789_FONTS
+ST7789_FONTS
 Author:   <sergio.salazar.santos@gmail.com>
-License:  GNU General Public License     
+License:  GNU General Public License
 Hardware: ST7789
 Date:     23/01/2026
 ************************************************************************/
