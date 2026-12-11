@@ -34,9 +34,9 @@ typedef struct {
 DEV_MULTI init(DEV_PARAMETER* par);
 
 In Source file:
-DEV_MULTI dev_init(const DEV_PARAMETER *par) {
+DEV_MULTI dev_init(const DEV_PARAMETER par) {
     DEV_MULTI obj = {
-        .par = *par,
+        .par = par,
         .run = &dev_vtable
     };
     return obj;
@@ -44,7 +44,7 @@ DEV_MULTI dev_init(const DEV_PARAMETER *par) {
 
 In main:
 DEV_PARAMETER parameter = {/* instance config */};
-driver = dev_init(&parameter)
+driver = dev_init(parameter)
 
 or
 
