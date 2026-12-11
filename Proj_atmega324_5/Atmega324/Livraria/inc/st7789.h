@@ -9,7 +9,7 @@ Date:     23/01/2026
 	#define ST7789_H
 
 /*** Library ***/
-#include "atmega324.h"
+#include "atmega324a.h"
 #include "st7789_fonts.h"
 
 /*** Define & Macro ***/
@@ -25,8 +25,8 @@ Date:     23/01/2026
 
 typedef struct
 {
-	dev_atmega324* const dev;
-	Atmega324SerialPeripherialInterface_TypeDef* const spi;
+	dev_atmega324a* const dev;
+	Atmega324A_SerialPeripheralInterface* const spi;
 	const uint8_t cs_pin;
 	const uint8_t dc_pin;
 	const uint8_t rst_pin;
@@ -78,7 +78,7 @@ typedef struct ST7789
 	void (*test_pin)(ST7789_par* par, uint8_t pin);
 }ST7789;
 
-ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb);
+ST7789 st7789_enable(dev_atmega324a* dev, Atmega324A_SerialPeripheralInterface* spi, uint16_t *fb);
 
 uint16_t _pad_width8(uint16_t width);
 uint16_t _glyph_size_bytes(uint16_t width, uint16_t height);

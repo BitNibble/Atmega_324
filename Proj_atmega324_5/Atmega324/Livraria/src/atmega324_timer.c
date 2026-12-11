@@ -11,6 +11,7 @@ Date:     04072025
 #include "atmega324_timer.h"
 
 /**** Procedure and Function declaration ****/
+void tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER0_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER0_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER0_compareA(uint8_t compare);
@@ -18,6 +19,7 @@ void TIMER_COUNTER0_compareB(uint8_t compare);
 void TIMER_COUNTER0_start(uint16_t prescaler);
 void TIMER_COUNTER0_stop(void);
 /******/
+void tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER1_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER1_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER1_compareA(uint16_t compare);
@@ -25,6 +27,7 @@ void TIMER_COUNTER1_compareB(uint16_t compare);
 void TIMER_COUNTER1_start(uint16_t prescaler);
 void TIMER_COUNTER1_stop(void);
 /******/
+void tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER2_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER2_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER2_compareA(uint8_t compare);
@@ -32,6 +35,7 @@ void TIMER_COUNTER2_compareB(uint8_t compare);
 void TIMER_COUNTER2_start(uint16_t prescaler);
 void TIMER_COUNTER2_stop(void);
 /******/
+void tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER3_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER3_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER3_compareA(uint16_t compare);
@@ -41,6 +45,7 @@ void TIMER_COUNTER3_stop(void);
 
 /*** Internal State ***/
 static TIMER_COUNTER0 timer0_setup = {
+	.init = tc0_enable,
 	.compoutmodeA=TIMER_COUNTER0_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER0_compoutmodeB,
 	.compareA=TIMER_COUNTER0_compareA,
@@ -49,9 +54,11 @@ static TIMER_COUNTER0 timer0_setup = {
 	.stop=TIMER_COUNTER0_stop
 };
 static uint8_t timer0_state;
+TIMER_COUNTER0* tc0(void){ return &timer0_setup; }
 
 /*** Internal State ***/
 static TIMER_COUNTER1 timer1_setup = {
+	.init = tc1_enable,
 	.compoutmodeA=TIMER_COUNTER1_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER1_compoutmodeB,
 	.compareA=TIMER_COUNTER1_compareA,
@@ -60,9 +67,12 @@ static TIMER_COUNTER1 timer1_setup = {
 	.stop=TIMER_COUNTER1_stop
 };
 static uint8_t timer1_state;
+TIMER_COUNTER1* tc1(void){ return &timer1_setup; }
+
 
 /*** Internal State ***/
 static TIMER_COUNTER2 timer2_setup = {
+	.init = tc2_enable,
 	.compoutmodeA=TIMER_COUNTER2_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER2_compoutmodeB,
 	.compareA=TIMER_COUNTER2_compareA,
@@ -71,9 +81,12 @@ static TIMER_COUNTER2 timer2_setup = {
 	.stop=TIMER_COUNTER2_stop
 };
 static uint8_t timer2_state;
+TIMER_COUNTER2* tc2(void){ return &timer2_setup; }
 
-/*** Internal State ***/
+
+/*** Internal State ***
 static TIMER_COUNTER3 timer3_setup = {
+	.init = tc3_enable,
 	.compoutmodeA=TIMER_COUNTER3_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER3_compoutmodeB,
 	.compareA=TIMER_COUNTER3_compareA,
@@ -82,9 +95,11 @@ static TIMER_COUNTER3 timer3_setup = {
 	.stop=TIMER_COUNTER3_stop
 };
 static uint8_t timer3_state;
+TIMER_COUNTER3* tc3(void){ return &timer3_setup; }
+**/
 
 /**** Handler ****/
-TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
+void tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer0_state=0;
 	
@@ -107,11 +122,13 @@ TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 			break;
 		case 5: // PWM, Phase Correct
 			// TOP = OCRA
-			dev()->tc0->tccr0a.var|=((1<<WGM02) | (1<<WGM00));
+			dev()->tc0->tccr0b.var|=(1<<WGM02);
+			dev()->tc0->tccr0a.var|=(1<<WGM00);
 			break;			
 		case 7: // Fast PWM
 			// TOP = OCRA
-			dev()->tc0->tccr0a.var|=((1<<WGM02) | (1<<WGM01) | (1<<WGM00));
+			dev()->tc0->tccr0b.var|=(1<<WGM02);
+			dev()->tc0->tccr0a.var|=((1<<WGM01) | (1<<WGM00));
 			break;				
 		default: // Normal
 			// TOP = 0xFF
@@ -150,7 +167,6 @@ TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
-	return &timer0_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -298,7 +314,7 @@ void TIMER_COUNTER0_stop(void)
 }
 
 /***** Handler *****/
-TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
+void tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer1_state=0;
 	
@@ -416,7 +432,6 @@ TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
-	return &timer1_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -429,6 +444,7 @@ void TIMER_COUNTER1_start(uint16_t prescaler)
 		switch(prescaler){
 			case 0: // No clock source (Timer/Counter stopped).
 				timer1_prescaler=0x0000; 
+				break;
 			case 1: // clkI/O/1 (No prescaling)
 				timer1_prescaler=(1<<CS10);
 				break;
@@ -448,7 +464,7 @@ void TIMER_COUNTER1_start(uint16_t prescaler)
 				timer1_prescaler=((1<<CS12) | (1<<CS11));
 				break;
 			case 7: // External clock source on Tn pin. Clock on rising edge
-				timer1_prescaler=((1<<CS12) | (1<<CS11) | (7<<CS10));
+				timer1_prescaler=((1<<CS12) | (1<<CS11) | (1<<CS10));
 				break;
 			default:
 				timer1_prescaler=((1<<CS12) | (1<<CS10));
@@ -569,7 +585,7 @@ void TIMER_COUNTER1_stop(void)
 }
 
 /**** Handler *****/
-TIMER_COUNTER2* tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
+void tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 {
 	timer2_state=0;
 	
@@ -640,7 +656,6 @@ TIMER_COUNTER2* tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 		default:
 			break;
 	}
-	return &timer2_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -787,8 +802,8 @@ void TIMER_COUNTER2_stop(void)
 	timer2_state=0;
 }
 
-/***** Handler *****/
-TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
+/***** Handler *****
+void tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer3_state=0;
 	
@@ -906,10 +921,9 @@ TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 		break;
 	}
-	return &timer3_setup;
 }
-
-/**** Procedure and Function definition ****/
+**/
+/**** Procedure and Function definition ****
 void TIMER_COUNTER3_start(uint16_t prescaler)
 {
 	uint8_t timer3_prescaler;
@@ -953,45 +967,45 @@ void TIMER_COUNTER3_compoutmodeA(uint8_t compoutmode)
 	dev()->tc3->tccr3a.var&=~((1<<COM1A1) | (1<<COM1A0));
 	switch(compoutmode){
 		case 1:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Toggle OCnA/OCnB on Compare Match.
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM
 		// WGMn3:0 = 14 or 15: Toggle OC3A on Compare Match, OC3B disconnected (normal port operation).
 		// For all other WGM1 settings, normal port operation, OC3A/OC3B disconnected.
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// WGMn3:0 = 9 or 11: Toggle OCnA on Compare Match, OCnB disconnected (normal port operation).
 		// For all other WGM1 settings, normal port operation, OC3A/OC3B disconnected.
 		dev()->gpiob->ddr.par.bit6 = 1;
 		dev()->tc3->tccr3a.var|=(1<<COM1A0);
 		break;
 		case 2:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Clear OCnA/OCnB on Compare Match (Set output to low level).
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM
 		// Clear OCnA/OCnB on Compare Match, set OCnA/OCnB at BOTTOM (non-inverting mode)
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Clear OCnA/OCnB on Compare Match when up-counting.
 		// Set OCnA/OCnB on Compare Match when down counting.
 		dev()->gpiob->ddr.par.bit6 = 1;
 		dev()->tc3->tccr3a.var|=(1<<COM1A1);
 		break;
 		case 3:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Set OCnA/OCnB on Compare Match (Set output to high level).
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM
 		// Set OCnA/OCnB on Compare Match, clear OCnA/OCnB at BOTTOM (inverting mode)
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Set OCnA/OCnB on Compare Match when up-counting.
 		// Clear OCnA/OCnB on Compare Match when down counting.
 		dev()->gpiob->ddr.par.bit6 = 1;
 		dev()->tc3->tccr3a.var|=((1<<COM1A0) | (1<<COM1A1));
 		break;
 		default:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Normal port operation, OCnA/OCnB disconnected.
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM
 		// Normal port operation, OCnA/OCnB disconnected.
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Normal port operation, OCnA/OCnB disconnected.
 		break;
 	}
@@ -1001,45 +1015,45 @@ void TIMER_COUNTER3_compoutmodeB(uint8_t compoutmode)
 	dev()->tc3->tccr3a.var&=~((1<<COM1B1) | (1<<COM1B0));
 	switch(compoutmode){
 		case 1:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Toggle OCnA/OCnB on Compare Match.
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM.
 		// WGMn3:0 = 14 or 15: Toggle OC3A on Compare Match, OC3B disconnected (normal port operation).
 		// For all other WGM1 settings, normal port operation, OC3A/OC3B disconnected.
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// WGMn3:0 = 9 or 11: Toggle OCnA on Compare Match, OCnB disconnected (normal port operation).
 		// For all other WGM1 settings, normal port operation, OC3A/OC3B disconnected.
 		dev()->gpiob->ddr.par.bit7 = 1;
 		dev()->tc3->tccr3a.var|=(1<<COM1B0);
 		break;
 		case 2:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Clear OCnA/OCnB on Compare Match (Set output to low level).
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM.
 		// Clear OCnA/OCnB on Compare Match, set OCnA/OCnB at BOTTOM (non-inverting mode)
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Clear OCnA/OCnB on Compare Match when up-counting.
 		// Set OCnA/OCnB on Compare Match when down counting.
 		dev()->gpiob->ddr.par.bit7 = 1;
 		dev()->tc3->tccr3a.var|=(1<<COM1B1);
 		break;
 		case 3:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Set OCnA/OCnB on Compare Match (Set output to high level).
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM
 		// Set OCnA/OCnB on Compare Match, clear OCnA/OCnB at BOTTOM (inverting mode)
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Set OCnA/OCnB on Compare Match when up-counting.
 		// Clear OCnA/OCnB on Compare Match when down counting.
 		dev()->gpiob->ddr.par.bit7 = 1;
 		dev()->tc3->tccr3a.var|=((1<<COM1B0) | (1<<COM1B1));
 		break;
 		default:
-		/*** Compare Output mode, non-PWM. ***/
+		// Compare Output mode, non-PWM.
 		// Normal port operation, OCnA/OCnB disconnected.
-		/*** Compare Output mode, fast PWM ***/
+		// Compare Output mode, fast PWM.
 		// Normal port operation, OCnA/OCnB disconnected.
-		/*** Compare Output mode, phase correct and phase and frequency correct PWM. ***/
+		// Compare Output mode, phase correct and phase and frequency correct PWM.
 		// Normal port operation, OCnA/OCnB disconnected.
 		break;
 	}
@@ -1057,6 +1071,7 @@ void TIMER_COUNTER3_stop(void)
 	dev()->tc3->tccr3b.var&=~((1<<CS12) | (1<<CS11) | (1<<CS10));
 	timer3_state=0;
 }
+***/
 
 /*** EOF ***/
 

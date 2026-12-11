@@ -6,7 +6,7 @@ Livraria\src\74hc595.c
 
 Livraria\src\atcommands.c
 
-Livraria\src\atmega324.c
+Livraria\src\atmega324a.c
 
 Livraria\src\atmega324_analog.c
 

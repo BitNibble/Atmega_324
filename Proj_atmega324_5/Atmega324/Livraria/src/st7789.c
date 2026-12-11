@@ -95,9 +95,9 @@ static inline void st7789_stop(ST7789_par* par) {
 
 static inline void st7789_spi_tx(ST7789_par* par, uint8_t d) {
 	uint16_t timeout;
-	par->spi->spdr0.var = d;
-	for(timeout = 650;!par->spi->spsr0.par.spif && timeout;timeout--);
-	(void)par->spi->spdr0.var; // clear SPIF
+	par->spi->spdr.var = d;
+	for(timeout = 650;!par->spi->spsr.par.spif && timeout;timeout--);
+	(void)par->spi->spdr.var; // clear SPIF
 }
 
 // Send a command byte
@@ -114,7 +114,7 @@ static inline void st7789_data(ST7789_par* par, uint8_t d) {
 
 void st7789_set_caset(ST7789_par* par, uint16_t x0, uint16_t x1)
 {
-	U_word w;
+	U_dbyte w;
 	
 	st7789_cmd(par, ST77XX_CASET);
 	w = writeHLbyte(x0 + ST7789_X_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
@@ -123,7 +123,7 @@ void st7789_set_caset(ST7789_par* par, uint16_t x0, uint16_t x1)
 
 void st7789_set_raset(ST7789_par* par, uint16_t y0, uint16_t y1)
 {
-	U_word w;
+	U_dbyte w;
 
 	st7789_cmd(par, ST77XX_RASET);
 	w = writeHLbyte(y0 + ST7789_Y_OFFSET); st7789_data(par, w.par.h); st7789_data(par, w.par.l);
@@ -199,7 +199,7 @@ void st7789_set_window(ST7789_par* par, uint16_t x0, uint16_t y0, uint16_t x1, u
 }
 
 void st7789_shift_pixel(ST7789_par* par, uint16_t color) {
-	U_word data = { .var = color };
+	U_dbyte data = { .var = color };
 	// Send pixel data MSB first
 	st7789_data(par, data.par.h);
 	st7789_data(par, data.par.l);
@@ -224,8 +224,8 @@ void st7789_fill_screen(ST7789_par* par, uint16_t color) {
 }
 
 void st7789_draw_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_t bg){
-	U_word FG = { .var = fg };
-	U_word BG = { .var = bg };
+	U_dbyte FG = { .var = fg };
+	U_dbyte BG = { .var = bg };
 	U_byte BYTE = { .var = byte };
 	if(BYTE.par.bit7){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
 	if(BYTE.par.bit6){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
@@ -306,7 +306,7 @@ void st7789_drawfont16x16(ST7789_par* par, char c, uint16_t x, uint16_t y, uint1
 	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
 
 	for(uint8_t row = 0; row < glyph_height; row++) {
-		U_word bits = { .var = pgm_read_word(&font16x16[base + row]) };
+		U_dbyte bits = { .var = pgm_read_word(&font16x16[base + row]) };
 		st7789_draw_bits(par, bits.par.h, fg, bg);
 		st7789_draw_bits(par, bits.par.l, fg, bg);
 	}
@@ -673,12 +673,12 @@ void st7789_setup_gpio(ST7789_par* par){
 
 void st7789_setup_spi(ST7789_par* par){
 	// SPI: Master, MODE0
-	par->dev->spi->spcr0.var = ((1 << SPE) | (1 << MSTR));
+	par->dev->spi->spcr.var = ((1 << SPE) | (1 << MSTR));
 	// SPI: Master, MODE3
 	//par->dev->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
 	// SPI: fclk/2
-	par->dev->spi->spcr0.par.spr = 0;
-	par->dev->spi->spsr0.par.spi2x = 1;
+	par->dev->spi->spcr.par.spr = 0;
+	par->dev->spi->spsr.par.spi2x = 1;
 	// fclk / 16
 	//par->dev->spi->spcr0.par.spr = 1;
 	//par->dev->spi->spsr0.par.spi2x = 0;
@@ -689,7 +689,7 @@ void st7789_setup_spi(ST7789_par* par){
 
 /*** Initial Screen ***/
 void boot_screen(ST7789_par* par){
-	U_word color = { .var = 0x0340 };
+	U_dbyte color = { .var = 0x0340 };
 	st7789_start(par);
 	st7789_set_window(par, 0, 0, 239, 239);
 	for (uint32_t i = 0; i < 240UL * 240; i++) {
@@ -700,7 +700,7 @@ void boot_screen(ST7789_par* par){
 }
 
 /***** Enable ST7789 handler *****/
-ST7789 st7789_enable(dev_atmega324* dev, Atmega324SerialPeripherialInterface_TypeDef* spi, uint16_t *fb) {
+ST7789 st7789_enable(dev_atmega324a* dev, Atmega324A_SerialPeripheralInterface* spi, uint16_t *fb) {
 	ST7789 st = {
 		.par = {
 			.dev = dev,

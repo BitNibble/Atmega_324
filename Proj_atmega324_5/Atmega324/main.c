@@ -5,7 +5,7 @@ License:  GNU General Public License
 Hardware: Atmega 324
 Date:     23/01/2026
 ************************************************************************/
-#include "atmega324.h"
+#include "atmega324a.h"
 #include "st7789.h"
 #include <stdlib.h>
 
