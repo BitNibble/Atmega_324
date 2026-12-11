@@ -6,7 +6,7 @@ Libraria\src\74hc595.c
 
 Libraria\src\atcommands.c
 
-Libraria\src\atmega324.c
+Libraria\src\atmega324a.c
 
 Libraria\src\atmega324_analog.c
 

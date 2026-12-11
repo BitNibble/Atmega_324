@@ -33,6 +33,7 @@ Date:     04072025
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint8_t compare);
@@ -43,6 +44,7 @@ typedef struct {
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint16_t compare);
@@ -53,6 +55,7 @@ typedef struct {
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint8_t compare);
@@ -61,10 +64,10 @@ typedef struct {
 	void (*stop)(void);
 } TIMER_COUNTER2;
 
-TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER2* tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
-//TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
+TIMER_COUNTER0* tc0(void);
+TIMER_COUNTER1* tc1(void);
+TIMER_COUNTER2* tc2(void);
+//TIMER_COUNTER3* tc3(void);
 
 #endif
 /*** EOF ***/

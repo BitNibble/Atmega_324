@@ -42,7 +42,7 @@ SUBDIRS :=  \
 C_SRCS +=  \
 ../Libraria/src/74hc595.c \
 ../Libraria/src/atcommands.c \
-../Libraria/src/atmega324.c \
+../Libraria/src/atmega324a.c \
 ../Libraria/src/atmega_eeprom.c \
 ../Libraria/src/buffer.c \
 ../Libraria/src/clock.c \
@@ -68,7 +68,7 @@ ASM_SRCS +=
 OBJS +=  \
 Libraria/src/74hc595.o \
 Libraria/src/atcommands.o \
-Libraria/src/atmega324.o \
+Libraria/src/atmega324a.o \
 Libraria/src/atmega_eeprom.o \
 Libraria/src/buffer.o \
 Libraria/src/clock.o \
@@ -87,7 +87,7 @@ main.o
 OBJS_AS_ARGS +=  \
 Libraria/src/74hc595.o \
 Libraria/src/atcommands.o \
-Libraria/src/atmega324.o \
+Libraria/src/atmega324a.o \
 Libraria/src/atmega_eeprom.o \
 Libraria/src/buffer.o \
 Libraria/src/clock.o \
@@ -106,7 +106,7 @@ main.o
 C_DEPS +=  \
 Libraria/src/74hc595.d \
 Libraria/src/atcommands.d \
-Libraria/src/atmega324.d \
+Libraria/src/atmega324a.d \
 Libraria/src/atmega_eeprom.d \
 Libraria/src/buffer.d \
 Libraria/src/clock.d \
@@ -125,7 +125,7 @@ main.d
 C_DEPS_AS_ARGS +=  \
 Libraria/src/74hc595.d \
 Libraria/src/atcommands.d \
-Libraria/src/atmega324.d \
+Libraria/src/atmega324a.d \
 Libraria/src/atmega_eeprom.d \
 Libraria/src/buffer.d \
 Libraria/src/clock.d \
@@ -169,7 +169,7 @@ Libraria/src/atcommands.o: ../Libraria/src/atcommands.c
 	@echo Finished building: $<
 	
 
-Libraria/src/atmega324.o: ../Libraria/src/atmega324.c
+Libraria/src/atmega324a.o: ../Libraria/src/atmega324a.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.209\include" -I"../Libraria/inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -Wundef -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.209\gcc\dev\atmega324a" -c -std=gnu99 -v -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

@@ -11,6 +11,7 @@ Date:     04072025
 #include "atmega324_timer.h"
 
 /**** Procedure and Function declaration ****/
+void tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER0_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER0_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER0_compareA(uint8_t compare);
@@ -18,6 +19,7 @@ void TIMER_COUNTER0_compareB(uint8_t compare);
 void TIMER_COUNTER0_start(uint16_t prescaler);
 void TIMER_COUNTER0_stop(void);
 /******/
+void tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER1_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER1_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER1_compareA(uint16_t compare);
@@ -25,6 +27,7 @@ void TIMER_COUNTER1_compareB(uint16_t compare);
 void TIMER_COUNTER1_start(uint16_t prescaler);
 void TIMER_COUNTER1_stop(void);
 /******/
+void tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER2_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER2_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER2_compareA(uint8_t compare);
@@ -32,6 +35,7 @@ void TIMER_COUNTER2_compareB(uint8_t compare);
 void TIMER_COUNTER2_start(uint16_t prescaler);
 void TIMER_COUNTER2_stop(void);
 /******/
+void tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
 void TIMER_COUNTER3_compoutmodeA(uint8_t compoutmode);
 void TIMER_COUNTER3_compoutmodeB(uint8_t compoutmode);
 void TIMER_COUNTER3_compareA(uint16_t compare);
@@ -41,6 +45,7 @@ void TIMER_COUNTER3_stop(void);
 
 /*** Internal State ***/
 static TIMER_COUNTER0 timer0_setup = {
+	.init = tc0_enable,
 	.compoutmodeA=TIMER_COUNTER0_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER0_compoutmodeB,
 	.compareA=TIMER_COUNTER0_compareA,
@@ -49,9 +54,11 @@ static TIMER_COUNTER0 timer0_setup = {
 	.stop=TIMER_COUNTER0_stop
 };
 static uint8_t timer0_state;
+TIMER_COUNTER0* tc0(void){ return &timer0_setup; }
 
 /*** Internal State ***/
 static TIMER_COUNTER1 timer1_setup = {
+	.init = tc1_enable,
 	.compoutmodeA=TIMER_COUNTER1_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER1_compoutmodeB,
 	.compareA=TIMER_COUNTER1_compareA,
@@ -60,9 +67,12 @@ static TIMER_COUNTER1 timer1_setup = {
 	.stop=TIMER_COUNTER1_stop
 };
 static uint8_t timer1_state;
+TIMER_COUNTER1* tc1(void){ return &timer1_setup; }
+
 
 /*** Internal State ***/
 static TIMER_COUNTER2 timer2_setup = {
+	.init = tc2_enable,
 	.compoutmodeA=TIMER_COUNTER2_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER2_compoutmodeB,
 	.compareA=TIMER_COUNTER2_compareA,
@@ -71,9 +81,12 @@ static TIMER_COUNTER2 timer2_setup = {
 	.stop=TIMER_COUNTER2_stop
 };
 static uint8_t timer2_state;
+TIMER_COUNTER2* tc2(void){ return &timer2_setup; }
+
 
 /*** Internal State ***
 static TIMER_COUNTER3 timer3_setup = {
+	.init = tc3_enable,
 	.compoutmodeA=TIMER_COUNTER3_compoutmodeA,
 	.compoutmodeB=TIMER_COUNTER3_compoutmodeB,
 	.compareA=TIMER_COUNTER3_compareA,
@@ -82,10 +95,11 @@ static TIMER_COUNTER3 timer3_setup = {
 	.stop=TIMER_COUNTER3_stop
 };
 static uint8_t timer3_state;
+TIMER_COUNTER3* tc3(void){ return &timer3_setup; }
 **/
 
 /**** Handler ****/
-TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
+void tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer0_state=0;
 	
@@ -153,7 +167,6 @@ TIMER_COUNTER0* tc0_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
-	return &timer0_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -301,7 +314,7 @@ void TIMER_COUNTER0_stop(void)
 }
 
 /***** Handler *****/
-TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
+void tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer1_state=0;
 	
@@ -419,7 +432,6 @@ TIMER_COUNTER1* tc1_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 			break;
 	}
-	return &timer1_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -573,7 +585,7 @@ void TIMER_COUNTER1_stop(void)
 }
 
 /**** Handler *****/
-TIMER_COUNTER2* tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
+void tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 {
 	timer2_state=0;
 	
@@ -644,7 +656,6 @@ TIMER_COUNTER2* tc2_enable(unsigned char wavegenmode, unsigned char interrupt)
 		default:
 			break;
 	}
-	return &timer2_setup;
 }
 
 /**** Procedure and Function definition ****/
@@ -792,7 +803,7 @@ void TIMER_COUNTER2_stop(void)
 }
 
 /***** Handler *****
-TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
+void tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 {
 	timer3_state=0;
 	
@@ -910,7 +921,6 @@ TIMER_COUNTER3* tc3_enable(uint8_t wavegenmode, uint8_t interrupt)
 		default:
 		break;
 	}
-	return &timer3_setup;
 }
 **/
 /**** Procedure and Function definition ****

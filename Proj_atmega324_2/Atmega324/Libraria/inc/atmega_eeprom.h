@@ -10,7 +10,7 @@ Date:     04072025
 
 /*** Library ***/
 #include <avr/eeprom.h>
-#include "atmega324.h"
+#include "atmega324a.h"
 
 /*** Handler ***/
 struct prm {

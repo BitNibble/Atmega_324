@@ -9,7 +9,7 @@ Update:   26/06/2025
 	#define _ATMEGA324_USART1_H_
 
 /*** Library ***/
-#include "atmega324.h"
+#include "atmega324a.h"
 
 /*** Constant & Macro ***/
 #ifndef UART1_RX_BUFFER_SIZE

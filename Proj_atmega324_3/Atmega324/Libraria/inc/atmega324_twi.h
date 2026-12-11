@@ -10,7 +10,7 @@ Update:   30062025
 
 /*** Library ***/
 #include <util/twi.h>
-#include "atmega324.h"
+#include "atmega324a.h"
 
 /*** Constant & Macro ***/
 #ifndef _TWI_MODULE_

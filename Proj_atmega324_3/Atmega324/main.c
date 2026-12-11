@@ -19,7 +19,7 @@ Hardware: Atmega324A
 #include "atmega324_usart0.h"
 #include "atmega324_usart1.h"
 #include "keypad.h"
-#include "lcd0.h"
+#include "lcd.h"
 #include "function.h"
 #include "watch.h"
 #include "clock.h"
@@ -37,7 +37,7 @@ void PORTINIT(void);
 int main(void)
 {
 /*** Handlers ***/
-tc1_enable(4,3);// 4->CTC ; 3->TIMER1_COMPA_vect
+tc1()->init(4,3);// 4->CTC ; 3->TIMER1_COMPA_vect
 lcd0_enable(&DDRC,&PINC,&PORTC);
 adc_enable( 1, 128, 3, 0, 1, 2 );
 usart0_enable(38400,8,1,NONE);

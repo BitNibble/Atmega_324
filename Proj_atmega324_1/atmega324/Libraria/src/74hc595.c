@@ -40,7 +40,7 @@ HC595 hc595_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t datapin,
 		*setup_hc595.par.hc595_DDR &= (IO_var) ~((3 << (datapin * 2)) | (3 << (clkpin * 2)) | (3 << (outpin * 2)));
 		*setup_hc595.par.hc595_DDR |= ((1 << (datapin * 2)) | (1 << (clkpin * 2)) | (1 << (outpin * 2)));
 	#else
-		*setup_hc595.par.hc595_DDR |= (1 << datapin) | (1 << clkpin) | (1 << outpin);
+		*setup_hc595.par.hc595_DDR |= ((1 << datapin) | (1 << clkpin) | (1 << outpin));
 	#endif
 		*setup_hc595.par.hc595_PORT &= ~((1 << datapin) | (1 << clkpin) | (1 << outpin));
 		

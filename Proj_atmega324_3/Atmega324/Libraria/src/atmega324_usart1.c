@@ -237,15 +237,15 @@ uint8_t USART1ParityError(void)
 }
 uint8_t USART1ReadErrors(void)
 {
-	return get_reg_block(UCSR1A,3,2);
+	return get_block(UCSR1A,3,2);
 }
 void USART1ClearErrors(void)
 {
-	set_reg_block(&UCSR1A,3,2,0);
+	write_block(&UCSR1A,3,2,0);
 }
 void USART1DoubleTransmissionSpeed(void)
 {
-	set_reg_block(&UCSR1A,4,1,1);
+	write_block(&UCSR1A,4,1,1);
 }
 
 /*** EOF ***/

@@ -13,7 +13,7 @@ Date:     30062025
 #endif
 
 /*** Library ***/
-#include "atmega324.h"
+#include "atmega324a.h"
 
 /*** Constant & Macro ***/
 #ifndef GLOBAL_INTERRUPT_ENABLE

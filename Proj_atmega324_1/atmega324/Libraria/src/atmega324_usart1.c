@@ -17,8 +17,7 @@ static USART1 usart1_setup;
 static BUFF rx1buff;
 static UARTvar UART1_Rx;
 
-static UARTvar UART1_RxBuf[UART1_RX_BUFFER_SIZE] = {0};
-static const uint16_t uart1_rx_buffer_size = (UART1_RX_BUFFER_SIZE - 1);
+static UARTvar UART1_RxBuf[UART1_RX_BUFFER_SIZE + 1] = {0};
 static uint8_t UART1_LastRxError;
 static uint8_t uart1flag;
 
@@ -46,7 +45,7 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 {
 	uart1flag = 1;
 	uint16_t ubrr = 0;
-	rx1buff = buff_enable( uart1_rx_buffer_size, UART1_RxBuf );
+	rx1buff = buff_enable( UART1_RX_BUFFER_SIZE, UART1_RxBuf );
 	ubrr = BAUDRATEnormal(baud);
 	// V-table
 	usart1_setup.read = uart1_read;
@@ -61,69 +60,69 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 		USART1DoubleTransmissionSpeed(); // Enable 2x speed
 		ubrr = BAUDRATEdouble(baud);
 	}
-	usart1_reg()->ubrr1->var = ubrr;
+	dev()->usart1->ubrr1.var = ubrr;
 	// Enable USART receiver and transmitter and receive complete interrupt
-	usart1_reg()->ucsr1b->var = (1 << RXCIE1) | (1 << RXEN1) | (1 << TXEN1);
+	dev()->usart1->ucsr1b.var = (1 << RXCIE1) | (1 << RXEN1) | (1 << TXEN1);
 	
 	#ifdef URSEL1 // Set frame format: asynchronous, 8 data, no parity, 1 stop bit
-		usart1_reg()->ucsr1c->var = (1 << UMSEL1) | (3 << UCSZ10);
+		dev()->usart1->ucsr1c.var = (1 << UMSEL1) | (3 << UCSZ10);
 	#else
 		switch(FDbits){
 			case 9:
-				usart1_reg()->ucsr1b->var |= (1 << UCSZ12);
-				usart1_reg()->ucsr1c->var |= (3 << UCSZ10);
+				dev()->usart1->ucsr1b.var |= (1 << UCSZ12);
+				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
 			break;
 			case 8:
-				usart1_reg()->ucsr1b->var &= ~(1 << UCSZ12);
-				usart1_reg()->ucsr1c->var |= (3 << UCSZ10);
+				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
 			break;
 			case 7:
-				usart1_reg()->ucsr1b->var &= ~(1 << UCSZ12);
-				usart1_reg()->ucsr1c->var |= (1 << UCSZ11);
-				usart1_reg()->ucsr1c->var &= ~(1 << UCSZ10);
+				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+				dev()->usart1->ucsr1c.var |= (1 << UCSZ11);
+				dev()->usart1->ucsr1c.var &= ~(1 << UCSZ10);
 			break;
 			case 6:
-				usart1_reg()->ucsr1b->var &= ~(1 << UCSZ12);
-				usart1_reg()->ucsr1c->var &= ~(1 << UCSZ11);
-				usart1_reg()->ucsr1c->var |= (1 << UCSZ10);
+				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+				dev()->usart1->ucsr1c.var &= ~(1 << UCSZ11);
+				dev()->usart1->ucsr1c.var |= (1 << UCSZ10);
 			break;
 			case 5:
-				usart1_reg()->ucsr1b->var &= ~(1 << UCSZ12);
-				usart1_reg()->ucsr1c->var &= ~(3 << UCSZ10);
+				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+				dev()->usart1->ucsr1c.var &= ~(3 << UCSZ10);
 			break;
 			default:
-				usart1_reg()->ucsr1b->var &= ~(1 << UCSZ12);
-				usart1_reg()->ucsr1c->var |= (3 << UCSZ10);
+				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
 			break;
 		}
 		switch(Stopbits){
 			case 1:
-				usart1_reg()->ucsr1c->var &= ~(1 << USBS1);
+				dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
 			break;
 			case 2:
-				usart1_reg()->ucsr1c->var |= (1 << USBS1);
+				dev()->usart1->ucsr1c.var |= (1 << USBS1);
 			break;
 			default:
-				usart1_reg()->ucsr1c->var &= ~(1 << USBS1);
+				dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
 			break;
 		}
 		switch(Parity){
 			case 0: // NONE
-				usart1_reg()->ucsr1c->var &= ~(3 << UPM10);
+				dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
 			break;
 			case 2: // EVEN
-				usart1_reg()->ucsr1c->var |= (1 << UPM11);
-				usart1_reg()->ucsr1c->var &= ~(1 << UPM10);
+				dev()->usart1->ucsr1c.var |= (1 << UPM11);
+				dev()->usart1->ucsr1c.var &= ~(1 << UPM10);
 			break;
 			case 3: // ODD
-				usart1_reg()->ucsr1c->var |= (3 << UPM10);
+				dev()->usart1->ucsr1c.var |= (3 << UPM10);
 			break;
 			default:
-				usart1_reg()->ucsr1c->var &= ~(3 << UPM10);
+				dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
 			break;
 		}
 	#endif
-	cpu_reg()->sreg->par.i = 1;
+	dev()->cpu->sreg.par.i = 1;
 }
 
 USART1* usart1(void){ return &usart1_setup; }
@@ -152,8 +151,8 @@ void uart1_rxflush(void)
 void uart1_write(UARTvar data)
 {
 	uint16_t timeout;
-	usart1_reg()->ucsr1b->var |= 1 << UDRIE1;
-	usart1_reg()->udr1->var = data;
+	dev()->usart1->ucsr1b.var |= 1 << UDRIE1;
+	dev()->usart1->udr1.var = data;
 	for( timeout = 600; !USART1DataRegisterEmpty() && timeout; timeout-- ); // minimum -> +/- 450
 	//for( ; !USART1DataRegisterEmpty(); ); // without timeout
 }
@@ -177,18 +176,18 @@ SIGNAL(USART1_RX_vect)
 	unsigned char usr;
 	
 	usr  = USART1ReadErrors();
-	bit9 = usart1_reg()->ucsr1b->var;
+	bit9 = dev()->usart1->ucsr1b.var;
 	bit9 = 0x01 & (bit9 >> 1);
  	   
 	if(usr){ UART1_LastRxError = usr; }
 	
-	UART1_Rx = usart1_reg()->udr1->var;
+	UART1_Rx = dev()->usart1->udr1.var;
 	rx1buff.push(&rx1buff.par, UART1_Rx);
 }
 
 SIGNAL(USART1_UDRE_vect)
 {
-	usart1_reg()->ucsr1b->var &= ~(1 << UDRIE1);
+	dev()->usart1->ucsr1b.var &= ~(1 << UDRIE1);
 }
 
 /*** Complimentary function ***/
@@ -238,15 +237,15 @@ uint8_t USART1ParityError(void)
 }
 uint8_t USART1ReadErrors(void)
 {
-	return get_reg_block(UCSR1A,3,2);
+	return get_block(UCSR1A,3,2);
 }
 void USART1ClearErrors(void)
 {
-	set_reg_block(&UCSR1A,3,2,0);
+	write_block(&UCSR1A,3,2,0);
 }
 void USART1DoubleTransmissionSpeed(void)
 {
-	set_reg_block(&UCSR1A,4,1,1);
+	write_block(&UCSR1A,4,1,1);
 }
 
 /*** EOF ***/

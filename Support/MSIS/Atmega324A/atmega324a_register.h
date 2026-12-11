@@ -23,11 +23,11 @@ typedef union {
 
 typedef union {
 	struct{
-		U_byte l;
-		U_byte h;
+		uint8_t l;
+		uint8_t h;
 	}par;
 	uint16_t var;
-} U_word;
+} U_dbyte;
 
 /*****************************/
 /*****     REGISTER       ****/
@@ -90,7 +90,7 @@ typedef union {
 	uint8_t var;
 } EECR_TypeDef; // 0x3F
 // EEDR 0x40 (U_byte)
-// EEARL EEARH 0x41 0x42 (U_word)
+// EEARL EEARH 0x41 0x42 (U_dbyte)
 typedef union {
 	struct{
 		uint8_t psrsync : 1, psrasy : 1, fill0 : 5, tsm : 1;
@@ -163,7 +163,7 @@ typedef union {
 	uint8_t var;
 } SPMCSR_TypeDef; // 0x57
 // Reserved 0x58 - 0x5C
-// SPL SPH 0x5D 0x5E (U_word)
+// SPL SPH 0x5D 0x5E (U_dbyte)
 typedef union {
 	struct{
 		uint8_t c : 1, z : 1, n : 1, v : 1, s : 1, h : 1, t : 1, i : 1;
@@ -229,7 +229,7 @@ typedef union {
 // Reserved 0x71 - 0x72
 // PCMSK3 0x73 (U_byte)
 // Reserved 0x74 - 0x77
-// ADCL ADCH 0x78 0x79 (U_word)
+// ADCL ADCH 0x78 0x79 (U_dbyte)
 typedef union {
 	struct{
 		uint8_t adps : 3, adie : 1, adif : 1, adate : 1, adsc : 1, aden : 1;
@@ -280,10 +280,10 @@ typedef union {
 	uint8_t var;
 } TCCR1C_TypeDef; // 0x82
 // Reserved 0x83
-// TCNT1L TCNT1H 0x84 0x85 (U_word)
-// ICR1L ICR1H 0x86 0x87 (U_word)
-// OCR1AL OCR1AH 0x88 0x89 (U_word)
-// OCR1BL OCR1BH 0x8A 0x8B (U_word)
+// TCNT1L TCNT1H 0x84 0x85 (U_dbyte)
+// ICR1L ICR1H 0x86 0x87 (U_dbyte)
+// OCR1AL OCR1AH 0x88 0x89 (U_dbyte)
+// OCR1BL OCR1BH 0x8A 0x8B (U_dbyte)
 // Reserved 0x8C - 0xAF
 typedef union {
 	struct{
@@ -354,7 +354,7 @@ typedef union {
 	uint8_t var;
 } UCSR0C_TypeDef; // 0xC2
 // Reserved 0xC3
-// UBRR0L UBRR0H 0xC4 0xC5 (U_word)
+// UBRR0L UBRR0H 0xC4 0xC5 (U_dbyte)
 // UDR0 0xC6 (U_byte)
 // Reserved 0xC7
 typedef union {
@@ -376,7 +376,7 @@ typedef union {
 	uint8_t var;
 } UCSR1C_TypeDef; // 0xCA
 // Reserved 0xCB
-// UBRR1L UBRR1H 0xCC 0xCD (U_word)
+// UBRR1L UBRR1H 0xCC 0xCD (U_dbyte)
 // UDR1 0xCE (U_byte)
 // Reserved 0xCF - 0xFF
 

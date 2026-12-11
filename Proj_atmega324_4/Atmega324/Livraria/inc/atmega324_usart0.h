@@ -30,7 +30,7 @@ Update:   26/06/2025
 // ATmega with two USART
 #define UART_FRAME_ERROR		0x0800              /* Framing Error by UART        */
 #define UART_OVERRUN_ERROR		0x0400              /* Overrun condition by UART    */
-#define UART_BUFFER_OVERFLOW	0x0200              /* receive ring buffer overflow */
+#define UART_BUFFER_OVERFLOW            0x0200              /* receive ring buffer overflow */
 #define UART_NO_DATA			0x0100              /* no receive data available    */
 
 /*** Handler ***/

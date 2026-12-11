@@ -13,7 +13,7 @@ Date:     04072025
 #endif
 
 /*** Library ***/
-#include "atmega324.h"
+#include "atmega324a.h"
 
 /*** Constant & Macro ***/
 /*** Interrupt sources 0 ***/
@@ -33,6 +33,7 @@ Date:     04072025
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint8_t compare);
@@ -43,16 +44,18 @@ typedef struct {
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint16_t compare);
 	void (*compareB)(uint16_t compare);
 	void (*start)(uint16_t prescaler);
 	void (*stop)(void);
-} TIMER_COUNTER1, TIMER_COUNTER3;
+} TIMER_COUNTER1; // TIMER_COUNTER3;
 /*** Handler ***/
 typedef struct {
 	// V-table
+	void (*init)(uint8_t wavegenmode, uint8_t interrupt);
 	void (*compoutmodeA)(uint8_t compoutmode);
 	void (*compoutmodeB)(uint8_t compoutmode);
 	void (*compareA)(uint8_t compare);
@@ -61,14 +64,10 @@ typedef struct {
 	void (*stop)(void);
 } TIMER_COUNTER2;
 
-void tc0_enable(uint8_t wavegenmode, uint8_t interrupt);
 TIMER_COUNTER0* tc0(void);
-void tc1_enable(uint8_t wavegenmode, uint8_t interrupt);
 TIMER_COUNTER1* tc1(void);
-void tc2_enable(uint8_t wavegenmode, uint8_t interrupt);
 TIMER_COUNTER2* tc2(void);
-void tc3_enable(uint8_t wavegenmode, uint8_t interrupt);
-TIMER_COUNTER3* tc3(void);
+//TIMER_COUNTER3* tc3(void);
 
 #endif
 /*** EOF ***/

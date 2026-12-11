@@ -6,7 +6,7 @@ Libraria\src\74hc595.c
 
 Libraria\src\atcommands.c
 
-Libraria\src\atmega324.c
+Libraria\src\atmega324a.c
 
 Libraria\src\atmega324_analog.c
 
@@ -32,7 +32,7 @@ Libraria\src\hx711.c
 
 Libraria\src\keypad.c
 
-Libraria\src\lcd0.c
+Libraria\src\lcd.c
 
 Libraria\src\lcd2p.c
 

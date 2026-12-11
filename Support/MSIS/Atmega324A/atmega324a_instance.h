@@ -71,7 +71,7 @@ typedef volatile struct {
 
 // Analog to Digital Converter (ADC) - Base 0x0078
 typedef volatile struct {
-	U_word adc; // 0x78 0x79
+	U_dbyte adc; // 0x78 0x79
 	ADCSRA_TypeDef adcsra; // 0x7A
 	ADCSRB_TypeDef adcsrb; // 0x7B
 	ADMUX_TypeDef admux; // 0x7C
@@ -95,7 +95,7 @@ typedef volatile struct {
 	MCUSR_TypeDef mcucsr; // 0x54
 	MCUCR_TypeDef mcucr; // 0x55
 	uint8_t fill3[7]; // (0x5D - 0x55) - 1
-	U_word sp; // 0x5D 0x5E
+	U_dbyte sp; // 0x5D 0x5E
 	SREG_TypeDef sreg; // 0x5F
 	uint8_t fill4; // (0x61 - 0x5F) - 1
 	CLKPR_TypeDef clkpr; // 0x61
@@ -109,7 +109,7 @@ typedef volatile struct {
 typedef volatile struct {
 	EECR_TypeDef eecr; // 0x3F
 	U_byte eedr; // 0x40
-	U_word eear; // 0x41 0x42
+	U_dbyte eear; // 0x41 0x42
 } Atmega324A_Eeprom;
 
 // External Interrupts (EXINT) - Base 0x003B
@@ -188,10 +188,10 @@ typedef volatile struct {
 	TCCR1B_TypeDef tccr1b; // 0x81
 	TCCR1C_TypeDef tccr1c; // 0x82
 	uint8_t fill4; // (0x84 - 0x82) - 1
-	U_word tcnt1; // 0x84 0x85
-	U_word icr1; // 0x86 0x87
-	U_word ocr1a; // 0x88 0x89
-	U_word ocr1b; // 0x8A 0x8B
+	U_dbyte tcnt1; // 0x84 0x85
+	U_dbyte icr1; // 0x86 0x87
+	U_dbyte ocr1a; // 0x88 0x89
+	U_dbyte ocr1b; // 0x8A 0x8B
 } Atmega324A_TimerCounter1;
 
 // Timer/Counter, 8-bit A sync (TC2) - Base 0x0037
@@ -241,7 +241,7 @@ typedef volatile struct {
 	UCSR0B_TypeDef ucsr0b; // 0xC1
 	UCSR0C_TypeDef ucsr0c; // 0xC2
 	uint8_t fill; // (0xC4 - 0xC2) - 1
-	U_word ubrr0; // 0xC4 0xC5
+	U_dbyte ubrr0; // 0xC4 0xC5
 	U_byte udr0; // 0xC6
 } Atmega324A_Usart0;
 
@@ -251,7 +251,7 @@ typedef volatile struct {
 	UCSR1B_TypeDef ucsr1b; // 0xC9
 	UCSR1C_TypeDef ucsr1c; // 0xCA
 	uint8_t fill; // (0xCC - 0xCA) - 1
-	U_word ubrr1; // 0xCC 0xCD
+	U_dbyte ubrr1; // 0xCC 0xCD
 	U_byte udr1; // 0xCE
 } Atmega324A_Usart1;
 

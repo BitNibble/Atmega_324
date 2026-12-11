@@ -33,7 +33,7 @@ uint16_t N_off=10;
 uint16_t N_on=8000;
 volatile uint16_t counter=0;
 char* uartreceive = NULL; // capture
-uint8_t increment = 0;
+uint8_t increm = 0;
 
 /*** Procedure and Function declaration ***/
 void PORTINIT(void);
@@ -53,7 +53,7 @@ uint16_t tN_on;
 char input;
 char* value;
 // Handlers
-tc1_enable(4,3);//4,0
+tc1()->init(4,3);//4,0
 keypad_enable(&DDRB,&PINB,&PORTB);
 lcd0_enable(&DDRC,&PINC,&PORTC);
 eeprom_enable();
@@ -62,8 +62,8 @@ usart0_enable(38400,8,1,NONE);
 
 /* Init Values */
 watch()->preset(0,0,0);
-tc1_reg()->tcnt1->par.h.var = 55;
-gpiod_reg()->port->par.bit2 = 1;
+dev()->tc1->tcnt1.par.h = 55;
+dev()->gpiod->port.par.bit2 = 1;
 	
 tcompare=compare=eeprom()->read_word((uint16_t*)0);
 prescaler=eeprom()->read_word((uint16_t*)4);
@@ -95,7 +95,7 @@ while (True)
 	lcd0()->gotoxy(1,12);
 	lcd0()->string_size( watch()->show(), 8 );
 		
-	if(watch()->start_delay(0,20)) { gpiod_reg()->port->par.bit2 ^= 1; }
+	if(watch()->start_delay(0,20)) { dev()->gpiod->port.par.bit2 ^= 1; }
 		
 	if(input) {
 		lcd0()->gotoxy(1,0);
@@ -129,7 +129,7 @@ while (True)
 			else
 				N_on=tN_on;
 		}
-		//off increment
+		//off increm
 		if(input=='7') {
 			tN_on+=1;
 			if(tN_on<N_on)
@@ -152,7 +152,7 @@ while (True)
 			else
 				N_off=tN_off;
 		}
-		//on increment
+		//on increm
 		if(input=='9') {
 			tN_off+=1;
 			if(tN_off<N_off)
@@ -202,7 +202,7 @@ while (True)
 			tc1()->compareA(compare);
 			//tim1.start(prescaler);
 		}
-		//increment
+		//increm
 		if(input=='1') {
 			//tim1.stop();
 			tcompare+=1;
@@ -308,9 +308,9 @@ while (True)
 
 /*** Procedure and Function definition ***/
 void PORTINIT(void){
-	gpiod_reg()->ddr->par.bit2 = 1;
-	gpiod_reg()->ddr->var |= (1<<4) | (1<<5);
-	gpiod_reg()->port->var = (1<<4) | (1<<5);
+	dev()->gpiod->ddr.par.bit2 = 1;
+	dev()->gpiod->ddr.var |= (1<<4) | (1<<5);
+	dev()->gpiod->port.var = (1<<4) | (1<<5);
 };
 
 /***Interrupt***/
@@ -325,7 +325,7 @@ ISR(TIMER1_COMPA_vect)
 		counter=0;
 	}
 	WATCH_increment();
-	increment = 1;
+	increm = 1;
 }
 
 /*** EOF ***/
