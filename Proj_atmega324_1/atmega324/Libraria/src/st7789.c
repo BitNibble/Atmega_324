@@ -490,11 +490,11 @@ void st7789_fill_circle_v2( ST7789_par* par, int x0, int y0, int r, uint16_t col
 	}
 }
 
-void draw_random_circles(ST7789* lcd, uint8_t num){
+void draw_random_circles(ST7789_par* par, uint8_t num){
 	for(int i = 0; i < num; i++) {
 		// Random position
-		int x = rand() % lcd->par.width;
-		int y = rand() % lcd->par.height;
+		int x = rand() % par->width;
+		int y = rand() % par->height;
 
 		// Random size 1, 2, or 3 pixels
 		int size = 1 + (rand() % 8);
@@ -506,8 +506,8 @@ void draw_random_circles(ST7789* lcd, uint8_t num){
 		else color = ST77XX_ORANGE;
 
 		// Draw the star (use your circle function for size >1, pixel for size==1)
-		if(size == 1) lcd->draw_pixel(&lcd->par, x, y, color);
-		else lcd->fill_circle_v1(&lcd->par, x, y, size, color);
+		if(size == 1) st7789_draw_pixel(par, x, y, color);
+		else st7789_fill_circle_v1(par, x, y, size, color);
 	}
 }
 
@@ -697,6 +697,42 @@ void boot_screen(ST7789_par* par){
 	st7789_stop(par);
 }
 
+static ST7789_setup setup_setup = {
+	.gpio = st7789_setup_gpio,
+	.spi = st7789_setup_spi		
+};
+
+static ST7789_run run_setup = {
+	.init = st7789_init_seq,
+	.reset = st7789_reset,
+	.start = st7789_start,
+	.stop = st7789_stop,
+	.spi_tx = st7789_spi_tx,
+	.cmd = st7789_cmd,
+	.data = st7789_data,
+	.draw_pixel = st7789_draw_pixel,
+	.fill_screen = st7789_fill_screen,
+	.drawfont8x12 = st7789_drawfont8x12,
+	.drawstring8x12 = st7789_drawstring8x12,
+	.drawfont16x16 = st7789_drawfont16x16,
+	.drawstring12x16 = st7789_drawstring12x16,
+	.drawfont24x24 = st7789_drawfont24x24,
+	.drawstring16x24 = st7789_drawstring16x24,
+	.draw_line = st7789_draw_line,
+	.draw_line_eq = st7789_draw_line_eq,
+	.draw_circle = st7789_draw_circle,
+	.draw_circle_eq = st7789_draw_circle_eq,
+	.fill_circle_v1 = st7789_fill_circle_v1,
+	.fill_circle_v2 = st7789_fill_circle_v2,
+	.draw_random_circles = draw_random_circles,
+	.draw_star5 = st7789_draw_star5,
+	.draw_raw_bitmap_fg = st7789_draw_raw_bitmap_fg,
+	.draw_adjust_bitmap_fg = st7789_draw_adjust_bitmap_fg,
+	.dump_buffer = st7789_dump_buffer,
+	.dump_image = st7789_dump_image,
+	.test_pin = st7789_test_pin
+};
+
 /***** Enable ST7789 handler *****/
 ST7789 st7789_enable(uint16_t *fb) {
 	ST7789 st = {
@@ -710,44 +746,15 @@ ST7789 st7789_enable(uint16_t *fb) {
 			.height = 240,
 			.fb = fb
 		},
-		.setup = {
-			.gpio = st7789_setup_gpio,
-			.spi = st7789_setup_spi
-		},
-		.reset = st7789_reset,
-		.start = st7789_start,
-		.stop = st7789_stop,
-		.spi_tx = st7789_spi_tx,
-		.cmd = st7789_cmd,
-		.data = st7789_data,
-		.draw_pixel = st7789_draw_pixel,
-		.fill_screen = st7789_fill_screen,
-		.drawfont8x12 = st7789_drawfont8x12,
-		.drawstring8x12 = st7789_drawstring8x12,
-		.drawfont16x16 = st7789_drawfont16x16,
-		.drawstring12x16 = st7789_drawstring12x16,
-		.drawfont24x24 = st7789_drawfont24x24,
-		.drawstring16x24 = st7789_drawstring16x24,
-		.draw_line = st7789_draw_line,
-		.draw_line_eq = st7789_draw_line_eq,
-		.draw_circle = st7789_draw_circle,
-		.draw_circle_eq = st7789_draw_circle_eq,
-		.fill_circle_v1 = st7789_fill_circle_v1,
-		.fill_circle_v2 = st7789_fill_circle_v2,
-		.draw_random_circles = draw_random_circles,
-		.draw_star5 = st7789_draw_star5,
-		.draw_raw_bitmap_fg = st7789_draw_raw_bitmap_fg,
-		.draw_adjust_bitmap_fg = st7789_draw_adjust_bitmap_fg,
-		.dump_buffer = st7789_dump_buffer,
-		.dump_image = st7789_dump_image,
-		.test_pin = st7789_test_pin
+		.setup = &setup_setup,
+		.run = &run_setup
 	};
 
 	// Configure GPIOs
-	if(st.setup.gpio){st.setup.gpio(&st.par);}
+	if(st.setup->gpio){st.setup->gpio(&st.par);}
 
 	// Enable SPI
-	if(st.setup.spi){st.setup.spi();}
+	if(st.setup->spi){st.setup->spi();}
 	
 	// Hardware reset
 	st7789_reset(&st.par);
@@ -760,6 +767,10 @@ ST7789 st7789_enable(uint16_t *fb) {
 
 	return st;
 }
+
+/******
+C functions have strict lexical scope or act as encapsulated blocks of logic
+******/
 
 /*** EOF ***/
 

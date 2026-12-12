@@ -1,4 +1,4 @@
-﻿------ Clean started: Project: Atmega324, Configuration: Debug AVR ------
+﻿------ Rebuild All started: Project: Atmega324, Configuration: Debug AVR ------
 Build started.
 Project "Atmega324.cproj" (Clean target(s)):
 Target "Clean" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Compiler.targets" from project "C:\Embedded\Atmega_324\Proj_atmega324_5\Atmega324\Atmega324.cproj" (entry point):
@@ -13,4 +13,144 @@ Done building target "Clean" in project "Atmega324.cproj".
 Done building project "Atmega324.cproj".
 
 Build succeeded.
-========== Clean: 1 succeeded, 0 failed, 0 skipped ==========
+------ Rebuild All started: Project: Atmega324, Configuration: Debug AVR ------
+Build started.
+Project "Atmega324.cproj" (default targets):
+Target "PreBuildEvent" skipped, due to false condition; ('$(PreBuildEvent)'!='') was evaluated as (''!='').
+Target "CoreBuild" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Compiler.targets" from project "C:\Embedded\Atmega_324\Proj_atmega324_5\Atmega324\Atmega324.cproj" (target "Build" depends on it):
+	Task "RunCompilerTask"
+		Shell Utils Path C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils
+		C:\Program Files (x86)\Atmel\Studio\7.0\shellUtils\make.exe all --jobs 12 --output-sync 
+		Building file: ../Livraria/src/74hc595.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/74hc595.d" -MT"Livraria/src/74hc595.d" -MT"Livraria/src/74hc595.o"   -o "Livraria/src/74hc595.o" "../Livraria/src/74hc595.c" 
+		Finished building: ../Livraria/src/74hc595.c
+		Building file: ../Livraria/src/atcommands.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atcommands.d" -MT"Livraria/src/atcommands.d" -MT"Livraria/src/atcommands.o"   -o "Livraria/src/atcommands.o" "../Livraria/src/atcommands.c" 
+		Finished building: ../Livraria/src/atcommands.c
+		Building file: ../Livraria/src/atmega324_analog.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324_analog.d" -MT"Livraria/src/atmega324_analog.d" -MT"Livraria/src/atmega324_analog.o"   -o "Livraria/src/atmega324_analog.o" "../Livraria/src/atmega324_analog.c" 
+		Finished building: ../Livraria/src/atmega324_analog.c
+		Building file: ../Livraria/src/atmega324a.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324a.d" -MT"Livraria/src/atmega324a.d" -MT"Livraria/src/atmega324a.o"   -o "Livraria/src/atmega324a.o" "../Livraria/src/atmega324a.c" 
+		Finished building: ../Livraria/src/atmega324a.c
+		Building file: ../Livraria/src/atmega324_twi.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324_twi.d" -MT"Livraria/src/atmega324_twi.d" -MT"Livraria/src/atmega324_twi.o"   -o "Livraria/src/atmega324_twi.o" "../Livraria/src/atmega324_twi.c" 
+		Finished building: ../Livraria/src/atmega324_twi.c
+		Building file: ../Livraria/src/atmega324_timer.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324_timer.d" -MT"Livraria/src/atmega324_timer.d" -MT"Livraria/src/atmega324_timer.o"   -o "Livraria/src/atmega324_timer.o" "../Livraria/src/atmega324_timer.c" 
+		Finished building: ../Livraria/src/atmega324_timer.c
+		Building file: ../Livraria/src/atmega_eeprom.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega_eeprom.d" -MT"Livraria/src/atmega_eeprom.d" -MT"Livraria/src/atmega_eeprom.o"   -o "Livraria/src/atmega_eeprom.o" "../Livraria/src/atmega_eeprom.c" 
+		Finished building: ../Livraria/src/atmega_eeprom.c
+		Building file: ../Livraria/src/atmega324_usart0.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324_usart0.d" -MT"Livraria/src/atmega324_usart0.d" -MT"Livraria/src/atmega324_usart0.o"   -o "Livraria/src/atmega324_usart0.o" "../Livraria/src/atmega324_usart0.c" 
+		Finished building: ../Livraria/src/atmega324_usart0.c
+		Building file: ../Livraria/src/buffer.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/buffer.d" -MT"Livraria/src/buffer.d" -MT"Livraria/src/buffer.o"   -o "Livraria/src/buffer.o" "../Livraria/src/buffer.c" 
+		Finished building: ../Livraria/src/buffer.c
+		Building file: ../Livraria/src/atmega324_usart1.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/atmega324_usart1.d" -MT"Livraria/src/atmega324_usart1.d" -MT"Livraria/src/atmega324_usart1.o"   -o "Livraria/src/atmega324_usart1.o" "../Livraria/src/atmega324_usart1.c" 
+		Finished building: ../Livraria/src/atmega324_usart1.c
+		Building file: ../Livraria/src/clock.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/clock.d" -MT"Livraria/src/clock.d" -MT"Livraria/src/clock.o"   -o "Livraria/src/clock.o" "../Livraria/src/clock.c" 
+		Finished building: ../Livraria/src/clock.c
+		Building file: ../Livraria/src/explode.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/explode.d" -MT"Livraria/src/explode.d" -MT"Livraria/src/explode.o"   -o "Livraria/src/explode.o" "../Livraria/src/explode.c" 
+		Finished building: ../Livraria/src/explode.c
+		Building file: ../Livraria/src/hx711.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/hx711.d" -MT"Livraria/src/hx711.d" -MT"Livraria/src/hx711.o"   -o "Livraria/src/hx711.o" "../Livraria/src/hx711.c" 
+		Finished building: ../Livraria/src/hx711.c
+		Building file: ../Livraria/src/keypad.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/keypad.d" -MT"Livraria/src/keypad.d" -MT"Livraria/src/keypad.o"   -o "Livraria/src/keypad.o" "../Livraria/src/keypad.c" 
+		Finished building: ../Livraria/src/keypad.c
+		Building file: ../Livraria/src/function.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/function.d" -MT"Livraria/src/function.d" -MT"Livraria/src/function.o"   -o "Livraria/src/function.o" "../Livraria/src/function.c" 
+		Finished building: ../Livraria/src/function.c
+		Building file: ../Livraria/src/l293d.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/l293d.d" -MT"Livraria/src/l293d.d" -MT"Livraria/src/l293d.o"   -o "Livraria/src/l293d.o" "../Livraria/src/l293d.c" 
+		Finished building: ../Livraria/src/l293d.c
+		Building file: ../Livraria/src/lcd0.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/lcd0.d" -MT"Livraria/src/lcd0.d" -MT"Livraria/src/lcd0.o"   -o "Livraria/src/lcd0.o" "../Livraria/src/lcd0.c" 
+		Finished building: ../Livraria/src/lcd0.c
+		Building file: ../Livraria/src/lcd2p.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/lcd2p.d" -MT"Livraria/src/lcd2p.d" -MT"Livraria/src/lcd2p.o"   -o "Livraria/src/lcd2p.o" "../Livraria/src/lcd2p.c" 
+		Finished building: ../Livraria/src/lcd2p.c
+		Building file: ../Livraria/src/mm74c923.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/mm74c923.d" -MT"Livraria/src/mm74c923.d" -MT"Livraria/src/mm74c923.o"   -o "Livraria/src/mm74c923.o" "../Livraria/src/mm74c923.c" 
+		Finished building: ../Livraria/src/mm74c923.c
+		Building file: ../Livraria/src/lfsm.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/lfsm.d" -MT"Livraria/src/lfsm.d" -MT"Livraria/src/lfsm.o"   -o "Livraria/src/lfsm.o" "../Livraria/src/lfsm.c" 
+		Finished building: ../Livraria/src/lfsm.c
+		Building file: ../Livraria/src/pcf8563rtc.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/pcf8563rtc.d" -MT"Livraria/src/pcf8563rtc.d" -MT"Livraria/src/pcf8563rtc.o"   -o "Livraria/src/pcf8563rtc.o" "../Livraria/src/pcf8563rtc.c" 
+		Finished building: ../Livraria/src/pcf8563rtc.c
+		Building file: ../Livraria/src/rotenc.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/rotenc.d" -MT"Livraria/src/rotenc.d" -MT"Livraria/src/rotenc.o"   -o "Livraria/src/rotenc.o" "../Livraria/src/rotenc.c" 
+		Finished building: ../Livraria/src/rotenc.c
+		Building file: ../Livraria/src/watch.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/watch.d" -MT"Livraria/src/watch.d" -MT"Livraria/src/watch.o"   -o "Livraria/src/watch.o" "../Livraria/src/watch.c" 
+		Finished building: ../Livraria/src/watch.c
+		Building file: ../Livraria/src/znpid.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/znpid.d" -MT"Livraria/src/znpid.d" -MT"Livraria/src/znpid.o"   -o "Livraria/src/znpid.o" "../Livraria/src/znpid.c" 
+		Finished building: ../Livraria/src/znpid.c
+		Building file: ../Livraria/src/st7789_fonts.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/st7789_fonts.d" -MT"Livraria/src/st7789_fonts.d" -MT"Livraria/src/st7789_fonts.o"   -o "Livraria/src/st7789_fonts.o" "../Livraria/src/st7789_fonts.c" 
+		Finished building: ../Livraria/src/st7789_fonts.c
+		Building file: .././main.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "main.d" -MT"main.d" -MT"main.o"   -o "main.o" ".././main.c" 
+		Finished building: .././main.c
+		Building file: ../Livraria/src/st7789.c
+		Invoking: AVR/GNU C Compiler : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe"  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "Livraria/src/st7789.d" -MT"Livraria/src/st7789.d" -MT"Livraria/src/st7789.o"   -o "Livraria/src/st7789.o" "../Livraria/src/st7789.c" 
+		Finished building: ../Livraria/src/st7789.c
+		Building target: Atmega324.elf
+		Invoking: AVR/GNU Linker : 5.4.0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe" -o Atmega324.elf  Livraria/src/74hc595.o Livraria/src/atcommands.o Livraria/src/atmega324a.o Livraria/src/atmega324_analog.o Livraria/src/atmega324_timer.o Livraria/src/atmega324_twi.o Livraria/src/atmega324_usart0.o Livraria/src/atmega324_usart1.o Livraria/src/atmega_eeprom.o Livraria/src/buffer.o Livraria/src/clock.o Livraria/src/explode.o Livraria/src/function.o Livraria/src/hx711.o Livraria/src/keypad.o Livraria/src/l293d.o Livraria/src/lcd0.o Livraria/src/lcd2p.o Livraria/src/lfsm.o Livraria/src/mm74c923.o Livraria/src/pcf8563rtc.o Livraria/src/rotenc.o Livraria/src/st7789.o Livraria/src/st7789_fonts.o Livraria/src/watch.o Livraria/src/znpid.o main.o   -Wl,-Map="Atmega324.map" -Wl,--start-group -Wl,-lm  -Wl,--end-group -Wl,--gc-sections -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a"  
+		Finished building target: Atmega324.elf
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-objcopy.exe" -O ihex -R .eeprom -R .fuse -R .lock -R .signature -R .user_signatures  "Atmega324.elf" "Atmega324.hex"
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-objcopy.exe" -j .eeprom  --set-section-flags=.eeprom=alloc,load --change-section-lma .eeprom=0  --no-change-warnings -O ihex "Atmega324.elf" "Atmega324.eep" || exit 0
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-objdump.exe" -h -S "Atmega324.elf" > "Atmega324.lss"
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-objcopy.exe" -O srec -R .eeprom -R .fuse -R .lock -R .signature -R .user_signatures "Atmega324.elf" "Atmega324.srec"
+		"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-size.exe" "Atmega324.elf"
+		   text	   data	    bss	    dec	    hex	filename
+		  30620	    184	     84	  30888	   78a8	Atmega324.elf
+	Done executing task "RunCompilerTask".
+	Task "RunOutputFileVerifyTask"
+				Program Memory Usage 	:	30804 bytes   94,0 % Full
+				Data Memory Usage 		:	268 bytes   13,1 % Full
+				Warning: Memory Usage estimation may not be accurate if there are sections other than .text sections in ELF file
+	Done executing task "RunOutputFileVerifyTask".
+Done building target "CoreBuild" in project "Atmega324.cproj".
+Target "PostBuildEvent" skipped, due to false condition; ('$(PostBuildEvent)' != '') was evaluated as ('' != '').
+Target "Build" in file "C:\Program Files (x86)\Atmel\Studio\7.0\Vs\Avr.common.targets" from project "C:\Embedded\Atmega_324\Proj_atmega324_5\Atmega324\Atmega324.cproj" (entry point):
+Done building target "Build" in project "Atmega324.cproj".
+Done building project "Atmega324.cproj".
+
+Build succeeded.
+========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
