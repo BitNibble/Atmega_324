@@ -27,11 +27,11 @@ int main(void) {
 	_delay_ms(500);
 	lcd.draw_pixel(&lcd.par, 120, 120, ST77XX_WHITE);
 	_delay_ms(500);
-	lcd.fill_screen(&lcd.par, BG_color);
-	_delay_ms(500);
 	lcd.fill_screen(&lcd.par, ST77XX_GREEN);
 	_delay_ms(500);
-	lcd.fill_screen(&lcd.par, ST77XX_BLUE);
+	lcd.fill_screen(&lcd.par, ST77XX_RED);
+	_delay_ms(500);
+	lcd.fill_screen(&lcd.par, BG_color);
 	_delay_ms(500);
 	lcd.drawstring8x12(&lcd.par, "Example", 10, 10, ST77XX_WHITE, BG_color);
 	_delay_ms(500);

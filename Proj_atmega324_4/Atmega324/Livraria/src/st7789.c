@@ -692,7 +692,7 @@ void boot_screen(ST7789_par* par){
 	st7789_start(par);
 	st7789_set_window(par, 0, 0, 239, 239);
 	for (uint32_t i = 0; i < 240UL * 240; i++) {
-		st7789_shift_pixel(par, 0x0340);
+		st7789_shift_pixel(par, ST77XX_BLACK);
 	}
 	st7789_stop(par);
 }
