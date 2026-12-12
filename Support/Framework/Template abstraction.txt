@@ -48,6 +48,6 @@ driver = dev_init(parameter)
 
 or
 
-driver = dev_init(/* instance config */)
+driver = dev_init(/* parameter args */){ /*obj = DEV_MULTI {/*.par = args}*/}
 
 
