@@ -48,9 +48,6 @@ typedef const struct
 	void (*reset)(ST7789_par* par);
 	void (*start)(ST7789_par* par);
 	void (*stop)(ST7789_par* par);
-	void (*spi_tx)(uint8_t d);
-	void (*cmd)(ST7789_par* par, uint8_t c);
-	void (*data)(ST7789_par* par, uint8_t d);
 	void (*draw_pixel)(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color);
 	void (*fill_screen)(ST7789_par* par, uint16_t color);
 	void (*drawfont8x12)( ST7789_par *par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
@@ -86,10 +83,6 @@ ST7789 st7789_enable(uint16_t *fb);
 
 uint16_t _pad_width8(uint16_t width);
 uint16_t _glyph_size_bytes(uint16_t width, uint16_t height);
-
-/*** Setup ***/
-void st7789_setup_gpio(ST7789_par* par);
-void st7789_setup_spi(void);
 
 #endif
 /*** EOF ***/
