@@ -215,11 +215,18 @@ static void st7789_draw_pixel(ST7789_par* par, uint16_t x, uint16_t y, uint16_t 
 	st7789_shift_pixel(par, color);
 }
 
-static void st7789_fill_screen(ST7789_par* par, uint16_t color) {
+static void st7789_fill_pixels(ST7789_par* par, uint16_t color) {
 	for (uint16_t y = 0; y < par->height; y++) {
 		for (uint16_t x = 0; x < par->width; x++) {
 			st7789_draw_pixel(par, x, y, color);
 		}
+	}
+}
+
+static void st7789_fill_screen(ST7789_par* par, uint16_t color){
+	st7789_set_window(par, 0, 0, 239, 239);
+	for (uint32_t i = 0; i < 240UL * 240; i++) {
+		st7789_shift_pixel(par, color);
 	}
 }
 
@@ -708,6 +715,7 @@ static ST7789_run run_setup = {
 	.start = st7789_start,
 	.stop = st7789_stop,
 	.draw_pixel = st7789_draw_pixel,
+	.fill_pixels = st7789_fill_pixels,
 	.fill_screen = st7789_fill_screen,
 	.drawfont8x12 = st7789_drawfont8x12,
 	.drawstring8x12 = st7789_drawstring8x12,
