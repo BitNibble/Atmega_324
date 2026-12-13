@@ -1,26 +1,26 @@
 /************************************************************************
-	74HC595
+74HC595
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: 74HC595
 Date:     25/10/2020
 ************************************************************************/
 #ifndef _74HC595_H_
-	#define _74HC595_H_
+#define _74HC595_H_
 
 /*** Library ***/
 #include <inttypes.h>
-	
+
 /*** Constant & Macro ***/
 //#define STM32F4
 #if defined (STM32F4)
-	#ifndef IO_var
-		#define IO_var uint32_t
-	#endif
+#ifndef IO_var
+#define IO_var uint32_t
+#endif
 #else
-	#ifndef IO_var
-		#define IO_var uint8_t
-	#endif
+#ifndef IO_var
+#define IO_var uint8_t
+#endif
 #endif
 
 /*** Parameter ***/
@@ -55,10 +55,10 @@ HC595 hc595_enable(volatile IO_var *ddr, volatile IO_var *port, uint8_t datapin,
 /******
 1º Sequence
 2º Scope
-	- Library Scope
-	- File Scope
-	- Function Scope
-	- Precedence Scope
+- Library Scope
+- File Scope
+- Function Scope
+- Precedence Scope
 3º Pointer and Variable
 4º Casting
 ******/

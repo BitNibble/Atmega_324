@@ -97,7 +97,21 @@ static inline void st7789_spi_tx(uint8_t d) {
 	uint16_t timeout;
 	dev()->spi->spdr.var = d;
 	for(timeout = 650;!dev()->spi->spsr.par.spif && timeout;timeout--);
-	(void)dev()->spi->spdr.var; // clear SPIF
+	(void)dev()->spi->spdr.var;
+}
+
+static inline void st7789_spi_flush(void)
+{
+	uint16_t timeout = 1000;
+	//while (!(SPSR0 & (1 << SPIF))) {
+	while (!(dev()->spi->spsr.par.spif)) {
+		if (--timeout == 0) {
+			break;
+		}
+	}
+	uint8_t dummy = SPSR0;
+	dummy = SPDR0;
+	(void)dummy;
 }
 
 // Send a command byte
@@ -230,7 +244,7 @@ static void st7789_fill_screen(ST7789_par* par, uint16_t color){
 	}
 }
 
-static void st7789_draw_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_t bg){
+static void st7789_draw_byte_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_t bg){
 	U_dbyte FG = { .var = fg };
 	U_dbyte BG = { .var = bg };
 	U_byte BYTE = { .var = byte };
@@ -244,128 +258,95 @@ static void st7789_draw_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_
 	if(BYTE.par.bit0){st7789_data(par, FG.par.h);st7789_data(par, FG.par.l);}else{st7789_data(par, BG.par.h);st7789_data(par, BG.par.l);}
 }
 
-static void st7789_drawfont8x12(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
-{
-	const uint8_t first  = 32;   // first ASCII in font
-	const uint8_t glyph_width  = 8;
-	const uint8_t glyph_height = 12;
+void st7789_draw_bits_fast_v1(ST7789_par* par, uint8_t byte, uint8_t n_bits, uint16_t fg, uint16_t bg) {
+	U_dbyte FG = { .var = fg };
+	U_dbyte BG = { .var = bg };
 
-	if(c < first || c > 126) return;      // ignore out-of-range chars
-
-	uint16_t base = (c - first) * glyph_height;
-
-	// Local copies for bounds checking
-	uint16_t w = glyph_width;
-	uint16_t h = glyph_height;
-	if(x + w > par->width)  w = par->width - x;
-	if(y + h > par->height) h = par->height - y;
-
-	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
-	
-	for(uint8_t row = 0; row < h; row++)
-	{
-		uint8_t bits = pgm_read_byte(&font8x12[base + row]); // <-- must use &font8x12[index]!
-		st7789_draw_bits(par, bits, fg, bg);
-	}
-}
-
-static void st7789_drawstring8x12(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
-{
-	uint16_t cursorX = x;
-	uint16_t cursorY = y;
-
-	while (*str) {
-		char c = *str++;
-
-		// Draw the character
-		st7789_drawfont8x12(par, c, cursorX, cursorY, fg, bg);
-
-		// Advance cursor
-		cursorX += 8;  // width of font8x12
-
-		// Optional: wrap if it goes off the edge
-		if (cursorX + 8 > par->width) {
-			cursorX = 0;
-			cursorY += 12; // height of font8x12
+	for(int i = 0; i < n_bits; i++) {
+		uint8_t bit = 7 - i;
+		if(byte & (1 << bit)) {
+			st7789_data(par, FG.par.h);
+			st7789_data(par, FG.par.l);
+			} else {
+			st7789_data(par, BG.par.h);
+			st7789_data(par, BG.par.l);
 		}
-
-		// Optional: stop if we go off the bottom
-		if (cursorY + 12 > par->height) break;
 	}
 }
 
-static void st7789_drawfont16x16(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
-{
-	const uint8_t first  = 32;
-	const uint8_t glyph_width  = 16;
-	const uint8_t glyph_height = 16;
+static inline void st7789_draw_bits_fast(ST7789_par* par, uint8_t byte, uint8_t n_bits, uint16_t fg, uint16_t bg) {
+	U_dbyte FG = { .var = fg };
+	U_dbyte BG = { .var = bg };
 
-	if(c < first || c > 126) return;
-
-	uint16_t base = (c - first) * glyph_height;
-	
-	// Local copies for bounds checking
-	uint16_t w = glyph_width;
-	uint16_t h = glyph_height;
-	if(x + w > par->width)  w = par->width - x;
-	if(y + h > par->height) h = par->height - y;
-
-	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
-
-	for(uint8_t row = 0; row < h; row++) {
-		U_dbyte bits = { .var = pgm_read_word(&font16x16[base + row]) };
-		st7789_draw_bits(par, bits.par.h, fg, bg);
-		st7789_draw_bits(par, bits.par.l, fg, bg);
+	for (uint8_t mask = 0x80; n_bits; n_bits--, mask >>= 1) {
+		if (byte & mask) {
+			st7789_data(par, FG.par.h);
+			st7789_data(par, FG.par.l);
+			} else {
+			st7789_data(par, BG.par.h);
+			st7789_data(par, BG.par.l);
+		}
 	}
 }
 
-static void st7789_drawstring12x16(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg)
-{
-	uint16_t cursorX = x;
-	while(*str) {
-		char c = *str++;
-		st7789_drawfont16x16(par, c, cursorX, y, fg, bg);
-		cursorX += 12; // fixed spacing
-		if(cursorX + 12 > par->width) break;
-	}
-}
-
-static void st7789_drawfont24x24( ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg ){
+static void st7789_drawfont( ST7789_par* par, const s8FONT* font, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg ){
 	const uint8_t first = 32;
-	const uint8_t glyph_w = 24;
-	const uint8_t glyph_h = 24;
+
+	const uint8_t read_byte = font->Width / BYTE_BITS;
+	uint8_t tmp = read_byte; (void)tmp;
+	const uint8_t line_remainder = font->Width % BYTE_BITS;
+	if(line_remainder){ tmp += 1; }
+	/*** BYTES PER LINE ***/
+	const uint8_t line_byte = tmp;
+	//const uint8_t line_byte = font.Height / BYTE_BITS;
 
 	if(c < first || c > 126) return;
 
-	uint16_t base = (c - first) * glyph_h * 3;
+	uint16_t base = (c - first) * font->Height * line_byte;
 
-	uint16_t w = glyph_w;
-	uint16_t h = glyph_h;
+	uint16_t w = font->Width;
+	uint16_t h = font->Height;
 	if(x + w > par->width)  w = par->width - x;
 	if(y + h > par->height) h = par->height - y;
 
 	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
 
 	for(uint8_t row = 0; row < h; row++) {
-		uint8_t b2 = pgm_read_byte(&font24x24[base + row*3 + 0]);
-		uint8_t b1 = pgm_read_byte(&font24x24[base + row*3 + 1]);
-		uint8_t b0 = pgm_read_byte(&font24x24[base + row*3 + 2]);
-
-		st7789_draw_bits(par, b2, fg, bg);
-		st7789_draw_bits(par, b1, fg, bg);
-		st7789_draw_bits(par, b0, fg, bg);
+		uint8_t b = 0;
+		for( ; b < read_byte; b++) {
+			uint32_t memory_address = base + (line_byte * row) + b;
+			uint8_t data_byte = pgm_read_byte(&font->table[memory_address]);
+			//st7789_draw_bits_fast(par, data_byte, BYTE_BITS, fg, bg);
+			st7789_draw_byte_bits(par, data_byte, fg, bg);
+		}
+		if(line_remainder > 0) {
+			uint32_t memory_address = base + (line_byte * row) + b;
+			uint8_t data_byte = pgm_read_byte(&font->table[memory_address]);
+			st7789_draw_bits_fast(par, data_byte, line_remainder, fg, bg);
+		}
 	}
+	st7789_spi_flush();
 }
 
-static void st7789_drawstring16x24( ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg ){
+static void st7789_drawstring( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg )
+{
 	uint16_t cursorX = x;
-
 	while(*str){
 		char c = *str++;
-		st7789_drawfont24x24(par, c, cursorX, y, fg, bg);
-		cursorX += 16;
+		st7789_drawfont(par, font, c, cursorX, y, fg, bg);
+		cursorX += font->Width;
+		if(cursorX + font->Width > par->width) break;
+	}
+}
 
-		if(cursorX + 16 > par->width) break;
+static void st7789_drawstring_size( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg, uint16_t size )
+{
+	uint16_t cursorX = x;  char c;
+	while(size){
+		if(*str){ c = *str++; }else{ c = ' '; } size--;
+		st7789_drawfont(par, font, c, cursorX, y, fg, bg);
+		cursorX += font->Width;
+		if(cursorX + font->Width > par->width) break;
 	}
 }
 
@@ -554,7 +535,7 @@ uint8_t step_bits(uint16_t pixel_pos){
 	}; return val;
 }
 
-static void st7789_draw_raw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color){
+void st7789_draw_raw_bitmap_fg_V1(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color){
 	uint16_t total_pixel = w * h;
 
 	uint16_t current_byte_index = 0xFFFF; // invalid initially
@@ -582,6 +563,39 @@ static void st7789_draw_raw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, ui
 			if ((uint16_t)sx >= par->width || (uint16_t)sy >= par->height) continue;
 
 			st7789_draw_pixel(par, sx, sy, fg_color);
+		}
+	}
+}
+
+static void st7789_draw_raw_bitmap_fg(ST7789_par* par, const uint8_t* bitmap, uint16_t x0, uint16_t y0, uint16_t w, uint16_t h, uint16_t fg_color) {
+	if (!bitmap || w == 0 || h == 0) return;
+
+	uint16_t x = 0, y = 0;
+	uint8_t byte = 0;
+	uint8_t mask = 0;
+
+	while (y < h) {
+		// Fetch the next byte from PROGMEM every 8 pixels
+		if (mask == 0) {
+			byte = pgm_read_byte(bitmap++);
+			mask = 0x80;
+		}
+
+		if (byte & mask) {
+			uint16_t sx = x0 + x;
+			uint16_t sy = y0 + y;
+
+			if (sx < par->width && sy < par->height) {
+				st7789_draw_pixel(par, sx, sy, fg_color);
+			}
+		}
+
+		mask >>= 1;
+
+		// Advance coordinates without division or modulo
+		if (++x >= w) {
+			x = 0;
+			y++;
 		}
 	}
 }
@@ -706,7 +720,7 @@ static void boot_screen(ST7789_par* par){
 
 static ST7789_setup setup_setup = {
 	.gpio = st7789_setup_gpio,
-	.spi = st7789_setup_spi		
+	.spi = st7789_setup_spi
 };
 
 static ST7789_run run_setup = {
@@ -717,12 +731,9 @@ static ST7789_run run_setup = {
 	.draw_pixel = st7789_draw_pixel,
 	.fill_pixels = st7789_fill_pixels,
 	.fill_screen = st7789_fill_screen,
-	.drawfont8x12 = st7789_drawfont8x12,
-	.drawstring8x12 = st7789_drawstring8x12,
-	.drawfont16x16 = st7789_drawfont16x16,
-	.drawstring12x16 = st7789_drawstring12x16,
-	.drawfont24x24 = st7789_drawfont24x24,
-	.drawstring16x24 = st7789_drawstring16x24,
+	.drawfont = st7789_drawfont,
+	.drawstring = st7789_drawstring,
+	.drawstring_size = st7789_drawstring_size,
 	.draw_line = st7789_draw_line,
 	.draw_line_eq = st7789_draw_line_eq,
 	.draw_circle = st7789_draw_circle,

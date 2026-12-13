@@ -1,5 +1,5 @@
 /*************************************************************************
-	ATMEGA 324 USART1
+ATMEGA 324 USART1
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: ATmega324
@@ -65,62 +65,62 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 	dev()->usart1->ucsr1b.var = (1 << RXCIE1) | (1 << RXEN1) | (1 << TXEN1);
 	
 	#ifdef URSEL1 // Set frame format: asynchronous, 8 data, no parity, 1 stop bit
-		dev()->usart1->ucsr1c.var = (1 << UMSEL1) | (3 << UCSZ10);
+	dev()->usart1->ucsr1c.var = (1 << UMSEL1) | (3 << UCSZ10);
 	#else
-		switch(FDbits){
-			case 9:
-				dev()->usart1->ucsr1b.var |= (1 << UCSZ12);
-				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
-			break;
-			case 8:
-				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
-				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
-			break;
-			case 7:
-				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
-				dev()->usart1->ucsr1c.var |= (1 << UCSZ11);
-				dev()->usart1->ucsr1c.var &= ~(1 << UCSZ10);
-			break;
-			case 6:
-				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
-				dev()->usart1->ucsr1c.var &= ~(1 << UCSZ11);
-				dev()->usart1->ucsr1c.var |= (1 << UCSZ10);
-			break;
-			case 5:
-				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
-				dev()->usart1->ucsr1c.var &= ~(3 << UCSZ10);
-			break;
-			default:
-				dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
-				dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
-			break;
-		}
-		switch(Stopbits){
-			case 1:
-				dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
-			break;
-			case 2:
-				dev()->usart1->ucsr1c.var |= (1 << USBS1);
-			break;
-			default:
-				dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
-			break;
-		}
-		switch(Parity){
-			case 0: // NONE
-				dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
-			break;
-			case 2: // EVEN
-				dev()->usart1->ucsr1c.var |= (1 << UPM11);
-				dev()->usart1->ucsr1c.var &= ~(1 << UPM10);
-			break;
-			case 3: // ODD
-				dev()->usart1->ucsr1c.var |= (3 << UPM10);
-			break;
-			default:
-				dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
-			break;
-		}
+	switch(FDbits){
+		case 9:
+		dev()->usart1->ucsr1b.var |= (1 << UCSZ12);
+		dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
+		break;
+		case 8:
+		dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+		dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
+		break;
+		case 7:
+		dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+		dev()->usart1->ucsr1c.var |= (1 << UCSZ11);
+		dev()->usart1->ucsr1c.var &= ~(1 << UCSZ10);
+		break;
+		case 6:
+		dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+		dev()->usart1->ucsr1c.var &= ~(1 << UCSZ11);
+		dev()->usart1->ucsr1c.var |= (1 << UCSZ10);
+		break;
+		case 5:
+		dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+		dev()->usart1->ucsr1c.var &= ~(3 << UCSZ10);
+		break;
+		default:
+		dev()->usart1->ucsr1b.var &= ~(1 << UCSZ12);
+		dev()->usart1->ucsr1c.var |= (3 << UCSZ10);
+		break;
+	}
+	switch(Stopbits){
+		case 1:
+		dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
+		break;
+		case 2:
+		dev()->usart1->ucsr1c.var |= (1 << USBS1);
+		break;
+		default:
+		dev()->usart1->ucsr1c.var &= ~(1 << USBS1);
+		break;
+	}
+	switch(Parity){
+		case 0: // NONE
+		dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
+		break;
+		case 2: // EVEN
+		dev()->usart1->ucsr1c.var |= (1 << UPM11);
+		dev()->usart1->ucsr1c.var &= ~(1 << UPM10);
+		break;
+		case 3: // ODD
+		dev()->usart1->ucsr1c.var |= (3 << UPM10);
+		break;
+		default:
+		dev()->usart1->ucsr1c.var &= ~(3 << UPM10);
+		break;
+	}
 	#endif
 	dev()->cpu->sreg.par.i = 1;
 }
@@ -178,7 +178,7 @@ SIGNAL(USART1_RX_vect)
 	usr  = USART1ReadErrors();
 	bit9 = dev()->usart1->ucsr1b.var;
 	bit9 = 0x01 & (bit9 >> 1);
- 	   
+	
 	if(usr){ UART1_LastRxError = usr; }
 	
 	UART1_Rx = dev()->usart1->udr1.var;

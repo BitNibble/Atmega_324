@@ -26,6 +26,16 @@ Livraria\src\clock.c
 
 Livraria\src\explode.c
 
+Livraria\src\font12.c
+
+Livraria\src\font16.c
+
+Livraria\src\font20.c
+
+Livraria\src\font24.c
+
+Livraria\src\font8.c
+
 Livraria\src\function.c
 
 Livraria\src\hx711.c
@@ -38,6 +48,8 @@ Livraria\src\lcd0.c
 
 Livraria\src\lcd2p.c
 
+Livraria\src\lcd_objects.c
+
 Livraria\src\lfsm.c
 
 Livraria\src\mm74c923.c
@@ -47,8 +59,6 @@ Livraria\src\pcf8563rtc.c
 Livraria\src\rotenc.c
 
 Livraria\src\st7789.c
-
-Livraria\src\st7789_fonts.c
 
 Livraria\src\watch.c
 

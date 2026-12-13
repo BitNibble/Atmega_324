@@ -1,15 +1,15 @@
 /************************************************************************
-	Interrupt ANALOG INPUT
+Interrupt ANALOG INPUT
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Date:     30062025
 ************************************************************************/
 #ifndef ATMEGA324_ANALOG_H
-	#define ATMEGA324_ANALOG_H
+#define ATMEGA324_ANALOG_H
 
-/*** Compiler ***/	
+/*** Compiler ***/
 #if (__GNUC__ * 100 + __GNUC_MINOR__) < 304
-	#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
+#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
 #endif
 
 /*** Library ***/
@@ -17,7 +17,7 @@ Date:     30062025
 
 /*** Constant & Macro ***/
 #ifndef GLOBAL_INTERRUPT_ENABLE
-	#define GLOBAL_INTERRUPT_ENABLE 7
+#define GLOBAL_INTERRUPT_ENABLE 7
 #endif
 #define MAX_CHANNEL 8
 #define ADC_NUMBER_SAMPLE 4 // 0 to 4.

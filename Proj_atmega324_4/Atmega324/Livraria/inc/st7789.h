@@ -10,7 +10,7 @@ Date:     23/01/2026
 
 /*** Library ***/
 #include "atmega324a.h"
-#include "st7789_fonts.h"
+#include "st7789_font.h"
 
 /*** Define & Macro ***/
 #define ST7789_0_CS_PIN 4
@@ -51,12 +51,9 @@ typedef const struct
 	void (*draw_pixel)(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color);
 	void (*fill_pixels)(ST7789_par* par, uint16_t color);
 	void (*fill_screen)(ST7789_par* par, uint16_t color);
-	void (*drawfont8x12)( ST7789_par *par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
-	void (*drawstring8x12)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
-	void (*drawfont16x16)(ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
-	void (*drawstring12x16)(ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg);
-	void (*drawfont24x24)( ST7789_par* par, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
-	void (*drawstring16x24)( ST7789_par* par, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
+	void (*drawfont)( ST7789_par* par, const s8FONT* font, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
+	void (*drawstring)( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
+	void (*drawstring_size)( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg, uint16_t size );
 	void (*draw_line)(ST7789_par* par, int x0, int y0, int x1, int y1, uint16_t color);
 	void (*draw_line_eq)(ST7789_par* par, float m, float b, int x_start, int x_end, uint16_t color);
 	void (*draw_circle)( ST7789_par* par, int x0, int y0, int r, uint16_t color );

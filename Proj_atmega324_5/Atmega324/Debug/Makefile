@@ -52,18 +52,23 @@ C_SRCS +=  \
 ../Livraria/src/buffer.c \
 ../Livraria/src/clock.c \
 ../Livraria/src/explode.c \
+../Livraria/src/font12.c \
+../Livraria/src/font16.c \
+../Livraria/src/font20.c \
+../Livraria/src/font24.c \
+../Livraria/src/font8.c \
 ../Livraria/src/function.c \
 ../Livraria/src/hx711.c \
 ../Livraria/src/keypad.c \
 ../Livraria/src/l293d.c \
 ../Livraria/src/lcd0.c \
 ../Livraria/src/lcd2p.c \
+../Livraria/src/lcd_objects.c \
 ../Livraria/src/lfsm.c \
 ../Livraria/src/mm74c923.c \
 ../Livraria/src/pcf8563rtc.c \
 ../Livraria/src/rotenc.c \
 ../Livraria/src/st7789.c \
-../Livraria/src/st7789_fonts.c \
 ../Livraria/src/watch.c \
 ../Livraria/src/znpid.c \
 ../main.c
@@ -88,18 +93,23 @@ Livraria/src/atmega_eeprom.o \
 Livraria/src/buffer.o \
 Livraria/src/clock.o \
 Livraria/src/explode.o \
+Livraria/src/font12.o \
+Livraria/src/font16.o \
+Livraria/src/font20.o \
+Livraria/src/font24.o \
+Livraria/src/font8.o \
 Livraria/src/function.o \
 Livraria/src/hx711.o \
 Livraria/src/keypad.o \
 Livraria/src/l293d.o \
 Livraria/src/lcd0.o \
 Livraria/src/lcd2p.o \
+Livraria/src/lcd_objects.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
 Livraria/src/pcf8563rtc.o \
 Livraria/src/rotenc.o \
 Livraria/src/st7789.o \
-Livraria/src/st7789_fonts.o \
 Livraria/src/watch.o \
 Livraria/src/znpid.o \
 main.o
@@ -117,18 +127,23 @@ Livraria/src/atmega_eeprom.o \
 Livraria/src/buffer.o \
 Livraria/src/clock.o \
 Livraria/src/explode.o \
+Livraria/src/font12.o \
+Livraria/src/font16.o \
+Livraria/src/font20.o \
+Livraria/src/font24.o \
+Livraria/src/font8.o \
 Livraria/src/function.o \
 Livraria/src/hx711.o \
 Livraria/src/keypad.o \
 Livraria/src/l293d.o \
 Livraria/src/lcd0.o \
 Livraria/src/lcd2p.o \
+Livraria/src/lcd_objects.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
 Livraria/src/pcf8563rtc.o \
 Livraria/src/rotenc.o \
 Livraria/src/st7789.o \
-Livraria/src/st7789_fonts.o \
 Livraria/src/watch.o \
 Livraria/src/znpid.o \
 main.o
@@ -146,18 +161,23 @@ Livraria/src/atmega_eeprom.d \
 Livraria/src/buffer.d \
 Livraria/src/clock.d \
 Livraria/src/explode.d \
+Livraria/src/font12.d \
+Livraria/src/font16.d \
+Livraria/src/font20.d \
+Livraria/src/font24.d \
+Livraria/src/font8.d \
 Livraria/src/function.d \
 Livraria/src/hx711.d \
 Livraria/src/keypad.d \
 Livraria/src/l293d.d \
 Livraria/src/lcd0.d \
 Livraria/src/lcd2p.d \
+Livraria/src/lcd_objects.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
 Livraria/src/pcf8563rtc.d \
 Livraria/src/rotenc.d \
 Livraria/src/st7789.d \
-Livraria/src/st7789_fonts.d \
 Livraria/src/watch.d \
 Livraria/src/znpid.d \
 main.d
@@ -175,18 +195,23 @@ Livraria/src/atmega_eeprom.d \
 Livraria/src/buffer.d \
 Livraria/src/clock.d \
 Livraria/src/explode.d \
+Livraria/src/font12.d \
+Livraria/src/font16.d \
+Livraria/src/font20.d \
+Livraria/src/font24.d \
+Livraria/src/font8.d \
 Livraria/src/function.d \
 Livraria/src/hx711.d \
 Livraria/src/keypad.d \
 Livraria/src/l293d.d \
 Livraria/src/lcd0.d \
 Livraria/src/lcd2p.d \
+Livraria/src/lcd_objects.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
 Livraria/src/pcf8563rtc.d \
 Livraria/src/rotenc.d \
 Livraria/src/st7789.d \
-Livraria/src/st7789_fonts.d \
 Livraria/src/watch.d \
 Livraria/src/znpid.d \
 main.d
@@ -289,6 +314,41 @@ Livraria/src/explode.o: ../Livraria/src/explode.c
 	@echo Finished building: $<
 	
 
+Livraria/src/font12.o: ../Livraria/src/font12.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/src/font16.o: ../Livraria/src/font16.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/src/font20.o: ../Livraria/src/font20.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/src/font24.o: ../Livraria/src/font24.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/src/font8.o: ../Livraria/src/font8.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
 Livraria/src/function.o: ../Livraria/src/function.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
@@ -331,6 +391,13 @@ Livraria/src/lcd2p.o: ../Livraria/src/lcd2p.c
 	@echo Finished building: $<
 	
 
+Livraria/src/lcd_objects.o: ../Livraria/src/lcd_objects.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
 Livraria/src/lfsm.o: ../Livraria/src/lfsm.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
@@ -360,13 +427,6 @@ Livraria/src/rotenc.o: ../Livraria/src/rotenc.c
 	
 
 Livraria/src/st7789.o: ../Livraria/src/st7789.c
-	@echo Building file: $<
-	@echo Invoking: AVR/GNU C Compiler : 5.4.0
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
-	@echo Finished building: $<
-	
-
-Livraria/src/st7789_fonts.o: ../Livraria/src/st7789_fonts.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

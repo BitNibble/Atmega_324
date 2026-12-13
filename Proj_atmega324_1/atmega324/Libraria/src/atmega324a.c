@@ -1,5 +1,5 @@
 /********************************************************************
-	ATMEGA 324A
+ATMEGA 324A
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)
@@ -16,7 +16,7 @@ Update:	  08122026
 static unsigned int ft_Delay_Lock[FTDELAY_SIZE] = {0};
 static volatile unsigned int ftCounter[FTDELAY_SIZE] = {0};
 static volatile uint8_t toggle_flag[TOGGLE_SIZE] = {0};
-	
+
 /*** Local ***/
 static uint8_t _size_to_block(uint8_t size_block);
 static uint8_t _block_to_size(uint8_t block);
@@ -260,10 +260,10 @@ int ftdelayCycles(uint8_t lock_ID, unsigned int n_cycle, void (*init)(void), voi
 		ft_Delay_Lock[lock_ID] = (lock_ID + ONE);
 		ftCounter[lock_ID] = (n_cycle > 0U) ? (n_cycle - 1U) : 0;
 		if(init){ init(); }
-	} else {
+		} else {
 		if (ftCounter[lock_ID] > 0U) {
 			ftCounter[lock_ID]--;
-		} else {
+			} else {
 			if(term){ term(); }
 			ret = 1; // delay expired
 		}

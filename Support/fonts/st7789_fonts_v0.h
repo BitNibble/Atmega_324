@@ -26,12 +26,12 @@ Date:     23/01/2026
 #define ST77XX_ORANGE 0xFC00
 #define ST77XX_GOLD 0xFFD0
 
-extern const uint8_t font8x12[] PROGMEM;
-extern const uint16_t font16x16[] PROGMEM;
-extern const uint8_t font24x24[] PROGMEM;
-extern const uint8_t star36x36_outline[180] PROGMEM;
-extern const uint8_t star36x36_filled[180] PROGMEM;
-extern const uint8_t star42x42_filled[252] PROGMEM;
+extern const uint8_t font8x12_Table[] PROGMEM;
+extern const uint16_t font16x16_Table[] PROGMEM;
+extern const uint8_t font24x24_Table[] PROGMEM;
+extern const uint8_t star36x36_outline_Table[180] PROGMEM;
+extern const uint8_t star36x36_filled_Table[180] PROGMEM;
+extern const uint8_t star42x42_filled_Table[252] PROGMEM;
 
 #endif
 /*** EOF ***/
