@@ -237,11 +237,23 @@ static void st7789_fill_pixels(ST7789_par* par, uint16_t color) {
 	}
 }
 
-static void st7789_fill_screen(ST7789_par* par, uint16_t color){
+void st7789_fill_screen_V1(ST7789_par* par, uint16_t color){
 	st7789_set_window(par, 0, 0, par->width - 1, par->height - 1);
 	for (uint32_t i = 0; i < (uint32_t)par->width * par->height; i++) {
 		st7789_shift_pixel(par, color);
 	}
+    st7789_spi_flush();
+}
+
+static void st7789_fill_screen(ST7789_par* par, uint16_t color){
+	U_dbyte cor;
+	cor.var = color;
+	st7789_set_window(par, 0, 0, par->width, par->height);
+	for (uint32_t i = 0; i < (uint32_t)(par->width * par->height); i++) {
+		st7789_data(par, cor.par.h);
+		st7789_data(par, cor.par.l);
+	}
+	st7789_spi_flush();
 }
 
 static void st7789_draw_byte_bits(ST7789_par* par, uint8_t byte, uint16_t fg, uint16_t bg){
@@ -505,7 +517,7 @@ static void st7789_draw_star5( ST7789_par* par, int cx, int cy, int r_outer, int
 
 	// Start pointing up
 	float angle = -M_PI / 2.0f;
-	float step  = M_PI / 5.0f; // 36°
+	float step  = M_PI / 5.0f; // 36 
 
 	for(int i = 0; i < 10; i++) {
 		int r = (i & 1) ? r_inner : r_outer;
