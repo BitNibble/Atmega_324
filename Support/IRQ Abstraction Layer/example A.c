@@ -1,6 +1,5 @@
 #include "atmega324a_irq.h"
 #include <avr/io.h>
-#include <avr/interrupt.h>
 
 void my_uart0_rx(void) {
     uint8_t data = UDR0; // Reading UDR0 clears RXC0 flag
