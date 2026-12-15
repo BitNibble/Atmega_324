@@ -5,7 +5,6 @@ License:  GNU General Public License
 Hardware: ATmega324A
 *******************************************************************************/
 #include "atmega324a_irq.h"
-#include <avr/interrupt.h>
 
 /*-------------------------------------------------------------
     EXTERNAL INTERRUPTS

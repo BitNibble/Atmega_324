@@ -1,33 +1,33 @@
 /********************************************************************
-	ATMEGA 324A MSIS
+ATMEGA 324A MSIS
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)
 Date:	  08122026
 ********************************************************************/
 #ifndef _ATMEGA324A_H_
-	#define _ATMEGA324A_H_
+#define _ATMEGA324A_H_
 
- /*** Compiler ***/
+/*** Compiler ***/
 #if (__GNUC__ * 100 + __GNUC_MINOR__) < 304
-	#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
+#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
 #endif
 
 /*** Working Frequency ***/
 #ifndef F_CPU
-	#define F_CPU 16000000UL
+#define F_CPU 16000000UL
 #endif
 
 /*** Library ***/
 #include <avr/io.h>
 #include "atmega324a_instance.h"
+#include "atmega324a_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/wdt.h>
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
 #include <avr/sleep.h>
-#include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
 
@@ -44,22 +44,22 @@ Date:	  08122026
 #define QWORD_BITS 64UL
 // Macros for common operations
 #ifndef SET_REG
-	#define SET_REG(REG, HBITS)		(REG |= HBITS)
+#define SET_REG(REG, HBITS)		(REG |= HBITS)
 #endif
 #ifndef CLEAR_REG
-	#define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
+#define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
 #endif
 #ifndef READ_BIT
-	#define READ_BIT(REG, BIT)		((REG >> BIT) & 1)
+#define READ_BIT(REG, BIT)		((REG >> BIT) & 1)
 #endif
 #ifndef TOGGLE_REG
-	#define TOGGLE_REG(REG, HBITS)	(REG ^= HBITS)
+#define TOGGLE_REG(REG, HBITS)	(REG ^= HBITS)
 #endif
 
 /*******************************************************************/
 /********************** MAIN HARDWARE LAYER ************************/
 /*******************************************************************/
-typedef struct {
+typedef const struct {
 	// Indirect Address Register
 	Atmega324A_GPIAR* const gpiar;
 	// Analog Comparator (AC)

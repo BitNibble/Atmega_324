@@ -1,12 +1,12 @@
 /********************************************************************
-	ATMEGA 324A REGISTER
+ATMEGA 324A REGISTER
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)
 Date:     08122026
 ********************************************************************/
 #ifndef _ATMEGA324A_REGISTER_H_
-	#define _ATMEGA324A_REGISTER_H_
+#define _ATMEGA324A_REGISTER_H_
 
 /*** Library ***/
 #include <stdint.h>
@@ -15,8 +15,8 @@ Date:     08122026
 
 /*** Base Typedef ***/
 typedef union {
-	struct { 
-		uint8_t bit0:1,bit1:1,bit2:1,bit3:1,bit4:1,bit5:1,bit6:1,bit7:1; 
+	struct {
+		uint8_t bit0:1,bit1:1,bit2:1,bit3:1,bit4:1,bit5:1,bit6:1,bit7:1;
 	} par;
 	uint8_t var;
 } U_byte;

@@ -46,7 +46,7 @@ Livraria\src\keypad.c
 
 Livraria\src\l293d.c
 
-Livraria\src\lcd0.c
+Livraria\src\lcd.c
 
 Livraria\src\lcd2p.c
 
