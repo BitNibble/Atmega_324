@@ -34,7 +34,7 @@ void pwm_stop(L293D_Parameter *par){
 	*par->PORT &= ~(1 << par->pin2);
 }
 
-ISR(TIMER0_COMPA_vect) {
+void TIMER0_COMPA(void) {
 	if(ftdelayCycles(0, 5, NULL, NULL)){
 		dev()->gpiob->port.par.bit0 ^= 1;
 		ftdelayReset(0);
@@ -54,6 +54,7 @@ int main(void)
 	l293d.pwm_stop = pwm_stop;
 	tc0()->init(2,2); // mode
 	tc0()->start(1024); // pre-scaler
+	irq()->timer->timer0->compa = TIMER0_COMPA;
 	tc1()->init(15,0); // mode
 	tc1()->compareA(0x0FFF); // frequency
 	tc1()->compareB(duty_cycle); // duty cycle

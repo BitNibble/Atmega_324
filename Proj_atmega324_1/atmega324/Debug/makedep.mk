@@ -8,6 +8,8 @@ Libraria\src\atcommands.c
 
 Libraria\src\atmega324a.c
 
+Libraria\src\atmega324a_irq.c
+
 Libraria\src\atmega_eeprom.c
 
 Libraria\src\buffer.c

@@ -37,6 +37,20 @@ uint8_t increm = 0;
 
 /*** Procedure and Function declaration ***/
 void PORTINIT(void);
+/***Interrupt***/
+void TIMER1_COMPA(void)
+{
+	counter++;
+	if(counter>N_off) {
+		PORTD &= ~(1<<4);
+	}
+	if(counter>(N_off+N_on)) {
+		PORTD |=(1<<4);
+		counter=0;
+	}
+	WATCH_increment();
+	increm = 1;
+}
 
 /*** HANDLER ***/
 int main(void)
@@ -73,6 +87,7 @@ tN_on=N_on=eeprom()->read_word((uint16_t*)12);
 tc1()->compoutmodeA(1);
 tc1()->compareA(compare);
 tc1()->start(prescaler);
+irq()->timer->timer1->compa = TIMER1_COMPA;
 	
 char uartmsg[UART0_RX_BUFFER_SIZE] = {0}; // One shot
 char uartmsgprint[UART0_RX_BUFFER_SIZE] = {0}; // triggered
@@ -312,21 +327,6 @@ void PORTINIT(void){
 	dev()->gpiod->ddr.var |= (1<<4) | (1<<5);
 	dev()->gpiod->port.var = (1<<4) | (1<<5);
 };
-
-/***Interrupt***/
-ISR(TIMER1_COMPA_vect)
-{
-	counter++;
-	if(counter>N_off) {
-		PORTD &= ~(1<<4);
-	}
-	if(counter>(N_off+N_on)) {
-		PORTD |=(1<<4);
-		counter=0;
-	}
-	WATCH_increment();
-	increm = 1;
-}
 
 /*** EOF ***/
 

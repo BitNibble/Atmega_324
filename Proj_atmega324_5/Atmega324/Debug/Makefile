@@ -43,6 +43,7 @@ C_SRCS +=  \
 ../Livraria/src/74hc595.c \
 ../Livraria/src/atcommands.c \
 ../Livraria/src/atmega324a.c \
+../Livraria/src/atmega324a_irq.c \
 ../Livraria/src/atmega324_analog.c \
 ../Livraria/src/atmega324_timer.c \
 ../Livraria/src/atmega324_twi.c \
@@ -84,6 +85,7 @@ OBJS +=  \
 Livraria/src/74hc595.o \
 Livraria/src/atcommands.o \
 Livraria/src/atmega324a.o \
+Livraria/src/atmega324a_irq.o \
 Livraria/src/atmega324_analog.o \
 Livraria/src/atmega324_timer.o \
 Livraria/src/atmega324_twi.o \
@@ -118,6 +120,7 @@ OBJS_AS_ARGS +=  \
 Livraria/src/74hc595.o \
 Livraria/src/atcommands.o \
 Livraria/src/atmega324a.o \
+Livraria/src/atmega324a_irq.o \
 Livraria/src/atmega324_analog.o \
 Livraria/src/atmega324_timer.o \
 Livraria/src/atmega324_twi.o \
@@ -152,6 +155,7 @@ C_DEPS +=  \
 Livraria/src/74hc595.d \
 Livraria/src/atcommands.d \
 Livraria/src/atmega324a.d \
+Livraria/src/atmega324a_irq.d \
 Livraria/src/atmega324_analog.d \
 Livraria/src/atmega324_timer.d \
 Livraria/src/atmega324_twi.d \
@@ -186,6 +190,7 @@ C_DEPS_AS_ARGS +=  \
 Livraria/src/74hc595.d \
 Livraria/src/atcommands.d \
 Livraria/src/atmega324a.d \
+Livraria/src/atmega324a_irq.d \
 Livraria/src/atmega324_analog.d \
 Livraria/src/atmega324_timer.d \
 Livraria/src/atmega324_twi.d \
@@ -245,6 +250,13 @@ Livraria/src/atcommands.o: ../Livraria/src/atcommands.c
 	
 
 Livraria/src/atmega324a.o: ../Livraria/src/atmega324a.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/src/atmega324a_irq.o: ../Livraria/src/atmega324a_irq.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria/inc" -I"../Livraria/src"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

@@ -8,7 +8,6 @@ Update:   26/06/2025
 /*** Library ***/
 #include "atmega324_usart0.h"
 #include "buffer.h"
-#include <avr/interrupt.h>
 #include <string.h>
 
 /*** Variable ***/
@@ -39,6 +38,8 @@ uint8_t USART0ParityError(void);
 uint8_t USART0ReadErrors(void);
 void USART0ClearErrors(void);
 void USART0DoubleTransmissionSpeed(void);
+void USART0_RXC(void);
+void USART0_UDRE(void);
 
 /*** Handler ***/
 void usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, unsigned int Parity )
@@ -122,6 +123,10 @@ void usart0_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 			break;
 		}
 	#endif
+	/****/
+	irq()->uart->usart0->rxc = USART0_RXC;
+	irq()->uart->usart0->udre = USART0_UDRE;
+	/****/
 	dev()->cpu->sreg.par.i = 1;
 }
 
@@ -170,7 +175,7 @@ void uart0_puts(UARTvar* s)
 }
 
 /*** Interrupt ***/
-ISR(USART0_RX_vect)
+void USART0_RXC(void)
 {
 	unsigned char bit9;
 	unsigned char usr;
@@ -185,7 +190,7 @@ ISR(USART0_RX_vect)
 	rx0buff.push(&rx0buff.par, UART0_Rx);
 }
 
-ISR(USART0_UDRE_vect)
+void USART0_UDRE(void)
 {
 	dev()->usart0->ucsr0b.var &= ~(1 << UDRIE0);
 }

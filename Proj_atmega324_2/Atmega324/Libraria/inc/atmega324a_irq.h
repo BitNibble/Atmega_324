@@ -9,6 +9,7 @@ Hardware: ATmega324A
 
 #include <stdint.h>
 #include <stddef.h>
+#include <avr/interrupt.h>
 
 #ifdef __cplusplus
 extern "C"

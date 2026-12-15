@@ -175,6 +175,9 @@
     <Compile Include="Libraria\inc\atmega324a_instance.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\inc\atmega324a_irq.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\inc\atmega324a_register.h">
       <SubType>compile</SubType>
     </Compile>
@@ -245,6 +248,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\atmega324a.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\atmega324a_irq.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\atmega324_analog.c">

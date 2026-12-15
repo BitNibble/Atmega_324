@@ -32,6 +32,12 @@ HC595 hc595;
 
 /*** Procedure and Function declaration ***/
 void PORTINIT(void);
+void TIMER1_COMPA(void)
+{
+	//hc595.byte(&hc595.par,counter++);
+	dev()->gpiob->port.par.bit0 ^=1;
+	WATCH_increment();
+}
 
 /*** HANDLER ***/
 int main(void)
@@ -49,6 +55,7 @@ char adc_read[32] = {0}; // One shot
 /******/
 tc1()->compareA(62499);
 tc1()->start(256);
+irq()->timer->timer1->compa = TIMER1_COMPA;
 watch()->preset(0,0,0);
 SPCR0 = 0x00;
 /******/
@@ -66,15 +73,6 @@ while (1)
 	lcd0()->gotoxy(3,12);
 	lcd0()->string_size( watch()->show(), 8 );
 }}
-
-/*** Procedure and Function definition ***/
-/*** Interrupt ***/
-ISR(TIMER1_COMPA_vect)
-{
-	//hc595.byte(&hc595.par,counter++);
-	dev()->gpiob->port.par.bit0 ^=1;
-	WATCH_increment();
-}
 
 /*** EOF ***/
 

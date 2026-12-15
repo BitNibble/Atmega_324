@@ -22,7 +22,6 @@ Date:     30062025
 #define MAX_CHANNEL 8
 #define ADC_NUMBER_SAMPLE 4 // 0 to 4.
 #define MUX_MASK 31
-#define ANALOG_INTERRUPT ADC_vect
 
 /*** Parameter ***/
 typedef struct {

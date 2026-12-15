@@ -8,6 +8,8 @@ Livraria\src\atcommands.c
 
 Livraria\src\atmega324a.c
 
+Livraria\src\atmega324a_irq.c
+
 Livraria\src\atmega324_analog.c
 
 Livraria\src\atmega324_timer.c

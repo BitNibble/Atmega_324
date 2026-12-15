@@ -20,6 +20,7 @@ uint16_t adc_sample;
 
 /*** Procedure & Function declaration ***/
 int ANALOG_read(int selection);
+void ADC_ISR(void);
 
 /*** Handler ***/
 void adc_enable( uint8_t Vreff, uint8_t Divfactor, int n_channel, ... )
@@ -95,6 +96,8 @@ void adc_enable( uint8_t Vreff, uint8_t Divfactor, int n_channel, ... )
 	dev()->adc->adcsrb.var &= ~(7 << ADTS0);
 	dev()->adc->adcsra.var |= (1 << ADIE);
 	/******/
+	irq()->adc->complete = ADC_ISR;
+	/******/
 	dev()->cpu->sreg.var |= (1 << GLOBAL_INTERRUPT_ENABLE);
 	/******/
 }
@@ -113,7 +116,7 @@ int ANALOG_read(int selection)
 	return ADC_VALUE[selection];
 }
 
-ISR(ANALOG_INTERRUPT)
+void ADC_ISR(void)
 {
 	adc_tmp = ADCL;
 	adc_tmp |= (ADCH << 8);

@@ -8,6 +8,8 @@ Libraria\src\atcommands.c
 
 Libraria\src\atmega324a.c
 
+Libraria\src\atmega324a_irq.c
+
 Libraria\src\atmega324_analog.c
 
 Libraria\src\atmega324_timer.c

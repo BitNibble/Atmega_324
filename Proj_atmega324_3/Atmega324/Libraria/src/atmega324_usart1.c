@@ -8,7 +8,6 @@ Update:   26/06/2025
 /*** Library ***/
 #include "atmega324_usart1.h"
 #include "buffer.h"
-#include <avr/interrupt.h>
 #include <string.h>
 
 /*** Variable ***/
@@ -39,6 +38,8 @@ uint8_t USART1ParityError(void);
 uint8_t USART1ReadErrors(void);
 void USART1ClearErrors(void);
 void USART1DoubleTransmissionSpeed(void);
+void USART1_RXC(void);
+void USART1_UDRE(void);
 
 /*** Handler ***/
 void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, unsigned int Parity )
@@ -122,6 +123,10 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 		break;
 	}
 	#endif
+	/****/
+	irq()->uart->usart1->rxc = USART1_RXC;
+	irq()->uart->usart1->udre = USART1_UDRE;
+	/****/
 	dev()->cpu->sreg.par.i = 1;
 }
 
@@ -170,7 +175,7 @@ void uart1_puts(UARTvar* s)
 }
 
 /*** Interrupt ***/
-SIGNAL(USART1_RX_vect)
+void USART1_RXC(void)
 {
 	unsigned char bit9;
 	unsigned char usr;
@@ -185,7 +190,7 @@ SIGNAL(USART1_RX_vect)
 	rx1buff.push(&rx1buff.par, UART1_Rx);
 }
 
-SIGNAL(USART1_UDRE_vect)
+void USART1_UDRE(void)
 {
 	dev()->usart1->ucsr1b.var &= ~(1 << UDRIE1);
 }
