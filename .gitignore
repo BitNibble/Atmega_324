@@ -18,6 +18,7 @@
 *.hex
 *.map
 *.lss
+*.srec
 
 # Microchip Studio
 *.atsuo
