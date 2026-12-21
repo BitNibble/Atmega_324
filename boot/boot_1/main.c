@@ -9,23 +9,23 @@
 int main(void)
 {
 	uint8_t i = 0xFF;
-	dev()->gpiob->ddr.var |= ((1 << PB0) | (1 << PB7));
+	dev()->gpiob->ddr.var |= (1 << PB0);
 
 	if (pgm_read_word(0x0000) == 0xFFFF) {
 		for (i = 0; i < 6; i++)
 		{
-			dev()->gpiob->port.par.bit0 = 0;
-			_delay_ms(500);
 			dev()->gpiob->port.par.bit0 = 1;
-			_delay_ms(500);
+			_delay_ms(50);
+			dev()->gpiob->port.par.bit0 = 0;
+			_delay_ms(50);
 		}
 	}else{
 		for (i = 0; i < 6; i++)
 		{
-			dev()->gpiob->port.par.bit7 = 0;
-			_delay_ms(50);
-			dev()->gpiob->port.par.bit7 = 1;
-			_delay_ms(50);
+			dev()->gpiob->port.par.bit0 = 1;
+			_delay_ms(500);
+			dev()->gpiob->port.par.bit0 = 0;
+			_delay_ms(500);
 		}
 	}
 	

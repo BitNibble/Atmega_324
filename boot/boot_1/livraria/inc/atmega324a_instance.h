@@ -1,12 +1,12 @@
 /********************************************************************
-	ATMEGA 324A INSTANCE
+ATMEGA 324A INSTANCE
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)
 Date:	  08122026
 ********************************************************************/
 #ifndef _ATMEGA324A_INSTANCE_H_
-	#define _ATMEGA324A_INSTANCE_H_
+#define _ATMEGA324A_INSTANCE_H_
 
 /*** Library ***/
 #include "atmega324a_register.h"
