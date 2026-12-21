@@ -112,45 +112,45 @@
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <ToolchainSettings>
       <AvrGcc>
-        <avrgcc.common.Device>-mmcu=atmega324a -B "%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\gcc\dev\atmega324a"</avrgcc.common.Device>
-        <avrgcc.common.outputfiles.hex>True</avrgcc.common.outputfiles.hex>
-        <avrgcc.common.outputfiles.lss>True</avrgcc.common.outputfiles.lss>
-        <avrgcc.common.outputfiles.eep>True</avrgcc.common.outputfiles.eep>
-        <avrgcc.common.outputfiles.srec>True</avrgcc.common.outputfiles.srec>
-        <avrgcc.common.outputfiles.usersignatures>False</avrgcc.common.outputfiles.usersignatures>
-        <avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>True</avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>
-        <avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>True</avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>
-        <avrgcc.compiler.symbols.DefSymbols>
-          <ListValues>
-            <Value>DEBUG</Value>
-          </ListValues>
-        </avrgcc.compiler.symbols.DefSymbols>
-        <avrgcc.compiler.directories.IncludePaths>
-          <ListValues>
-            <Value>%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\include</Value>
-            <Value>../Libraria/inc</Value>
-          </ListValues>
-        </avrgcc.compiler.directories.IncludePaths>
-        <avrgcc.compiler.optimization.level>Optimize (-O1)</avrgcc.compiler.optimization.level>
-        <avrgcc.compiler.optimization.PackStructureMembers>True</avrgcc.compiler.optimization.PackStructureMembers>
-        <avrgcc.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcc.compiler.optimization.AllocateBytesNeededForEnum>
-        <avrgcc.compiler.optimization.DebugLevel>Default (-g2)</avrgcc.compiler.optimization.DebugLevel>
-        <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
-        <avrgcc.compiler.warnings.ExtraWarnings>True</avrgcc.compiler.warnings.ExtraWarnings>
-        <avrgcc.compiler.warnings.Undefined>True</avrgcc.compiler.warnings.Undefined>
-        <avrgcc.compiler.miscellaneous.Verbose>True</avrgcc.compiler.miscellaneous.Verbose>
-        <avrgcc.linker.libraries.Libraries>
-          <ListValues>
-            <Value>libm</Value>
-          </ListValues>
-        </avrgcc.linker.libraries.Libraries>
-        <avrgcc.assembler.general.IncludePaths>
-          <ListValues>
-            <Value>%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\include</Value>
-          </ListValues>
-        </avrgcc.assembler.general.IncludePaths>
-        <avrgcc.assembler.debugging.DebugLevel>Default (-Wa,-g)</avrgcc.assembler.debugging.DebugLevel>
-      </AvrGcc>
+  <avrgcc.common.Device>-mmcu=atmega324a -B "%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\gcc\dev\atmega324a"</avrgcc.common.Device>
+  <avrgcc.common.outputfiles.hex>True</avrgcc.common.outputfiles.hex>
+  <avrgcc.common.outputfiles.lss>False</avrgcc.common.outputfiles.lss>
+  <avrgcc.common.outputfiles.eep>False</avrgcc.common.outputfiles.eep>
+  <avrgcc.common.outputfiles.srec>False</avrgcc.common.outputfiles.srec>
+  <avrgcc.common.outputfiles.usersignatures>False</avrgcc.common.outputfiles.usersignatures>
+  <avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>True</avrgcc.compiler.general.ChangeDefaultCharTypeUnsigned>
+  <avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>True</avrgcc.compiler.general.ChangeDefaultBitFieldUnsigned>
+  <avrgcc.compiler.symbols.DefSymbols>
+    <ListValues>
+      <Value>DEBUG</Value>
+    </ListValues>
+  </avrgcc.compiler.symbols.DefSymbols>
+  <avrgcc.compiler.directories.IncludePaths>
+    <ListValues>
+      <Value>%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\include</Value>
+      <Value>../Libraria/inc</Value>
+    </ListValues>
+  </avrgcc.compiler.directories.IncludePaths>
+  <avrgcc.compiler.optimization.level>Optimize (-O1)</avrgcc.compiler.optimization.level>
+  <avrgcc.compiler.optimization.PackStructureMembers>True</avrgcc.compiler.optimization.PackStructureMembers>
+  <avrgcc.compiler.optimization.AllocateBytesNeededForEnum>True</avrgcc.compiler.optimization.AllocateBytesNeededForEnum>
+  <avrgcc.compiler.optimization.DebugLevel>Default (-g2)</avrgcc.compiler.optimization.DebugLevel>
+  <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
+  <avrgcc.compiler.warnings.ExtraWarnings>True</avrgcc.compiler.warnings.ExtraWarnings>
+  <avrgcc.compiler.warnings.Undefined>True</avrgcc.compiler.warnings.Undefined>
+  <avrgcc.compiler.miscellaneous.Verbose>True</avrgcc.compiler.miscellaneous.Verbose>
+  <avrgcc.linker.libraries.Libraries>
+    <ListValues>
+      <Value>libm</Value>
+    </ListValues>
+  </avrgcc.linker.libraries.Libraries>
+  <avrgcc.assembler.general.IncludePaths>
+    <ListValues>
+      <Value>%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\include</Value>
+    </ListValues>
+  </avrgcc.assembler.general.IncludePaths>
+  <avrgcc.assembler.debugging.DebugLevel>Default (-Wa,-g)</avrgcc.assembler.debugging.DebugLevel>
+</AvrGcc>
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
@@ -208,6 +208,9 @@
     <Compile Include="Libraria\inc\keypad.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\inc\l293d.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\inc\lcd.h">
       <SubType>compile</SubType>
     </Compile>
@@ -224,6 +227,15 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\rotenc.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789_font.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789_fonts.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\watch.h">
@@ -244,6 +256,21 @@
     <Compile Include="Libraria\src\atmega324a_irq.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\src\atmega324_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\atmega324_timer.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\atmega324_twi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\atmega324_usart0.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\atmega324_usart1.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\src\atmega_eeprom.c">
       <SubType>compile</SubType>
     </Compile>
@@ -253,16 +280,43 @@
     <Compile Include="Libraria\src\clock.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\src\explode.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font12.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font16.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font20.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font24.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font8.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\src\function.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\src\hx711.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\src\keypad.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\l293d.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lcd.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lcd2p.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\lcd_objects.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lfsm.c">
@@ -275,6 +329,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\rotenc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\st7789.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\st7789_fonts.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\watch.c">

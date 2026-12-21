@@ -249,6 +249,15 @@
     <Compile Include="Livraria\inc\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\inc\st7789.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\st7789_font.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\inc\st7789_fonts.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\inc\watch.h">
       <SubType>compile</SubType>
     </Compile>
@@ -294,6 +303,21 @@
     <Compile Include="Livraria\src\explode.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\src\font12.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\font16.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\font20.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\font24.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\font8.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\src\function.c">
       <SubType>compile</SubType>
     </Compile>
@@ -312,6 +336,9 @@
     <Compile Include="Livraria\src\lcd2p.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\src\lcd_objects.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\src\lfsm.c">
       <SubType>compile</SubType>
     </Compile>
@@ -322,6 +349,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\rotenc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\st7789.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\src\st7789_fonts.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\watch.c">
