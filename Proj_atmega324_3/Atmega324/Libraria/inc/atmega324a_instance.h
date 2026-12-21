@@ -13,6 +13,14 @@ Date:	  08122026
 #include <avr/sfr_defs.h>
 
 /*** Define & Macro ***/
+#define ZERO 0
+#define ONE 1UL
+#define TWO 2UL
+#define NIBBLE_BITS 4UL
+#define BYTE_BITS 8UL
+#define DBYTE_BITS 16UL
+#define WORD_BITS 32UL
+
 #define REG_GAP_NAME2(x, y) x##y
 #define REG_GAP_NAME(x, y) REG_GAP_NAME2(x, y)
 #define REG_GAP(start, end) uint8_t REG_GAP_NAME(_r, __LINE__)[(end - start) - 1]

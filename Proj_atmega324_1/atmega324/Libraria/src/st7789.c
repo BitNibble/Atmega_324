@@ -706,7 +706,7 @@ static void st7789_setup_gpio(ST7789_par* par){
 
 static void st7789_setup_spi(void){
 	// SPI: Master, MODE0
-	dev()->spi->spcr.var = ((1 << SPE0) | (1 << MSTR0));
+	dev()->spi->spcr.var = ((1 << SPE) | (1 << MSTR));
 	// SPI: Master, MODE3
 	//dev()->spi->spcr0.var = ((1 << SPE) | (1 << MSTR) | (1 << CPOL) | (1 << CPHA));
 	// SPI: fclk/2

@@ -34,14 +34,7 @@ Date:	  08122026
 /*** Constant & Macro ***/
 #define SRAMSTART 0x0100
 #define SRAMEND 0x08FF
-#define ZERO 0
-#define ONE 1UL
-#define TWO 2UL
-#define NIBBLE_BITS 4UL
-#define BYTE_BITS 8UL
-#define WORD_BITS 16UL
-#define DWORD_BITS 32UL
-#define QWORD_BITS 64UL
+
 // Macros for common operations
 #ifndef SET_REG
 #define SET_REG(REG, HBITS)		(REG |= HBITS)
