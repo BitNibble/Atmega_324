@@ -217,6 +217,9 @@
     <Compile Include="Libraria\inc\keypad.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\inc\l293d.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\inc\lcd.h">
       <SubType>compile</SubType>
     </Compile>
@@ -233,6 +236,15 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\rotenc.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789_font.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\inc\st7789_fonts.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\inc\watch.h">
@@ -280,6 +292,21 @@
     <Compile Include="Libraria\src\explode.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\src\font12.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font16.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font20.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font24.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\font8.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\src\function.c">
       <SubType>compile</SubType>
     </Compile>
@@ -289,10 +316,16 @@
     <Compile Include="Libraria\src\keypad.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Libraria\src\l293d.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Libraria\src\lcd.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lcd2p.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\lcd_objects.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\lfsm.c">
@@ -305,6 +338,12 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\rotenc.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\st7789.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Libraria\src\st7789_fonts.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Libraria\src\watch.c">
