@@ -5,8 +5,6 @@ License:  GNU General Public License
 Hardware: Atmega 324 at 8Mhz
 Created: 30/12/2025
 *************************************************************************/
-
-#include "atmega324a.h"
 #include "atmega324_timer.h"
 #include "lcd.h"
 #include "l293d.h"

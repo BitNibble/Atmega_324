@@ -2,71 +2,71 @@
 # Automatically-generated file. Do not edit or delete the file
 ################################################################################
 
-Libraria\src\74hc595.c
+Biblioteca\74hc595.c
 
-Libraria\src\atcommands.c
+Biblioteca\atcommands.c
 
-Libraria\src\atmega324a.c
+Biblioteca\atmega324a_dev.c
 
-Libraria\src\atmega324a_irq.c
+Biblioteca\atmega324a_irq.c
 
-Libraria\src\atmega324_analog.c
+Biblioteca\atmega324a_utils.c
 
-Libraria\src\atmega324_timer.c
+Biblioteca\atmega324_analog.c
 
-Libraria\src\atmega324_twi.c
+Biblioteca\atmega324_timer.c
 
-Libraria\src\atmega324_usart0.c
+Biblioteca\atmega324_twi.c
 
-Libraria\src\atmega324_usart1.c
+Biblioteca\atmega324_usart0.c
 
-Libraria\src\atmega_eeprom.c
+Biblioteca\atmega324_usart1.c
 
-Libraria\src\buffer.c
+Biblioteca\atmega_eeprom.c
 
-Libraria\src\clock.c
+Biblioteca\buffer.c
 
-Libraria\src\explode.c
+Biblioteca\clock.c
 
-Libraria\src\font12.c
+Biblioteca\explode.c
 
-Libraria\src\font16.c
+Biblioteca\font12.c
 
-Libraria\src\font20.c
+Biblioteca\font16.c
 
-Libraria\src\font24.c
+Biblioteca\font20.c
 
-Libraria\src\font8.c
+Biblioteca\font24.c
 
-Libraria\src\function.c
+Biblioteca\font8.c
 
-Libraria\src\hx711.c
+Biblioteca\function.c
 
-Libraria\src\keypad.c
+Biblioteca\hx711.c
 
-Libraria\src\l293d.c
+Biblioteca\keypad.c
 
-Libraria\src\lcd.c
+Biblioteca\l293d.c
 
-Libraria\src\lcd2p.c
+Biblioteca\lcd.c
 
-Libraria\src\lcd_objects.c
+Biblioteca\lcd2p.c
 
-Libraria\src\lfsm.c
+Biblioteca\lcd_objects.c
 
-Libraria\src\mm74c923.c
+Biblioteca\lfsm.c
 
-Libraria\src\pcf8563_rtc.c
+Biblioteca\mm74c923.c
 
-Libraria\src\rotenc.c
+Biblioteca\pcf8563_rtc.c
 
-Libraria\src\st7789.c
+Biblioteca\rotenc.c
 
-Libraria\src\st7789_fonts.c
+Biblioteca\st7789.c
 
-Libraria\src\watch.c
+Biblioteca\watch.c
 
-Libraria\src\znpid.c
+Biblioteca\znpid.c
 
 main.c
 

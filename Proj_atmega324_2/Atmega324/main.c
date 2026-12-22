@@ -13,7 +13,6 @@ Hardware: Atmega324A
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include <stdio.h>
 #include "atmega324_analog.h"
 #include "atmega_eeprom.h"
 #include "atmega324_timer.h"
@@ -24,6 +23,7 @@ Hardware: Atmega324A
 #include "function.h"
 #include "watch.h"
 #include "clock.h"
+#include <stdio.h>
 
 /*** Constant & Macro ***/
 #define True 1

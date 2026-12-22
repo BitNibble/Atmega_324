@@ -138,7 +138,7 @@
         <avrgcc.compiler.directories.IncludePaths>
           <ListValues>
             <Value>%24(PackRepoDir)\atmel\ATmega_DFP\1.2.209\include</Value>
-            <Value>../Libraria/inc</Value>
+            <Value>../Biblioteca</Value>
           </ListValues>
         </avrgcc.compiler.directories.IncludePaths>
         <avrgcc.compiler.optimization.level>Optimize (-O1)</avrgcc.compiler.optimization.level>
@@ -148,6 +148,7 @@
         <avrgcc.compiler.warnings.AllWarnings>True</avrgcc.compiler.warnings.AllWarnings>
         <avrgcc.compiler.warnings.ExtraWarnings>True</avrgcc.compiler.warnings.ExtraWarnings>
         <avrgcc.compiler.warnings.Undefined>True</avrgcc.compiler.warnings.Undefined>
+        <avrgcc.linker.general.GenerateMAPFile>False</avrgcc.linker.general.GenerateMAPFile>
         <avrgcc.linker.libraries.Libraries>
           <ListValues>
             <Value>libm</Value>
@@ -163,193 +164,193 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Libraria\inc\74hc595.h">
+    <Compile Include="Biblioteca\74hc595.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atcommands.h">
+    <Compile Include="Biblioteca\74hc595.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324a.h">
+    <Compile Include="Biblioteca\atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324a_instance.h">
+    <Compile Include="Biblioteca\atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324a_irq.h">
+    <Compile Include="Biblioteca\atmega324a.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324a_register.h">
+    <Compile Include="Biblioteca\atmega324a_dev.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_analog.h">
+    <Compile Include="Biblioteca\atmega324a_dev.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_timer.h">
+    <Compile Include="Biblioteca\atmega324a_instance.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_twi.h">
+    <Compile Include="Biblioteca\atmega324a_irq.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_usart0.h">
+    <Compile Include="Biblioteca\atmega324a_irq.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega324_usart1.h">
+    <Compile Include="Biblioteca\atmega324a_register.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\atmega_eeprom.h">
+    <Compile Include="Biblioteca\atmega324a_utils.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\buffer.h">
+    <Compile Include="Biblioteca\atmega324_analog.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\clock.h">
+    <Compile Include="Biblioteca\atmega324_analog.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\explode.h">
+    <Compile Include="Biblioteca\atmega324_timer.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\function.h">
+    <Compile Include="Biblioteca\atmega324_timer.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\hx711.h">
+    <Compile Include="Biblioteca\atmega324_twi.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\keypad.h">
+    <Compile Include="Biblioteca\atmega324_twi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\l293d.h">
+    <Compile Include="Biblioteca\atmega324_usart0.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\lcd.h">
+    <Compile Include="Biblioteca\atmega324_usart0.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\lcd2p.h">
+    <Compile Include="Biblioteca\atmega324_usart1.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\lfsm.h">
+    <Compile Include="Biblioteca\atmega324_usart1.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\mm74c923.h">
+    <Compile Include="Biblioteca\atmega_eeprom.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\pcf8563_rtc.h">
+    <Compile Include="Biblioteca\atmega_eeprom.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\rotenc.h">
+    <Compile Include="Biblioteca\buffer.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\st7789.h">
+    <Compile Include="Biblioteca\buffer.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\st7789_font.h">
+    <Compile Include="Biblioteca\clock.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\st7789_fonts.h">
+    <Compile Include="Biblioteca\clock.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\watch.h">
+    <Compile Include="Biblioteca\explode.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\inc\znpid.h">
+    <Compile Include="Biblioteca\explode.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\74hc595.c">
+    <Compile Include="Biblioteca\font12.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atcommands.c">
+    <Compile Include="Biblioteca\font16.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324a.c">
+    <Compile Include="Biblioteca\font20.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324a_irq.c">
+    <Compile Include="Biblioteca\font24.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324_analog.c">
+    <Compile Include="Biblioteca\font8.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324_timer.c">
+    <Compile Include="Biblioteca\function.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324_twi.c">
+    <Compile Include="Biblioteca\function.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324_usart0.c">
+    <Compile Include="Biblioteca\hx711.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega324_usart1.c">
+    <Compile Include="Biblioteca\hx711.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\atmega_eeprom.c">
+    <Compile Include="Biblioteca\keypad.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\buffer.c">
+    <Compile Include="Biblioteca\keypad.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\clock.c">
+    <Compile Include="Biblioteca\l293d.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\explode.c">
+    <Compile Include="Biblioteca\l293d.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\font12.c">
+    <Compile Include="Biblioteca\lcd.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\font16.c">
+    <Compile Include="Biblioteca\lcd.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\font20.c">
+    <Compile Include="Biblioteca\lcd2p.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\font24.c">
+    <Compile Include="Biblioteca\lcd2p.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\font8.c">
+    <Compile Include="Biblioteca\lcd_objects.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\function.c">
+    <Compile Include="Biblioteca\lfsm.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\hx711.c">
+    <Compile Include="Biblioteca\lfsm.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\keypad.c">
+    <Compile Include="Biblioteca\mm74c923.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\l293d.c">
+    <Compile Include="Biblioteca\mm74c923.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\lcd.c">
+    <Compile Include="Biblioteca\pcf8563_rtc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\lcd2p.c">
+    <Compile Include="Biblioteca\pcf8563_rtc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\lcd_objects.c">
+    <Compile Include="Biblioteca\rotenc.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\lfsm.c">
+    <Compile Include="Biblioteca\rotenc.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\mm74c923.c">
+    <Compile Include="Biblioteca\st7789.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\pcf8563_rtc.c">
+    <Compile Include="Biblioteca\st7789.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\rotenc.c">
+    <Compile Include="Biblioteca\st7789_font.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\st7789.c">
+    <Compile Include="Biblioteca\watch.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\st7789_fonts.c">
+    <Compile Include="Biblioteca\watch.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\watch.c">
+    <Compile Include="Biblioteca\znpid.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Libraria\src\znpid.c">
+    <Compile Include="Biblioteca\znpid.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="main.c">
@@ -357,9 +358,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Libraria" />
-    <Folder Include="Libraria\inc" />
-    <Folder Include="Libraria\src" />
+    <Folder Include="Biblioteca" />
   </ItemGroup>
   <Import Project="$(AVRSTUDIO_EXE_PATH)\\Vs\\Compiler.targets" />
 </Project>

@@ -11,8 +11,6 @@ Hardware: Atmega324A
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include <stdio.h>
-#include <string.h>
 #include "atmega324_analog.h"
 #include "atmega_eeprom.h"
 #include "atmega324_timer.h"
@@ -24,6 +22,8 @@ Hardware: Atmega324A
 #include "watch.h"
 #include "clock.h"
 #include "74hc595.h"
+#include <stdio.h>
+#include <string.h>
 
 /*** Variable ***/
 volatile uint16_t counter = 0;

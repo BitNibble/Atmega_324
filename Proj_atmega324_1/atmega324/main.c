@@ -10,20 +10,16 @@
  * PORTB - output to relay board
  */
 /***FCPU***/
-#define F_CPU 8000000UL
+#define F_CPU 16000000UL
 
 /*** Library ***/
-#include <stdio.h>
-#include <stdlib.h>
-#include <avr/io.h>
-#include <avr/pgmspace.h>
-#include <avr/interrupt.h>
-#include <inttypes.h>
 #include "lcd.h"
 #include "function.h"
 #include "keypad.h"
 #include "lfsm.h"
 #include "clock.h"
+#include <stdio.h>
+#include <stdlib.h>
 char* string;
 #define True 1
 
