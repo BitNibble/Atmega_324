@@ -67,7 +67,7 @@ C_SRCS +=  \
 ../Livraria/src/lcd_objects.c \
 ../Livraria/src/lfsm.c \
 ../Livraria/src/mm74c923.c \
-../Livraria/src/pcf8563rtc.c \
+../Livraria/src/pcf8563_rtc.c \
 ../Livraria/src/rotenc.c \
 ../Livraria/src/st7789.c \
 ../Livraria/src/st7789_fonts.c \
@@ -110,7 +110,7 @@ Livraria/src/lcd2p.o \
 Livraria/src/lcd_objects.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
-Livraria/src/pcf8563rtc.o \
+Livraria/src/pcf8563_rtc.o \
 Livraria/src/rotenc.o \
 Livraria/src/st7789.o \
 Livraria/src/st7789_fonts.o \
@@ -146,7 +146,7 @@ Livraria/src/lcd2p.o \
 Livraria/src/lcd_objects.o \
 Livraria/src/lfsm.o \
 Livraria/src/mm74c923.o \
-Livraria/src/pcf8563rtc.o \
+Livraria/src/pcf8563_rtc.o \
 Livraria/src/rotenc.o \
 Livraria/src/st7789.o \
 Livraria/src/st7789_fonts.o \
@@ -182,7 +182,7 @@ Livraria/src/lcd2p.d \
 Livraria/src/lcd_objects.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
-Livraria/src/pcf8563rtc.d \
+Livraria/src/pcf8563_rtc.d \
 Livraria/src/rotenc.d \
 Livraria/src/st7789.d \
 Livraria/src/st7789_fonts.d \
@@ -218,7 +218,7 @@ Livraria/src/lcd2p.d \
 Livraria/src/lcd_objects.d \
 Livraria/src/lfsm.d \
 Livraria/src/mm74c923.d \
-Livraria/src/pcf8563rtc.d \
+Livraria/src/pcf8563_rtc.d \
 Livraria/src/rotenc.d \
 Livraria/src/st7789.d \
 Livraria/src/st7789_fonts.d \
@@ -429,7 +429,7 @@ Livraria/src/mm74c923.o: ../Livraria/src/mm74c923.c
 	@echo Finished building: $<
 	
 
-Livraria/src/pcf8563rtc.o: ../Livraria/src/pcf8563rtc.c
+Livraria/src/pcf8563_rtc.o: ../Livraria/src/pcf8563_rtc.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\include" -I"../Livraria" -I"../Livraria/inc"  -Og -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -g2 -Wall -Wextra -mmcu=atmega324a -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\Atmel\ATmega_DFP\2.2.509\gcc\dev\atmega324a" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

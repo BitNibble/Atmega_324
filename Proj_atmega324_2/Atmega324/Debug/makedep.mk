@@ -56,7 +56,7 @@ Libraria\src\lfsm.c
 
 Libraria\src\mm74c923.c
 
-Libraria\src\pcf8563rtc.c
+Libraria\src\pcf8563_rtc.c
 
 Libraria\src\rotenc.c
 

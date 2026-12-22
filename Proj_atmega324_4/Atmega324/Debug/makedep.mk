@@ -56,7 +56,7 @@ Livraria\src\lfsm.c
 
 Livraria\src\mm74c923.c
 
-Livraria\src\pcf8563rtc.c
+Livraria\src\pcf8563_rtc.c
 
 Livraria\src\rotenc.c
 

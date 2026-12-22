@@ -6,12 +6,12 @@ Hardware: PCF8563
 Date:     29112022
  **************************************************************************************************/
 /*** Library ***/
-#include "pcf8563rtc.h"
+#include "pcf8563_rtc.h"
 #if defined(__AVR_ATmega64__) || defined(__AVR_ATmega128__)
-	#include "atmega128mapping.h"
+	#include "atmega128_mapping.h"
 	TWI i2c;
 #elif defined(__AVR_ATmega328__) || defined(__AVR_ATmega328P__)
-	#include "atmega328mapping.h"
+	#include "atmega328_mapping.h"
 	TWI i2c;
 #elif defined(__AVR_ATmega324A__)
 	#include "atmega324_twi.h"

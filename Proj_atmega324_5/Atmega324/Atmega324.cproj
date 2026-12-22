@@ -234,7 +234,7 @@
     <Compile Include="Livraria\inc\mm74c923.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\inc\pcf8563rtc.h">
+    <Compile Include="Livraria\inc\pcf8563_rtc.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\inc\rotenc.h">
@@ -333,7 +333,7 @@
     <Compile Include="Livraria\src\mm74c923.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\src\pcf8563rtc.c">
+    <Compile Include="Livraria\src\pcf8563_rtc.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\src\rotenc.c">
