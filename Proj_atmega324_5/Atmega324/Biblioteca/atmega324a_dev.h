@@ -1,17 +1,12 @@
 /********************************************************************
-ATMEGA 324A MSIS
+ATMEGA 324A DEV
 Author:   <sergio.salazar.santos@gmail.com>
 License:  GNU General Public License
 Hardware: Atmega 324A (Compatible with 164A/324A/644A/1284)
-Date:	  08122026
+Date:     08122026
 ********************************************************************/
 #ifndef _ATMEGA324A_DEV_H_
 #define _ATMEGA324A_DEV_H_
-
-/*** Compiler ***/
-#if (__GNUC__ * 100 + __GNUC_MINOR__) < 304
-#error "This library requires AVR-GCC 3.4 or later, update to newer AVR-GCC compiler !"
-#endif
 
 /*** Library ***/
 #include "atmega324a_instance.h"

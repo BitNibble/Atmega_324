@@ -320,7 +320,8 @@ ISR(TWI_vect)
 
 static irq_adc_t adc =
 {
-    .complete = NULL
+    .complete = NULL,
+    .comp     = NULL
 };
 
 void __attribute__((weak)) adc_complete_callback(void) {}
@@ -332,6 +333,14 @@ ISR(ADC_vect)
         irq()->adc->complete();
     else
         adc_complete_callback();
+}
+
+ISR(ANALOG_COMP_vect)
+{
+    if (irq()->adc->comp != NULL)
+        irq()->adc->comp();
+    else
+        analog_comp_callback();
 }
 
 /*-------------------------------------------------------------

@@ -27,7 +27,8 @@ int main(void)
 			dev()->gpiob->port.par.bit0 = 0;
 			_delay_ms(500);
 		}
-	}
+	}  
+	dev()->gpiob->ddr.var &= ~(1 << PB0);
 	
 	boot_rww_enable();
 	
