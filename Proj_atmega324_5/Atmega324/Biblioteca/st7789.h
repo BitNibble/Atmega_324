@@ -51,6 +51,7 @@ typedef const struct
 	void (*draw_pixel)(ST7789_par* par, uint16_t x, uint16_t y, uint16_t color);
 	void (*fill_pixels)(ST7789_par* par, uint16_t color);
 	void (*fill_screen)(ST7789_par* par, uint16_t color);
+	void (*fill_rect)(ST7789_par* par, uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color);
 	void (*drawfont)( ST7789_par* par, const s8FONT* font, char c, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
 	void (*drawstring)( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg );
 	void (*drawstring_size)( ST7789_par* par, const s8FONT* font, const char* str, uint16_t x, uint16_t y, uint16_t fg, uint16_t bg, uint16_t size );

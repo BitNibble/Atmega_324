@@ -10,6 +10,10 @@ Date:     23/01/2026
 #include <stdlib.h>
 
 #define BG_color ST77XX_BLUE
+#define REG_BASE ((volatile uint8_t*)0x0000)
+
+void reg_panel_draw_grid(ST7789* lcd, uint8_t prev[256]);
+static inline uint8_t reg_is_destructive(uint16_t addr);
 
 int main(void) {
 	ST7789 lcd = st7789_enable(NULL);
@@ -71,6 +75,44 @@ int main(void) {
 			_delay_ms(3000);
 		}
 	}
+}
+
+static inline uint8_t reg_is_destructive(uint16_t addr)
+{
+	/* ATmega324A: skip SPDR (0x4E), UDR0 (0xC6), UDR1 (0xCE) */
+	return (addr == 0x004E) || (addr == 0x00C6) || (addr == 0x00CE);
+}
+
+void reg_panel_draw_grid(ST7789* lcd, uint8_t prev[256])
+{
+	/* 16 bytes/row * 14 px/byte = 224 px wide (8 px margin on 240x240)
+	   16 rows * 14 px/row        = 224 px tall (8 px margin on 240x240) */
+	lcd->run->start(&lcd->par);
+
+	for (uint16_t addr = 0; addr < 256U; addr++) {
+		uint8_t val  = reg_is_destructive(addr) ? 0x00U : REG_BASE[addr];
+		uint8_t diff = val ^ prev[addr];
+		if (!diff) continue;
+
+		uint16_t bx = 8U + ((addr & 0x0FU) * 14U);
+		uint16_t by = 8U + ((addr >> 4U)   * 14U);
+
+		for (uint8_t bit = 0; bit < 8U; bit++) {
+			uint8_t mask = (uint8_t)(1U << (7U - bit));
+			if (diff & mask) {
+				/* Color-code regions: GPWR=Cyan, I/O=Amber, Ext I/O=Green */
+				uint16_t on_color = (addr < 0x20U) ? ST77XX_CYAN :
+				                    (addr < 0x60U) ? ST77XX_ORANGE : ST77XX_GREEN;
+				uint16_t color = (val & mask) ? on_color : 0x1082U; /* Dim LED off */
+
+				/* Each bit = 1px wide x 10px tall LED bar */
+				lcd->run->fill_rect(&lcd->par, bx + bit, by, 1U, 10U, color);
+			}
+		}
+		prev[addr] = val;
+	}
+
+	lcd->run->stop(&lcd->par);
 }
 
 /*** EOF ***/

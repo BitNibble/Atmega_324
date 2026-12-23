@@ -248,8 +248,25 @@ void st7789_fill_screen_V1(ST7789_par* par, uint16_t color){
 static void st7789_fill_screen(ST7789_par* par, uint16_t color){
 	U_dbyte cor;
 	cor.var = color;
-	st7789_set_window(par, 0, 0, par->width, par->height);
+	st7789_set_window(par, 0, 0, par->width - 1, par->height - 1);
 	for (uint32_t i = 0; i < (uint32_t)(par->width * par->height); i++) {
+		st7789_data(par, cor.par.h);
+		st7789_data(par, cor.par.l);
+	}
+	st7789_spi_flush();
+}
+
+static void st7789_fill_rect(ST7789_par* par, uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color)
+{
+	if (x >= par->width || y >= par->height || w == 0 || h == 0) return;
+	if (x + w > par->width)  w = par->width - x;
+	if (y + h > par->height) h = par->height - y;
+
+	U_dbyte cor = { .var = color };
+	uint32_t total = (uint32_t)w * h;
+
+	st7789_set_window(par, x, y, x + w - 1, y + h - 1);
+	for (uint32_t i = 0; i < total; i++) {
 		st7789_data(par, cor.par.h);
 		st7789_data(par, cor.par.l);
 	}
@@ -740,6 +757,7 @@ static ST7789_run run_setup = {
 	.draw_pixel = st7789_draw_pixel,
 	.fill_pixels = st7789_fill_pixels,
 	.fill_screen = st7789_fill_screen,
+	.fill_rect = st7789_fill_rect,
 	.drawfont = st7789_drawfont,
 	.drawstring = st7789_drawstring,
 	.drawstring_size = st7789_drawstring_size,

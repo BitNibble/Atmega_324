@@ -15,17 +15,17 @@ int main(void)
 		for (i = 0; i < 6; i++)
 		{
 			dev()->gpiob->port.par.bit0 = 1;
-			_delay_ms(50);
+			_delay_ms(500);
 			dev()->gpiob->port.par.bit0 = 0;
-			_delay_ms(50);
+			_delay_ms(500);
 		}
 	}else{
 		for (i = 0; i < 6; i++)
 		{
 			dev()->gpiob->port.par.bit0 = 1;
-			_delay_ms(500);
+			_delay_ms(50);
 			dev()->gpiob->port.par.bit0 = 0;
-			_delay_ms(500);
+			_delay_ms(50);
 		}
 	}  
 	dev()->gpiob->ddr.var &= ~(1 << PB0);
